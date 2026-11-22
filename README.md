@@ -1,10 +1,10 @@
 # Liars Bar Agent Eval
 
-**基于 Spring Boot 的 LLM Agent 评测任务平台，支持调用预算、故障接管与断点恢复。**
+**一个可回放的 LLM 决策评测平台。在同一手牌上比较模型的两次选择，逐步查看它当时看到的局面、给出的动作和消耗的 token。**
 
-Vue 3 · TypeScript · Java 21 · Spring Boot 3.5 · PostgreSQL · Python · Docker Compose
+Java 21 · Spring Boot · PostgreSQL · Python 3.11 · LangGraph · Vue 3 · TypeScript · Docker Compose
 
-[项目概况](#项目概况) · [核心设计](#核心设计) · [快速启动](#快速启动) · [接入 DeepSeek](#接入-deepseek) · [实验与验证](#实验与验证) · [文档导航](#文档导航)
+[项目概况](#项目概况) · [技术栈](#技术栈) · [核心设计](#核心设计) · [快速启动](#快速启动) · [接入 DeepSeek](#接入-deepseek) · [实验与验证](#实验与验证) · [文档导航](#文档导航)
 
 ## 项目概况
 
@@ -20,9 +20,20 @@ Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将�
 
 > 提交评测配置 → 生成确定性样本 → Worker 领取任务 → 预留调用预算 → 请求模型 → 校验动作 → 保存检查点 → 查询报告
 
-平台提供 REST API、命令行实验工具和可复现图表，适合演示异步任务调度、数据库并发控制，以及 LLM 应用中的失败处理与实验追溯。
+浏览器里有两条使用路径。打开实验全景和逐步回放，可以按种子、座位与步数查看已归档的两条决策轨迹。进入任务工作台，可以预览调用预算、创建新的短局，并跟踪 Worker 的执行结果。
 
-### 核心能力
+## 技术栈
+
+| 层次 | 主要技术 | 在项目中的职责 |
+|---|---|---|
+| 浏览器工作台 | Vue 3.5、TypeScript 5.9、Vite 7 | 从随前端发布的 JSON 归档按种子加载双轨回放。在线任务通过 REST API 提交，页面轮询进度并读取报告。[回放数据](frontend/src/replay-data.ts) · [任务接口](frontend/src/tasks-api.ts) |
+| Java 任务控制面 | Java 21、Spring Boot 3.5.7、Spring MVC、Bean Validation、Actuator | 校验任务配置，处理幂等创建、任务领取、租约续期和调用预算预留，通过 Actuator 提供健康检查。[OpenAPI 3.0.3 契约](control-plane/openapi.yaml) |
+| 数据与事务 | PostgreSQL 16、H2、Spring JDBC、HikariCP、Flyway | Compose 使用 PostgreSQL，本机直接启动默认使用 H2 文件库。控制面通过 JdbcTemplate、事务行锁和唯一约束保存预留记录，确保同一步动作只提交一次。[任务服务](control-plane/src/main/java/io/github/liveoveryu/eval/RunService.java) · [数据库迁移](control-plane/src/main/resources/db/migration) |
+| Python 评测执行 | Python 3.11、LangGraph 1.2.24、OpenAI Python SDK 2.29 | 单步探针校验模型的 JSON 决策并与参考动作比较。多步短局由 LangGraph 编排预留、决策、规则校验、提交和按条件重试。接管任务的 Worker 从 Java 读取已提交动作，按种子重建牌局。[单步评估器](eval_worker/decisions.py) · [短局执行图](eval_worker/shortgame_graph.py) |
+| 离线实验分析 | Python 标准库、NumPy、Matplotlib | 短局配对脚本重放归档，定位首次合法动作分歧，导出 Markdown、JSON 和源文件 SHA-256。统计模块使用 NumPy，探针图表由可选的 Matplotlib 导出为 SVG 和 PNG。[配对分析](scripts/analyze_shortgame_pairs.py) · [图表生成](scripts/plot_evaluation.py) |
+| 构建与验证 | Node.js 22、Maven、Docker Compose、GitHub Actions | 源码镜像将 Vite 产物打入 Spring Boot JAR，页面与 API 同源提供。CI 执行前端类型检查和构建、Python 测试与归档回放、JUnit / MockMvc 测试及 H2、PostgreSQL 端到端联调。[镜像构建](docker/control-plane.Dockerfile) · [CI 流程](.github/workflows/ci.yml) |
+
+## 核心能力
 
 | 能力 | 实现方式 | 解决的问题 |
 |---|---|---|
@@ -30,39 +41,29 @@ Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将�
 | 持久化任务 | `run → case → attempt` 数据模型与显式状态机 | 任务进度、失败和调用历史能够独立查询与恢复 |
 | 预算控制 | 调用前预留 attempt，事务与行锁保护计数 | 单样本与整批任务均有调用上限，重启不重置预算 |
 | 故障接管 | 租约、后台心跳与 token 校验 | Worker 退出后可接管，旧 Worker 无法覆盖新结果 |
-| 检查点恢复 | case 终态与结果在事务中落库 | 接管或恢复任务时跳过已完成样本 |
+| 检查点恢复 | 探针保存样本终态，短局逐步提交合法动作 | 接管后跳过已完成的探针样本，或从短局最后一个已提交动作继续 |
 | 可追溯报告 | 原始 prompt / 响应、源码指纹、模型名、usage 与延迟 | 能从聚合指标定位到具体输入、输出和执行版本 |
 
 ## 核心设计
 
 ```mermaid
 flowchart LR
-    Caller["调用方 / 实验脚本"] --> API["Spring Boot REST API"]
+    UI["Vue 工作台"] -->|查看配对实验| Archive["随前端发布的 JSON 归档"]
+    UI -->|创建任务 / 查询进度| API["Spring Boot REST API"]
+    Caller["实验脚本"] --> API
     API --> Service["任务状态机、幂等、租约、预算"]
     Service --> DB[("PostgreSQL / H2")]
-    W1["Python Worker 1"] -->|"领取 / 心跳 / 预留 / 回传"| API
-    W2["Python Worker 2"] -->|"领取 / 心跳 / 预留 / 回传"| API
-    W1 --> Eval["版本化场景、动作校验、条件评分"]
-    W2 --> Eval
-    Eval --> Provider["DeepSeek / OpenAI 兼容接口"]
-    Eval --> Mock["免费 mock"]
+    Worker["Python Worker，可运行多个实例"] -->|"领取 / 心跳 / 预留 / 回传"| API
+    Worker --> Probe["probe-v2 单步评估器"]
+    Worker --> Game["shortgame-v1 短局执行图（LangGraph）"]
+    Probe --> Decision["OpenAI 兼容模型接口 / 本地 mock"]
+    Game --> Decision
 ```
 
 - **事务范围**：数据库事务只覆盖领取、预算与结果写入；模型 HTTP 请求在事务外执行。
 - **并行粒度**：多个 Worker 并行执行不同任务，同一任务同时只有一个有效租约持有者。
 - **去重边界**：任务创建、调用预留、结果回传分别保证本地幂等。模型已回答但 Worker 未回传时，无法保证供应商只执行一次；未知 attempt 保留预算占用。
 - **部署形态**：一个 Spring Boot 应用、独立数据库和可增加实例的 Python Worker。数据库协调任务领取，当前规模无需引入额外消息中间件。
-
-技术栈：
-
-| 层次 | 技术与职责 |
-|---|---|
-| 交互工作台 | Vue 3、TypeScript、Vite；配对轨迹回放、任务创建、预算预览与状态跟踪 |
-| Java 后端 | Java 21、Spring Boot 3.5.7、Spring MVC、Bean Validation、统一异常处理 |
-| 数据与事务 | Spring JDBC / JdbcTemplate、PostgreSQL 16、H2、Flyway、HikariCP |
-| 评测执行 | Python 3.11、OpenAI 兼容 SDK、严格 JSON 动作契约、分类重试 |
-| 部署与验证 | Docker Compose、Actuator 健康检查、JUnit / MockMvc、Python unittest、GitHub Actions 配置 |
-| 数据展示 | Matplotlib、SVG / PNG、带来源 SHA-256 的绘图数据 |
 
 详细的分层、任务状态机、并发时序与取舍见 [架构说明](docs/architecture.md)。
 
@@ -210,12 +211,15 @@ python scripts/run_model_experiment.py --execute `
 
 | 验证 | 实测结果 |
 |---|---|
-| Java 集成测试 | 17 项通过，覆盖并发领取、幂等、预算竞争、租约与终态约束 |
+| Java 集成测试 | 22 项通过，覆盖并发领取、幂等、预算竞争、租约、短局动作提交与故障接管 |
+| Python 测试 | 101 项通过，包含评测平台与线下牌桌两组 unittest 测试 |
 | Docker mock 联调 | 8 个任务、72 个成功样本，538 项验收断言通过 |
 | 调用上限 | `maxCalls=1` 的任务在一次预留后按预期停止 |
 | 多 Worker 与持久化 | 两个 Worker 都实际领取任务；PostgreSQL 和 Java 重启后 9 个任务的数据保持 |
 
-Docker 实测采用预打包 jar 与已准备的兼容基础镜像，命令、构建路径和证据位置见 [Docker 验收记录](docs/docker-verification.md)。这些数字是本地功能与故障验证，未作为生产吞吐指标。
+上述 Java、Python 测试对应提交 `3f5a841`。同一轮 CI 还通过了前端构建、归档离线回放以及 H2、PostgreSQL 端到端联调。[GitHub Actions 运行记录](https://github.com/liveover-yu/liars-bar-agent-eval/actions/runs/45053833433)
+
+表中的 Docker mock 联调和重启数据来自较早的预打包镜像验收。[Docker 验收记录](docs/docker-verification.md)
 
 ### 本项目采集的 DeepSeek 实验
 
@@ -265,8 +269,10 @@ python scripts/smoke_compose.py
 ## 项目结构
 
 ```text
+frontend/                 Vue 工作台、实验全景、双轨回放与任务页面
 control-plane/            Spring Boot API、任务状态机、事务与 Flyway 迁移
-eval_worker/              任务领取、心跳、模型调用、分类重试与回传
+eval_worker/              Worker 租约、单步评估器、LangGraph 短局执行图
+practice/offline_table/   线下牌桌与短局套件复用的游戏引擎
 contracts/                版本化场景与跨语言 case 契约
 analysis/                 条件参考策略、探针与离线分析工具
   experiments/            本项目新采集的配置、报告与原始响应
@@ -285,7 +291,9 @@ compose.yaml              PostgreSQL + Spring Boot + Worker 部署
 | [控制面说明](control-plane/README.md) | 配置、API、幂等与错误处理 |
 | [OpenAPI 契约](control-plane/openapi.yaml) | 请求、响应和接口结构 |
 | [评测方法](docs/evaluation-methodology.md) | 场景假设、概率推导、参考基线、指标分母与统计边界 |
-| [实验报告](docs/evaluation-results.md) | 本项目采集的数据、原始材料、图表与复现命令 |
+| [单步探针报告](docs/evaluation-results.md) | 探针样本、参考一致率、图表与复现命令 |
+| [短局执行与恢复](docs/shortgame.md) | LangGraph 节点、动作检查点、回放与故障验收 |
+| [短局配对报告](analysis/experiments/shortgame-history-paired-20261121/paired-report.md) | 32 对归档的首次决策分歧、调用量和逐对明细 |
 | [Docker 验收记录](docs/docker-verification.md) | 实际构建入口、双 Worker 联调与重启验证 |
 
 ## 项目来源与实现范围
