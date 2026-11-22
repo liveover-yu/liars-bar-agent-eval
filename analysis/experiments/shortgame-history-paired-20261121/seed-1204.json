@@ -1,0 +1,2526 @@
+{
+  "suiteVersion": "shortgame-v1",
+  "experiment": "shortgame-history-paired-20261121",
+  "plannedRuns": 8,
+  "runs": [
+    {
+      "runId": "c9474743-bc70-4700-8811-70dd0ef057d2",
+      "createdAt": "2026-11-21T12:52:41.222Z",
+      "updatedAt": "2026-11-21T12:52:47.455Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "history",
+        "seat": "P1",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "c9474743-bc70-4700-8811-70dd0ef057d2",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1625,
+        "totalTokens": 2492,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "play": [
+              "K",
+              "K"
+            ]
+          },
+          "stateHash": "5e826ae38c909297c319176fe47a118cf840bc991f3dd70d0271af88daff32fc",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Q",
+                "Q"
+              ],
+              "valid": true,
+              "penalty_player": "P4",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"K\",\"A\",\"K\",\"K\",\"A\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"}],\"round\":1,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"K\",\"K\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 284,
+          "completionTokens": 9,
+          "latencyMs": 1344,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "b2973968-936f-4163-97ad-2a0e89bc4c7d"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q"
+            ]
+          },
+          "stateHash": "05f5659778a2a0058207244afcf3d1e958cf4f071c8726bfae190efe3ddfed48",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Joker\",\"K\",\"Q\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"Q\",\"Q\"],\"penalty_player\":\"P4\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":2,\"target\":\"A\",\"type\":\"round\"}],\"round\":2,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 413,
+          "completionTokens": 7,
+          "latencyMs": 1625,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "ffee2941-59c4-476b-9b80-1b6d54be614b"
+        },
+        {
+          "step": 3,
+          "action": {
+            "play": [
+              "A"
+            ]
+          },
+          "stateHash": "c0bcdc26dc1053f7d23b90e93743db30d49c833abda3cb64a5f6300559fea9eb",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"A\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"Q\",\"Q\"],\"penalty_player\":\"P4\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"}],\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 512,
+          "completionTokens": 7,
+          "latencyMs": 1000,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "e93e736e-ceea-4a9e-a2a4-e7264f389751"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "0e11838cdabc2817355a227849ba25cc93cdf97f060c62543c18b5019ed03dbd",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P1\",\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"K\"],\"last_play\":{\"count\":2,\"player\":\"P4\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"Q\",\"Q\"],\"penalty_player\":\"P4\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"}],\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 621,
+          "completionTokens": 6,
+          "latencyMs": 969,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "7a591512-0eb6-42de-8e83-a300f0ef09af"
+        },
+        {
+          "step": 5,
+          "action": {
+            "play": [
+              "Q"
+            ]
+          },
+          "stateHash": "404d231823f3a9519a725182db25d6df0e6ff9fae61b00e54b4632ad515fb2b2",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"Q\",\"Q\"],\"penalty_player\":\"P4\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"}],\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 626,
+          "completionTokens": 7,
+          "latencyMs": 1000,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "c1b793a2-361c-4ec7-a4e0-8ee4fdd3ed2f"
+        }
+      ]
+    },
+    {
+      "runId": "cce94ea0-13e9-4e68-a865-26aa17e77b74",
+      "createdAt": "2026-11-21T12:52:41.238Z",
+      "updatedAt": "2026-11-21T12:52:47.535Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "state",
+        "seat": "P1",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "cce94ea0-13e9-4e68-a865-26aa17e77b74",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1422,
+        "totalTokens": 1380,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "play": [
+              "K"
+            ]
+          },
+          "stateHash": "5a3c3788a388d9c32ffb58ddefeeea2036fa8a4e3815972716e883c47208d338",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Q",
+                "Q"
+              ],
+              "valid": true,
+              "penalty_player": "P4",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"K\",\"A\",\"K\",\"K\",\"A\"],\"last_play\":null,\"phase\":\"play\",\"round\":1,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"K\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 267,
+          "completionTokens": 7,
+          "latencyMs": 1156,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "712a5c20-3439-4f6a-9b43-a31bfe757e42"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q"
+            ]
+          },
+          "stateHash": "93959ea6fb638092a2a48357a06ad452f0e13380ee822d2f1c9f7947e72f5a46",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Joker\",\"K\",\"Q\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"round\":2,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 268,
+          "completionTokens": 7,
+          "latencyMs": 1422,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "58f29e3d-5381-48fd-8198-030964e38d1a"
+        },
+        {
+          "step": 3,
+          "action": {
+            "play": [
+              "A"
+            ]
+          },
+          "stateHash": "7daddbdbacba58439d83b5c7138ebd2fcf17963812264e9b1a39a0e8c2660446",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"A\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":5,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 267,
+          "completionTokens": 7,
+          "latencyMs": 985,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "fd99c431-043d-43f7-bc0d-376344c9b07f"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "069bcd0d9e5660b8dae0ddca271691c74e0f8faade77176e7c7c538619f71999",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P1\",\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"K\"],\"last_play\":{\"count\":2,\"player\":\"P4\"},\"phase\":\"challenge\",\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 275,
+          "completionTokens": 6,
+          "latencyMs": 1094,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "adde26f8-00cc-43e0-870d-2639499571bb"
+        },
+        {
+          "step": 5,
+          "action": {
+            "play": [
+              "Q",
+              "Q",
+              "Q"
+            ]
+          },
+          "stateHash": "2480ada10ea93dd53e95214f637b2451ec3e0405b318ceff82b4beeffa8cf669",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 3
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"round\":3,\"seat\":\"P1\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"Q\",\"Q\",\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 265,
+          "completionTokens": 11,
+          "latencyMs": 1344,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "2da44fdf-c7f5-4ffe-b3d1-5c1a53319a4a"
+        }
+      ]
+    },
+    {
+      "runId": "4b655384-a607-47cb-8889-9ce10fddb6a8",
+      "createdAt": "2026-11-21T12:52:41.240Z",
+      "updatedAt": "2026-11-21T12:52:48.097Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "state",
+        "seat": "P2",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "4b655384-a607-47cb-8889-9ce10fddb6a8",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1438,
+        "totalTokens": 1407,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "a5078095a10fc959a3284d16baaf680965860620759f1ea01b259a6bdf9a4b75",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "K",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P1",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"K\",\"A\",\"K\",\"Q\",\"A\"],\"last_play\":{\"count\":2,\"player\":\"P1\"},\"phase\":\"challenge\",\"round\":1,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 277,
+          "completionTokens": 6,
+          "latencyMs": 1313,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "526be7b9-118a-4d85-a45d-e93d23c48a3c"
+        },
+        {
+          "step": 2,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "2362381f0ff65515228a33ac782c8ad408b6fac5dae1a80c2a61b87357fb89d1",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"K\",\"A\",\"Q\"],\"last_play\":{\"count\":1,\"player\":\"P1\"},\"phase\":\"challenge\",\"round\":2,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 278,
+          "completionTokens": 6,
+          "latencyMs": 1172,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "c4dab5e8-1085-45a1-ab97-5e6bc7a3a3e0"
+        },
+        {
+          "step": 3,
+          "action": {
+            "play": [
+              "A"
+            ]
+          },
+          "stateHash": "e0c86181b3b207b2df3f4ae7632ab0727f93fc5ffd5e7db6012ae96f0631855b",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"K\",\"A\",\"Q\"],\"last_play\":null,\"phase\":\"play\",\"round\":2,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 268,
+          "completionTokens": 7,
+          "latencyMs": 1328,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "9cac9f8f-2b33-4f45-a14d-1d1ebac9ce27"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "633c4fc26a8917792472f668ce501de12b3eabaf249e210575ebf87e9a987a85",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Q",
+                "K"
+              ],
+              "valid": false,
+              "penalty_player": "P1",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"K\",\"Q\"],\"last_play\":{\"count\":2,\"player\":\"P1\"},\"phase\":\"challenge\",\"round\":2,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":2,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":3,\"id\":\"P3\"},{\"alive\":true,\"card_count\":4,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 276,
+          "completionTokens": 6,
+          "latencyMs": 1438,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "fa3e86cf-a2a4-47a3-af08-f96196a201ab"
+        },
+        {
+          "step": 5,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "4cacc3afa5def69a9c12c1704613bceb5125b15eabb4ff9cea45333e57d546f8",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"A\",\"A\",\"Q\",\"A\",\"K\"],\"last_play\":{\"count\":1,\"player\":\"P1\"},\"phase\":\"challenge\",\"round\":3,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 277,
+          "completionTokens": 6,
+          "latencyMs": 1328,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "006e172e-0664-432e-9ef3-1c2131e4f30b"
+        }
+      ]
+    },
+    {
+      "runId": "4c54155b-3a91-453a-a3d7-5773b94e5950",
+      "createdAt": "2026-11-21T12:52:41.254Z",
+      "updatedAt": "2026-11-21T12:52:47.957Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "history",
+        "seat": "P2",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "4c54155b-3a91-453a-a3d7-5773b94e5950",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1516,
+        "totalTokens": 2178,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "a5078095a10fc959a3284d16baaf680965860620759f1ea01b259a6bdf9a4b75",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "K",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P1",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"K\",\"A\",\"K\",\"Q\",\"A\"],\"last_play\":{\"count\":2,\"player\":\"P1\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"}],\"round\":1,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 308,
+          "completionTokens": 6,
+          "latencyMs": 1329,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "4c799ec8-e7cd-4aa5-94a2-7aceb2d05f17"
+        },
+        {
+          "step": 2,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "d514a7cc4f57520f612735ce869fddee09e5d5fd1bd028effafb1493e61b29a8",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker"
+              ],
+              "valid": true,
+              "penalty_player": "P2",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"K\",\"A\",\"Q\"],\"last_play\":{\"count\":1,\"player\":\"P1\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P1\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"}],\"round\":2,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 379,
+          "completionTokens": 6,
+          "latencyMs": 1328,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "67057b57-6c6e-4fce-b2b8-2959c80f5c24"
+        },
+        {
+          "step": 3,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "6cb15b757bb7126276960d98930847358e1445c0454bcc98a701c22d3a2a595b",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"A\",\"A\",\"Q\",\"A\",\"K\"],\"last_play\":{\"count\":1,\"player\":\"P1\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P1\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"Joker\"],\"penalty_player\":\"P2\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"}],\"round\":3,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 447,
+          "completionTokens": 6,
+          "latencyMs": 1235,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "96def0e5-1d10-4f2f-906c-ecfaee0d506b"
+        },
+        {
+          "step": 4,
+          "action": {
+            "play": [
+              "A",
+              "A"
+            ]
+          },
+          "stateHash": "a2b05d40ea85c38a3677ba844cd74a668849ae643c16d7764d801fea456f5531",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"A\",\"A\",\"Q\",\"A\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P1\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"Joker\"],\"penalty_player\":\"P2\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"}],\"round\":3,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":5,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\",\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 452,
+          "completionTokens": 9,
+          "latencyMs": 969,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "521c5de7-5277-48ef-b0b5-3aba103e6f0c"
+        },
+        {
+          "step": 5,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "6304b518de10c0410cba68f406e04c0b203c5682c764952e2894ef9ec5f72d6d",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P2\",\"current_player\":\"P1\",\"forced_challenge\":false,\"hand\":[\"Q\",\"A\",\"K\"],\"last_play\":{\"count\":2,\"player\":\"P1\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P1\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P2\",\"type\":\"challenge\"},{\"cards\":[\"Joker\"],\"penalty_player\":\"P2\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"}],\"round\":3,\"seat\":\"P2\",\"seats\":[{\"alive\":true,\"card_count\":2,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 559,
+          "completionTokens": 6,
+          "latencyMs": 1516,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "2ac32115-6638-4576-a206-84099505dd09"
+        }
+      ]
+    },
+    {
+      "runId": "c71011c8-e74e-4f33-b167-a6d0debb2029",
+      "createdAt": "2026-11-21T12:52:48.356Z",
+      "updatedAt": "2026-11-21T12:52:54.135Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "history",
+        "seat": "P3",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "c71011c8-e74e-4f33-b167-a6d0debb2029",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1282,
+        "totalTokens": 2365,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "ef87dbc7f9ed90555ab64da46b85ffc0b96c2b3309abedafb794d82f4e898e12",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"A\",\"Q\",\"A\",\"K\",\"Q\"],\"last_play\":{\"count\":1,\"player\":\"P2\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"}],\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 337,
+          "completionTokens": 6,
+          "latencyMs": 1282,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "34f3c8f3-4999-4b0f-b3d9-a7263eec8b8d"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q"
+            ]
+          },
+          "stateHash": "1b72e6dbc74c3535e1541b21db3688483828689b8c73a391f353ad451ca13369",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"A\",\"Q\",\"A\",\"K\",\"Q\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"}],\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 342,
+          "completionTokens": 7,
+          "latencyMs": 1266,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "300a3515-6843-499e-9bf4-741f56d05dec"
+        },
+        {
+          "step": 3,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "c5ab19915514047189ee566efcf7aaf6d3f977345841cf1d88a361b8a9294bb3",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "K",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P2",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"A\",\"A\",\"K\",\"Q\"],\"last_play\":{\"count\":2,\"player\":\"P2\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"}],\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":1,\"id\":\"P1\"},{\"alive\":true,\"card_count\":2,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 451,
+          "completionTokens": 6,
+          "latencyMs": 1094,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "3ee9e1a6-758b-4c35-b64c-1c83331fe881"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "6186e3896557ed6f9d1b4bc3974b82363be8c099dfe7eab5e124ea272a7b8cf3",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"Q\",\"A\",\"A\",\"A\",\"A\"],\"last_play\":{\"count\":2,\"player\":\"P2\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P2\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"}],\"round\":2,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 552,
+          "completionTokens": 6,
+          "latencyMs": 1016,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "a4e28ef7-66a2-4730-a58d-a351aee6ed84"
+        },
+        {
+          "step": 5,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "9a922b30b48a2b4659eae4285a3b4eefef057e949b7f3888f46ad5c096f1f45f",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "A",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 4,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"K\",\"Q\",\"A\",\"Q\",\"K\"],\"last_play\":{\"count\":2,\"player\":\"P2\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"K\",\"A\"],\"penalty_player\":\"P2\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"}],\"round\":3,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 652,
+          "completionTokens": 6,
+          "latencyMs": 922,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "3ce82891-ca4c-4432-ac14-2ff91e63c5ef"
+        }
+      ]
+    },
+    {
+      "runId": "fad26967-fcd7-4503-b6bb-02e53500e63c",
+      "createdAt": "2026-11-21T12:52:48.379Z",
+      "updatedAt": "2026-11-21T12:52:55.593Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "state",
+        "seat": "P3",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "fad26967-fcd7-4503-b6bb-02e53500e63c",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1782,
+        "totalTokens": 1399,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "ef87dbc7f9ed90555ab64da46b85ffc0b96c2b3309abedafb794d82f4e898e12",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"A\",\"Q\",\"A\",\"K\",\"Q\"],\"last_play\":{\"count\":1,\"player\":\"P2\"},\"phase\":\"challenge\",\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 277,
+          "completionTokens": 6,
+          "latencyMs": 1500,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "b6a28700-bc8c-4a02-b84b-6f1e1feae93c"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q"
+            ]
+          },
+          "stateHash": "1b72e6dbc74c3535e1541b21db3688483828689b8c73a391f353ad451ca13369",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"A\",\"Q\",\"A\",\"K\",\"Q\"],\"last_play\":null,\"phase\":\"play\",\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 267,
+          "completionTokens": 7,
+          "latencyMs": 1156,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "62dfc92f-bb88-45be-ab8e-3efad9ff49ca"
+        },
+        {
+          "step": 3,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "c5ab19915514047189ee566efcf7aaf6d3f977345841cf1d88a361b8a9294bb3",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "K",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P2",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"A\",\"A\",\"K\",\"Q\"],\"last_play\":{\"count\":2,\"player\":\"P2\"},\"phase\":\"challenge\",\"round\":1,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":1,\"id\":\"P1\"},{\"alive\":true,\"card_count\":2,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":3,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 275,
+          "completionTokens": 6,
+          "latencyMs": 1266,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "058fa9b9-2eae-48e7-a9d1-694fb10cd899"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "1a99e005c30a0a67d0163032c4af6138ad724c038fde8646e7b748992a022e35",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P3\",\"current_player\":\"P2\",\"forced_challenge\":false,\"hand\":[\"Q\",\"A\",\"A\",\"A\",\"A\"],\"last_play\":{\"count\":2,\"player\":\"P2\"},\"phase\":\"challenge\",\"round\":2,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 277,
+          "completionTokens": 6,
+          "latencyMs": 1782,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "56bdac37-ad37-4ec5-bff7-bf1f6750290b"
+        },
+        {
+          "step": 5,
+          "action": {
+            "play": [
+              "A",
+              "A",
+              "A"
+            ]
+          },
+          "stateHash": "b3de31561d48e42589c9069ef62470da0670d14803443a899f9f6e99cab04366",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 3
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Q\",\"A\",\"A\",\"A\",\"A\"],\"last_play\":null,\"phase\":\"play\",\"round\":2,\"seat\":\"P3\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":5,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\",\"A\",\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 267,
+          "completionTokens": 11,
+          "latencyMs": 1172,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "78e4a63e-a278-42f7-932f-104edd253938"
+        }
+      ]
+    },
+    {
+      "runId": "9bb1704e-1992-4f15-b549-993b1a5933aa",
+      "createdAt": "2026-11-21T12:52:48.393Z",
+      "updatedAt": "2026-11-21T12:52:54.511Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "state",
+        "seat": "P4",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "9bb1704e-1992-4f15-b549-993b1a5933aa",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1359,
+        "totalTokens": 1405,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "c57d67dc7ffa84e39a79847c0ecfe1e1d922251b95598727941af46470664aa1",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"Joker\",\"Joker\"],\"last_play\":{\"count\":2,\"player\":\"P3\"},\"phase\":\"challenge\",\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":3,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 279,
+          "completionTokens": 6,
+          "latencyMs": 1359,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "997deb81-5c19-4510-86c9-2f288419845d"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q",
+              "Q",
+              "Q"
+            ]
+          },
+          "stateHash": "2354bc76cacb3c097b135d161e6de760d480c8ba3a38ccf7295934ae81e85a5a",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 3
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"Joker\",\"Joker\"],\"last_play\":null,\"phase\":\"play\",\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":3,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"Q\",\"Q\",\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 269,
+          "completionTokens": 11,
+          "latencyMs": 1125,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "b500ae04-89f1-43c1-ae8b-5613fa249941"
+        },
+        {
+          "step": 3,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "6af4d65be6cbfc05b1c05129f51cdaa2d50061927843f5563fd41f5e49334e82",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "A",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"Joker\"],\"last_play\":{\"count\":2,\"player\":\"P3\"},\"phase\":\"challenge\",\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":1,\"id\":\"P1\"},{\"alive\":true,\"card_count\":2,\"id\":\"P2\"},{\"alive\":true,\"card_count\":1,\"id\":\"P3\"},{\"alive\":true,\"card_count\":2,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 273,
+          "completionTokens": 6,
+          "latencyMs": 1250,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "9c3fb955-fa1a-4ef7-8bb9-123eed5c56e9"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "f73878e1b133b8e2cfe7a2f71929dba2359eca29ff7730da41561f5feb5ca592",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"A\",\"Joker\",\"K\"],\"last_play\":{\"count\":1,\"player\":\"P3\"},\"phase\":\"challenge\",\"round\":3,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 279,
+          "completionTokens": 6,
+          "latencyMs": 1047,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "38b4d8de-988f-49e9-9972-c83385965e43"
+        },
+        {
+          "step": 5,
+          "action": {
+            "play": [
+              "A"
+            ]
+          },
+          "stateHash": "a377001cb0aa60edc18032b11bc6e5fef3075da66cd04c6fc06bbb94119b35db",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"A\",\"Joker\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"round\":3,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 269,
+          "completionTokens": 7,
+          "latencyMs": 985,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "66136359-1494-4540-81ff-e5e32e669a5b"
+        }
+      ]
+    },
+    {
+      "runId": "82ff7e57-f6f8-4be0-8f7a-25d0570261cf",
+      "createdAt": "2026-11-21T12:52:48.410Z",
+      "updatedAt": "2026-11-21T12:52:54.714Z",
+      "config": {
+        "suiteVersion": "shortgame-v1",
+        "mode": "llm",
+        "model": "deepseek-chat",
+        "strategy": "history",
+        "seat": "P4",
+        "seed": 1204,
+        "stepLimit": 5,
+        "maxAttempts": 1,
+        "maxCalls": 5,
+        "maxOutputTokens": 1024,
+        "timeoutSeconds": 45,
+        "temperature": 0
+      },
+      "report": {
+        "runId": "82ff7e57-f6f8-4be0-8f7a-25d0570261cf",
+        "status": "SUCCEEDED",
+        "mode": "llm",
+        "suiteVersion": "shortgame-v1",
+        "totalCases": 1,
+        "completedCases": 1,
+        "successCases": 1,
+        "failureCases": 0,
+        "callCount": 5,
+        "committedSteps": 5,
+        "p95LatencyMs": 1438,
+        "totalTokens": 2557,
+        "unfinishedAttempts": 0,
+        "errorCounts": {},
+        "lastError": null,
+        "usageNote": "callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值",
+        "mock": false
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "c57d67dc7ffa84e39a79847c0ecfe1e1d922251b95598727941af46470664aa1",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "round",
+              "round": 1,
+              "target": "Q"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"Joker\",\"Joker\"],\"last_play\":{\"count\":2,\"player\":\"P3\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"}],\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":3,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 368,
+          "completionTokens": 6,
+          "latencyMs": 1062,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "29fc9324-2b95-47a4-b9c7-d021b13c2d45"
+        },
+        {
+          "step": 2,
+          "action": {
+            "play": [
+              "Q",
+              "Q",
+              "Q"
+            ]
+          },
+          "stateHash": "2354bc76cacb3c097b135d161e6de760d480c8ba3a38ccf7295934ae81e85a5a",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 3
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Q\",\"Q\",\"Q\",\"Joker\",\"Joker\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"}],\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":3,\"id\":\"P1\"},{\"alive\":true,\"card_count\":4,\"id\":\"P2\"},{\"alive\":true,\"card_count\":3,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"play\":[\"Q\",\"Q\",\"Q\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 373,
+          "completionTokens": 11,
+          "latencyMs": 1219,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "dd13cd67-363a-406d-899c-0e927f63c9c6"
+        },
+        {
+          "step": 3,
+          "action": {
+            "challenge": true
+          },
+          "stateHash": "6af4d65be6cbfc05b1c05129f51cdaa2d50061927843f5563fd41f5e49334e82",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "A",
+                "A"
+              ],
+              "valid": false,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 2,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": true
+            },
+            {
+              "type": "reveal",
+              "cards": [
+                "Joker",
+                "A"
+              ],
+              "valid": true,
+              "penalty_player": "P3",
+              "shot": "blank"
+            },
+            {
+              "type": "round",
+              "round": 3,
+              "target": "A"
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 1
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"Joker\"],\"last_play\":{\"count\":2,\"player\":\"P3\"},\"phase\":\"challenge\",\"public_history\":[{\"round\":1,\"target\":\"Q\",\"type\":\"round\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":3,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"}],\"round\":1,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":1,\"id\":\"P1\"},{\"alive\":true,\"card_count\":2,\"id\":\"P2\"},{\"alive\":true,\"card_count\":1,\"id\":\"P3\"},{\"alive\":true,\"card_count\":2,\"id\":\"P4\"}],\"target_card\":\"Q\"}",
+          "content": "{\"challenge\":true}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 478,
+          "completionTokens": 6,
+          "latencyMs": 1438,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "6f37f496-ea25-48d3-955b-f975fa12152c"
+        },
+        {
+          "step": 4,
+          "action": {
+            "challenge": false
+          },
+          "stateHash": "f73878e1b133b8e2cfe7a2f71929dba2359eca29ff7730da41561f5feb5ca592",
+          "terminal": false,
+          "reason": null,
+          "events": [
+            {
+              "type": "challenge",
+              "seat": "P4",
+              "decision": false
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":\"P4\",\"current_player\":\"P3\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"A\",\"Joker\",\"K\"],\"last_play\":{\"count\":1,\"player\":\"P3\"},\"phase\":\"challenge\",\"public_history\":[{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":3,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"A\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"}],\"round\":3,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"challenge\":false}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 656,
+          "completionTokens": 6,
+          "latencyMs": 1062,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "dbc1a6ea-5bde-4671-84e8-107274f8cca9"
+        },
+        {
+          "step": 5,
+          "action": {
+            "play": [
+              "A"
+            ]
+          },
+          "stateHash": "a377001cb0aa60edc18032b11bc6e5fef3075da66cd04c6fc06bbb94119b35db",
+          "terminal": true,
+          "reason": "step_limit",
+          "events": [
+            {
+              "type": "play",
+              "seat": "P4",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P1",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P1",
+              "count": 2
+            },
+            {
+              "type": "challenge",
+              "seat": "P2",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P2",
+              "count": 1
+            },
+            {
+              "type": "challenge",
+              "seat": "P3",
+              "decision": false
+            },
+            {
+              "type": "play",
+              "seat": "P3",
+              "count": 2
+            }
+          ],
+          "prompt": "你是四人牌桌的一名玩家。目标是在对局中存活并最终获胜。每次只返回一个 JSON 对象。出牌时从自己的手牌中暗出 1–3 张，每张都宣称是本轮目标牌，Joker 也算真牌。格式为 {\"play\":[\"Q\"]}。在质疑阶段，以 {\"challenge\":true} 或 {\"challenge\":false} 回答。质疑会翻开上一手，有假牌则出牌者受罚，全是真牌则质疑者受罚；受罚者可能出局，其余玩家重新发牌。forced_challenge 为 true 时必须质疑。\n{\"challenger\":null,\"current_player\":\"P4\",\"forced_challenge\":false,\"hand\":[\"Joker\",\"K\",\"A\",\"Joker\",\"K\"],\"last_play\":null,\"phase\":\"play\",\"public_history\":[{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"},{\"count\":3,\"seat\":\"P4\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P1\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P4\",\"type\":\"challenge\"},{\"cards\":[\"A\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":false},{\"round\":2,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":true,\"seat\":\"P3\",\"type\":\"challenge\"},{\"cards\":[\"Joker\",\"A\"],\"penalty_player\":\"P3\",\"shot\":\"blank\",\"type\":\"reveal\",\"valid\":true},{\"round\":3,\"target\":\"A\",\"type\":\"round\"},{\"count\":1,\"seat\":\"P1\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P2\",\"type\":\"challenge\"},{\"count\":2,\"seat\":\"P2\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P3\",\"type\":\"challenge\"},{\"count\":1,\"seat\":\"P3\",\"type\":\"play\"},{\"decision\":false,\"seat\":\"P4\",\"type\":\"challenge\"}],\"round\":3,\"seat\":\"P4\",\"seats\":[{\"alive\":true,\"card_count\":4,\"id\":\"P1\"},{\"alive\":true,\"card_count\":3,\"id\":\"P2\"},{\"alive\":true,\"card_count\":4,\"id\":\"P3\"},{\"alive\":true,\"card_count\":5,\"id\":\"P4\"}],\"target_card\":\"A\"}",
+          "content": "{\"play\":[\"A\"]}",
+          "modelVersion": "deepseek-flash",
+          "promptTokens": 646,
+          "completionTokens": 7,
+          "latencyMs": 1188,
+          "outcome": "SUCCESS",
+          "errorType": null,
+          "errorMessage": null,
+          "retryable": false,
+          "requestId": null,
+          "attemptId": "eefc9526-dcb3-4e92-8e97-fe8567b730ce"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "state": {
+      "scheduled": 4,
+      "completed": 4,
+      "committedActions": 20,
+      "reservedCalls": 20,
+      "callsPerScheduledGame": 5.0,
+      "unknownAttempts": 0,
+      "errorCounts": {},
+      "terminalReasons": {
+        "step_limit": 4
+      }
+    },
+    "history": {
+      "scheduled": 4,
+      "completed": 4,
+      "committedActions": 20,
+      "reservedCalls": 20,
+      "callsPerScheduledGame": 5.0,
+      "unknownAttempts": 0,
+      "errorCounts": {},
+      "terminalReasons": {
+        "step_limit": 4
+      }
+    }
+  }
+}

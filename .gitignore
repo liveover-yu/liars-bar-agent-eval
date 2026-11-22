@@ -160,6 +160,7 @@ cython_debug/
 #.idea/
 
 # 本地任务数据库、worker 运行输出与开发依赖
+frontend/node_modules/
 control-plane/data/
 .local/
 analysis/runs/

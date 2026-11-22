@@ -1,5 +1,7 @@
 .git
 .venv
+frontend/node_modules
+frontend/dist
 .local
 **/__pycache__
 **/target
@@ -8,6 +10,9 @@ analysis/results
 analysis/runs
 demo_records
 game_records
-practice
+practice/*
+!practice/offline_table/
+practice/offline_table/*
+!practice/offline_table/game_engine.py
 .env
 *.log

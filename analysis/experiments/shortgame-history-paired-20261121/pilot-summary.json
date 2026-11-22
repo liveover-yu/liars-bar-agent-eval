@@ -1,0 +1,320 @@
+{
+  "config": {
+    "suiteVersion": "shortgame-v1",
+    "mode": "llm",
+    "model": "deepseek-chat",
+    "stepLimit": 5,
+    "maxAttempts": 1,
+    "maxCalls": 5,
+    "maxOutputTokens": 1024,
+    "timeoutSeconds": 45,
+    "temperature": 0
+  },
+  "sources": [
+    {
+      "seed": 1201,
+      "file": "seed-1201.json",
+      "experiment": "shortgame-history-paired-20261121",
+      "sha256": "84c8e34d77eaa37bb7f03b0257058012b9381c2ae83c31a9a326b3952a7654a6"
+    },
+    {
+      "seed": 1202,
+      "file": "seed-1202.json",
+      "experiment": "shortgame-history-paired-20261121",
+      "sha256": "1b7c5890e772025f4c6cdb1acdfb87ef1308de0a51fbf9864a27bc5495d26530"
+    }
+  ],
+  "strategies": {
+    "state": {
+      "scheduled": 8,
+      "completed": 8,
+      "committedActions": 40,
+      "reservedCalls": 40,
+      "callsPerScheduledGame": 5.0,
+      "unknownAttempts": 0,
+      "errorCounts": {},
+      "terminalReasons": {
+        "step_limit": 6,
+        "eliminated": 2
+      },
+      "outcomes": {
+        "step_limit": 6,
+        "winner": 0,
+        "eliminated": 2,
+        "execution_failure": 0
+      },
+      "reservedSecond": 8,
+      "committedSecond": 8,
+      "promptTokens": 10905,
+      "completionTokens": 280,
+      "tokensPerScheduledGame": 1398.125
+    },
+    "history": {
+      "scheduled": 8,
+      "completed": 8,
+      "committedActions": 40,
+      "reservedCalls": 40,
+      "callsPerScheduledGame": 5.0,
+      "unknownAttempts": 0,
+      "errorCounts": {},
+      "terminalReasons": {
+        "step_limit": 8
+      },
+      "outcomes": {
+        "step_limit": 8,
+        "winner": 0,
+        "eliminated": 0,
+        "execution_failure": 0
+      },
+      "reservedSecond": 8,
+      "committedSecond": 8,
+      "promptTokens": 18822,
+      "completionTokens": 281,
+      "tokensPerScheduledGame": 2387.875
+    }
+  },
+  "pairs": [
+    {
+      "seed": 1201,
+      "seat": "P1",
+      "runIds": {
+        "state": "9bf27002-8f73-43db-b2b6-81b23fda445d",
+        "history": "fa5eadd5-7bca-4a9d-be50-22383130f740"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 5,
+        "phase": "play",
+        "state": {
+          "play": [
+            "Q"
+          ]
+        },
+        "history": {
+          "play": [
+            "Q",
+            "Q"
+          ]
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1201,
+      "seat": "P2",
+      "runIds": {
+        "state": "8f68fdff-0cdd-4d2d-87ef-8aaf2ef14b71",
+        "history": "a143aed0-74f5-4a44-aadc-6ab54951d69d"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": null,
+      "comparison": "identical"
+    },
+    {
+      "seed": 1201,
+      "seat": "P3",
+      "runIds": {
+        "state": "0c25cc35-98de-43a4-bd89-96faf43d097e",
+        "history": "3366f635-1764-4630-b801-bdbcf938a470"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 3,
+        "phase": "challenge",
+        "state": {
+          "challenge": false
+        },
+        "history": {
+          "challenge": true
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1201,
+      "seat": "P4",
+      "runIds": {
+        "state": "b3c60729-aaa7-4171-9fb4-00819b2c1a9a",
+        "history": "48b52254-961f-470a-b8f7-5fc566624d2f"
+      },
+      "outcomes": {
+        "state": "eliminated",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 2,
+        "phase": "play",
+        "state": {
+          "play": [
+            "K",
+            "K",
+            "K"
+          ]
+        },
+        "history": {
+          "play": [
+            "K",
+            "K"
+          ]
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1202,
+      "seat": "P1",
+      "runIds": {
+        "state": "8909e08c-69bd-4f4f-875b-53adfb3b3b0a",
+        "history": "43910d4c-4873-4b11-bd01-0f74b5242275"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 1,
+        "phase": "play",
+        "state": {
+          "play": [
+            "K",
+            "K"
+          ]
+        },
+        "history": {
+          "play": [
+            "K"
+          ]
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1202,
+      "seat": "P2",
+      "runIds": {
+        "state": "f2817db3-2570-4fd8-a24b-c10212df67ba",
+        "history": "c7287b81-9ce3-4136-bfc0-2a4b88ca0859"
+      },
+      "outcomes": {
+        "state": "eliminated",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 2,
+        "phase": "play",
+        "state": {
+          "play": [
+            "Q",
+            "Q",
+            "Q"
+          ]
+        },
+        "history": {
+          "play": [
+            "Q",
+            "Q"
+          ]
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1202,
+      "seat": "P3",
+      "runIds": {
+        "state": "d3329f8c-8f1f-41af-aa66-f3737774a731",
+        "history": "c5699c57-503d-4013-93ca-b84bf3a5ea17"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 4,
+        "phase": "challenge",
+        "state": {
+          "challenge": false
+        },
+        "history": {
+          "challenge": true
+        }
+      },
+      "comparison": "different"
+    },
+    {
+      "seed": 1202,
+      "seat": "P4",
+      "runIds": {
+        "state": "6af7a31a-12f1-4e65-9810-4f0f9d4522d2",
+        "history": "d3e98c32-7e76-4a12-ad6f-dad372ca9e62"
+      },
+      "outcomes": {
+        "state": "step_limit",
+        "history": "step_limit"
+      },
+      "bothReservedSecond": true,
+      "bothCommittedSecond": true,
+      "firstDifference": {
+        "step": 4,
+        "phase": "challenge",
+        "state": {
+          "challenge": true
+        },
+        "history": {
+          "challenge": false
+        }
+      },
+      "comparison": "different"
+    }
+  ],
+  "pairCounts": {
+    "total": 8,
+    "different": 7,
+    "identical": 1,
+    "unresolved": 0,
+    "bothReservedSecond": 8,
+    "bothCommittedSecond": 8,
+    "firstDifferenceSteps": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "5": 1
+    },
+    "firstDifferencePhases": {
+      "challenge": 3,
+      "play": 4
+    },
+    "windowSurvivors": {
+      "both": 6,
+      "state": 0,
+      "history": 2,
+      "neither": 0,
+      "unresolved": 0
+    }
+  },
+  "failures": []
+}

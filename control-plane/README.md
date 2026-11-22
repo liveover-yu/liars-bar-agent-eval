@@ -1,6 +1,6 @@
 # Java 任务控制面
 
-Java 21 / Spring Boot 3.5，Spring JDBC + Flyway。Java 管理任务、租约、调用预算和逐 case checkpoint，Python worker 执行 probe-v2 探针。默认 mock 模式不调用模型；LLM 模式由 worker 读取模型 API 凭证，Java 不接收或保存该凭证。
+Java 21 / Spring Boot 3.5，Spring JDBC + Flyway。Java 管理任务、租约、调用预算和检查点。Python Worker 执行 `probe-v2` 单步探针或 `shortgame-v1` 多步短局。短局在每个成功动作后提交检查点，通过 `GET /api/runs/{id}/steps` 查询轨迹。默认使用 mock，真实模型凭证由 Worker 读取。[短局请求示例及回放](../docs/shortgame.md)
 
 ## 运行
 

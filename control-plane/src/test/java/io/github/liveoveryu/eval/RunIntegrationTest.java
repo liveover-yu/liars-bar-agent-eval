@@ -230,6 +230,101 @@ class RunIntegrationTest {
         assertThat(runs.results(claim.runId(),0,10).items().getFirst()).containsEntry("prompt","")
             .containsEntry("requestId","req-1").containsEntry("workerCodeHash","a".repeat(64));
     }
+    private Claim shortGame(int attempts, int calls, int limit) {
+        CreateRequest request = new CreateRequest("mock",null,null,null,null,42L,null,attempts,calls,
+                null,null,SHORT_GAME,"history","P3",limit);
+        runs.create("short",request);
+        assertThat(runs.create("short",request).created()).isFalse();
+        return runs.claim("first");
+    }
+
+    private String stepAttempt(Claim claim, int step) {
+        String uuid = UUID.randomUUID().toString();
+        runs.reserve(claim.runId(), new AttemptRequest(claim.leaseToken(), "game:0", uuid, step));
+        return uuid;
+    }
+
+    private StepRequest action(String lease, int n, boolean terminal) {
+        return new StepRequest(lease,n,Map.of("challenge",false),"a".repeat(64),terminal,
+                terminal ? "eliminated" : null,List.of(Map.of("actor","P3")),"visible","raw","mock-policy",
+                12L,2L,3L,"SUCCESS",null,null,false,"request-123");
+    }
+
+    @Test void stepCommitIsAtomicAndReplayableWhileTheGameRemainsOpen() throws Exception {
+        Claim claim = shortGame(2,4,2);
+        String id = claim.runId(), token = claim.leaseToken();
+        assertThat(claim.suiteVersion()).isEqualTo(SHORT_GAME);
+        assertThat(claim.cases()).containsExactly(new CaseView("game:0","game",0,42));
+        errorCode("STEP_CONFLICT", () -> stepAttempt(claim,2));
+        String first = stepAttempt(claim,1);
+        assertThat(runs.reserve(id,new AttemptRequest(token,"game:0",first,1)).created()).isFalse();
+        errorCode("STEP_IN_PROGRESS", () -> stepAttempt(claim,1));
+        errorCode("INVALID_REQUEST", () -> runs.finish(id,first,success(token)));
+        concurrently(4, i -> runs.finishStep(id,first,action(token,1,false)));
+        errorCode("ATTEMPT_CONFLICT", () -> runs.finishStep(id,first,action(token,1,true)));
+        assertThat(runs.get(id).completedCases()).isZero();
+        assertThat(runs.steps(id)).singleElement().satisfies(entry ->
+                assertThat(entry).containsEntry("step",1).containsEntry("content","raw")
+                        .containsEntry("requestId","request-123").doesNotContainKey("leaseToken"));
+        errorCode("STEP_CONFLICT", () -> stepAttempt(claim,1));
+        String second = stepAttempt(claim,2);
+        errorCode("INVALID_REQUEST", () -> runs.finishStep(id,second,action(token,2,false)));
+        runs.finishStep(id,second,action(token,2,true));
+        assertThat(runs.complete(id,token).status()).isEqualTo("SUCCEEDED");
+        assertThat(runs.report(id)).containsEntry("committedSteps",2).containsEntry("callCount",2)
+                .containsEntry("totalTokens",28L).doesNotContainKeys("challengeRate","agreementWithReference");
+    }
+
+    @Test void takeoverRetainsActionsAndUnknownCostAndFencesOldActors() {
+        Claim old = shortGame(2,4,2);
+        String id = old.runId();
+        runs.finishStep(id,stepAttempt(old,1),action(old.leaseToken(),1,false));
+        String lost = stepAttempt(old,2);
+        clock.advance(30001);
+        Claim next = runs.claim("replacement");
+        assertThat(runs.steps(id)).hasSize(1);
+        errorCode("LEASE_LOST", () -> runs.finishStep(id,lost,action(old.leaseToken(),2,true)));
+        errorCode("LEASE_LOST", () -> runs.finishStep(id,lost,action(next.leaseToken(),2,true)));
+        runs.finishStep(id,stepAttempt(next,2),action(next.leaseToken(),2,true));
+        assertThat(runs.steps(id)).extracting(step -> step.get("step")).containsExactly(1,2);
+        assertThat(runs.complete(id,next.leaseToken()).status()).isEqualTo("SUCCEEDED");
+        assertThat(runs.report(id)).containsEntry("unfinishedAttempts",1L).containsEntry("callCount",3);
+    }
+
+    @Test void retryableIllegalMoveDoesNotAdvanceStateAndExhaustedStepFails() {
+        Claim claim = shortGame(2,6,3);
+        String id = claim.runId(), token = claim.leaseToken();
+        StepRequest error = new StepRequest(token,1,null,null,false,null,List.of(),"visible","illegal","mock",
+                7L,2L,6L,"ERROR","ILLEGAL_ACTION","not in hand",true,null);
+        assertThat(runs.finishStep(id,stepAttempt(claim,1),error)).containsEntry("caseStatus","PENDING");
+        assertThat(runs.steps(id)).isEmpty();
+        assertThat(runs.finishStep(id,stepAttempt(claim,1),error)).containsEntry("caseStatus","ERROR");
+        assertThat(runs.complete(id,token).status()).isEqualTo("FAILED");
+        assertThat(runs.report(id)).containsEntry("committedSteps",0).containsEntry("callCount",2)
+                .containsEntry("errorCounts",Map.of("ILLEGAL_ACTION",2L));
+    }
+
+    @Test void resumeUsesPerStepBudgetAndNeverResetsRunBudget() {
+        Claim claim = shortGame(1,2,3);
+        String id = claim.runId();
+        runs.finishStep(id,stepAttempt(claim,1),action(claim.leaseToken(),1,false));
+        runs.cancel(id);
+        assertThat(runs.resume(id).status()).isEqualTo("QUEUED");
+        Claim next = runs.claim("next");
+        runs.finishStep(id,stepAttempt(next,2),action(next.leaseToken(),2,false));
+        errorCode("BUDGET_EXHAUSTED", () -> stepAttempt(next,3));
+        runs.cancel(id);
+        errorCode("BUDGET_EXHAUSTED", () -> runs.resume(id));
+    }
+
+    @Test void legacyProbeConfigRetainsOriginalCanonicalPayloadAndHash() throws Exception {
+        CreateResult first = runs.create("legacy",null);
+        String original = "{\"mode\":\"mock\",\"model\":\"mock-policy\",\"boards\":[\"noQ_1\",\"noQ_2\",\"noQ_3\",\"noQ_A2\",\"noQ_A3\",\"AJJ_2\",\"QQQ_2\",\"QQJ_3\"],\"ruleBase\":\"neutral\",\"repeats\":1,\"seed\":0,\"temperature\":0.0,\"maxAttempts\":3,\"maxCalls\":144,\"timeoutSeconds\":30,\"maxOutputTokens\":512}";
+        String persisted = db.queryForObject("SELECT config_json FROM eval_run WHERE run_id=?",String.class,first.run().runId());
+        assertThat(persisted).isEqualTo(original);
+        assertThat(runs.create("legacy",json.readValue("{\"suiteVersion\":\"probe-v2\"}", CreateRequest.class)).created()).isFalse();
+    }
+
     @Test void resumeRefusesUnrecoverableCaseAttemptBudget() {
         create(1,6); Claim claim=runs.claim("w"); reserve(claim,claim.cases().getFirst().caseId());
         runs.cancel(claim.runId());

@@ -80,6 +80,44 @@ def _token_count(usage: dict, key: str) -> int:
     return value if type(value) is int and value >= 0 else 0
 
 
+def invoke_model(prompt: str, config: dict, seed: int, *, client_factory=None) -> dict:
+    """Issue one provider request after reservation, with no implicit retries."""
+    content = ""
+    error = {}
+    client = None
+    try:
+        if client_factory is None:
+            from llm_client import LLMClient
+            client_factory = LLMClient
+        client = client_factory(
+            temperature=config["temperature"], seed=seed, max_retries=0,
+            timeout=config["timeoutSeconds"], max_output_tokens=config["maxOutputTokens"],
+        )
+        content, _ = client.chat([{"role": "user", "content": prompt}], model=config["model"])
+    except Exception as exc:
+        category, retryable, message = classify_error(exc)
+        error = dict(outcome="ERROR", retryable=retryable, errorType=category, errorMessage=message)
+    finally:
+        metadata = getattr(client, "last_response", None) or {}
+        close = getattr(client, "close", None)
+        if close is not None:
+            try:
+                close()
+            except Exception as exc:
+                logging.getLogger("eval_worker").warning(json.dumps({
+                    "event": "provider_close_failed", "exceptionType": type(exc).__name__,
+                }))
+    usage = metadata.get("usage")
+    if not isinstance(usage, dict):
+        usage = {}
+    return {
+        "content": content, "modelVersion": str(metadata.get("model") or config["model"]),
+        "promptTokens": _token_count(usage, "prompt_tokens"),
+        "completionTokens": _token_count(usage, "completion_tokens"),
+        "requestId": metadata.get("request_id"), **error,
+    }
+
+
 class CaseEvaluator:
     def __init__(self, *, client_factory=None, cases=None, render=None, clock=time.monotonic):
         self._client_factory = client_factory
@@ -109,9 +147,6 @@ class CaseEvaluator:
     def evaluate(self, prepared: PreparedCase, config: dict, spec: dict) -> dict:
         """The caller reserves a durable attempt before invoking this method."""
         started = self._clock()
-        content = ""
-        metadata = {}
-        model_version = config["model"]
         if self._code_hash is None:
             self._code_hash = source_fingerprint()
         outcome = {
@@ -125,70 +160,28 @@ class CaseEvaluator:
             "prompt": prepared.prompt,
             "workerCodeHash": self._code_hash,
             "suiteVersion": SUITE_VERSION,
+            "promptTokens": 0, "completionTokens": 0, "requestId": None,
         }
         if config["mode"] == "mock":
             # A seeded coin exercises both results. It is not a real model score
             # and deliberately does not just copy the reference answer.
             choice = random.Random(spec["seed"]).random() < 0.5
-            content = json.dumps({
+            outcome["content"] = json.dumps({
                 "was_challenged": choice,
                 "challenge_reason": "seeded mock; no model API request was made",
             }, ensure_ascii=False)
-            model_version = "mock-policy-v1"
+            outcome["modelVersion"] = "mock-policy-v1"
             outcome["wasChallenged"] = choice
         elif config["mode"] == "llm":
-            client = None
-            try:
-                factory = self._client_factory
-                if factory is None:
-                    from llm_client import LLMClient
-                    factory = LLMClient
-                client = factory(
-                    temperature=config["temperature"],
-                    seed=spec["seed"],
-                    max_retries=0,
-                    timeout=config["timeoutSeconds"],
-                    max_output_tokens=config["maxOutputTokens"],
-                )
-                content, _ = client.chat(
-                    [{"role": "user", "content": prepared.prompt}], model=config["model"]
-                )
-                metadata = getattr(client, "last_response", None) or {}
+            outcome.update(invoke_model(prepared.prompt, config, spec["seed"], client_factory=self._client_factory))
+            if outcome["outcome"] == "SUCCESS":
                 try:
-                    outcome["wasChallenged"] = parse_choice(content)
+                    outcome["wasChallenged"] = parse_choice(outcome["content"])
                 except ValueError as exc:
                     outcome.update(
                         outcome="ERROR", retryable=True, errorType="FORMAT", errorMessage=str(exc)
                     )
-            except Exception as exc:
-                if client is not None:
-                    metadata = getattr(client, "last_response", None) or {}
-                category, retryable, message = classify_error(exc)
-                outcome.update(
-                    outcome="ERROR", retryable=retryable, errorType=category, errorMessage=message
-                )
-            finally:
-                close = getattr(client, "close", None)
-                if close is not None:
-                    try:
-                        close()
-                    except Exception as exc:
-                        # Cleanup is not an inference failure: repeating the
-                        # call would spend budget for an answer already known.
-                        logging.getLogger("eval_worker").warning(json.dumps({
-                            "event": "provider_close_failed", "exceptionType": type(exc).__name__,
-                        }))
         else:
             raise SuiteMismatch("unknown evaluation mode")
-        usage = metadata.get("usage") or {}
-        if not isinstance(usage, dict):
-            usage = {}
-        outcome.update(
-            latencyMs=max(0, round((self._clock() - started) * 1000)),
-            promptTokens=_token_count(usage, "prompt_tokens"),
-            completionTokens=_token_count(usage, "completion_tokens"),
-            modelVersion=str(metadata.get("model") or model_version),
-            requestId=metadata.get("request_id"),
-            content=content,
-        )
+        outcome["latencyMs"] = max(0, round((self._clock() - started) * 1000))
         return outcome

@@ -122,6 +122,10 @@ def main():
             conflict = request("POST", "/api/runs", dict(body, seed=43), idempotency_key, 409)
             assert conflict["code"] == "IDEMPOTENCY_CONFLICT", conflict
 
+            # This synthetic owner has no heartbeat. Load the probe dependencies
+            # before starting its short lease, just as a warm worker would.
+            from analysis.probe import make_cases, render_prompt
+            probes = {case.probe_id: case for case in make_cases()}
             claim = request("POST", "/api/worker/claims", {"workerId": "checkpoint-owner"})
             assert claim["runId"] == run_id
             token = claim["leaseToken"]
@@ -133,8 +137,7 @@ def main():
             duplicate = request("POST", worker_path + "/attempts", reserve)
             assert reserved["totalCalls"] == duplicate["totalCalls"] == 1
 
-            from analysis.probe import make_cases, render_prompt
-            case = next(c for c in make_cases() if c.probe_id == first["probeId"])
+            case = probes[first["probeId"]]
             prompt = render_prompt(case, claim["config"]["ruleBase"])
             finish = {
                 "leaseToken": token, "outcome": "SUCCESS", "retryable": False,
@@ -204,6 +207,8 @@ def main():
                                 {"leaseToken": crashed["leaseToken"]}, expected=409)
             assert old_owner["code"] == "LEASE_LOST", old_owner
             print("PASS: expired lease takeover preserves checkpoints and charges unknown attempts")
+            from smoke_shortgame import check_takeover
+            check_takeover(request, run_worker, base, environment, directory)
         except BaseException:
             print(log_path.read_text(encoding="utf-8", errors="replace")[-7000:], file=sys.stderr)
             raise

@@ -17,6 +17,7 @@ from eval_worker.decisions import (
     CaseEvaluator, FINGERPRINT_FILES, PreparedCase, classify_error, parse_choice, source_fingerprint,
 )
 from eval_worker.runner import LeaseGuard, LeaseLost, Worker
+from eval_worker.shortgame import ShortGame
 
 
 def config(**overrides):
@@ -299,7 +300,10 @@ class FakeControl:
             if self.reserve_error:
                 raise self.reserve_error
             self.reservations.append(deepcopy(body))
-            number = sum(x["caseId"] == body["caseId"] for x in self.reservations)
+            number = sum(
+                x["caseId"] == body["caseId"] and x.get("step") == body.get("step")
+                for x in self.reservations
+            )
             return {"attemptId": body["attemptId"], "attemptNumber": number, "totalCalls": len(self.reservations)}
         if path.endswith("/finish"):
             if self.finish_error:
@@ -421,6 +425,190 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(worker.run_once(), "FAILED")
         self.assertEqual(evaluator.calls, [])
         self.assertEqual(client.failures[0]["code"], "SUITE_MISMATCH")
+
+
+class ShortGameControl(FakeControl):
+    """Track the accepted steps separately from finished and unknown attempts."""
+
+    def __init__(self, *, mode="mock", limit=3):
+        super().__init__(claim(
+            suiteVersion="shortgame-v1", config=config(mode=mode, strategy="history", seat="P1", stepLimit=limit),
+            cases=[{"caseId": "game:0", "seed": 42}],
+        ))
+        self.rows = []
+        self.lose_ack = False
+
+    def request(self, method, path, body=None, *, retry=False):
+        if path.split("?")[0].endswith("/steps"):
+            return deepcopy(self.rows)
+        if not path.endswith("/step"):
+            return super().request(method, path, body, retry=retry)
+        if body["leaseToken"] != self.claim["leaseToken"]:
+            raise ControlPlaneError(409, "LEASE_LOST", "old writer")
+        self.assert_next_step(body)
+        self.finishes.append(deepcopy(body))
+        status = "PENDING"
+        if body["outcome"] == "SUCCESS":
+            self.rows.append(deepcopy(body))
+            if body["terminal"]:
+                self.completed.add("game:0")
+                status = "SUCCESS"
+        elif not body["retryable"]:
+            self.has_failed = True
+            self.completed.add("game:0")
+            status = "ERROR"
+        if self.lose_ack:
+            self.lose_ack = False
+            raise ControlPlaneError(0, "CONTROL_UNAVAILABLE", "post-commit disconnect")
+        return {"caseStatus": status}
+
+    def assert_next_step(self, body):
+        if body["step"] != len(self.rows) + 1 or self.reservations[-1]["step"] != body["step"]:
+            raise AssertionError("wrong action index or replayed an accepted step")
+
+
+class ShortGameWorkerTests(unittest.TestCase):
+    def worker(self, client, factory=None):
+        return Worker(client, "game-worker", guard_factory=FakeGuard,
+                      shortgame_client_factory=factory, retry_delay=0)
+
+    def test_new_workflow_reproduces_recorded_deepseek_trajectories(self):
+        artifact = Path(__file__).resolve().parents[1] / "analysis/experiments/shortgame-v1-20261121/llm.json"
+        for run in json.loads(artifact.read_text(encoding="utf-8"))["runs"]:
+            with self.subTest(strategy=run["config"]["strategy"]):
+                client = ShortGameControl(mode="llm")
+                client.claim["config"] = run["config"]
+                client.claim["cases"][0]["seed"] = run["config"]["seed"]
+                recorded = iter(run["steps"])
+                prompts = []
+
+                class RecordedProvider:
+                    def chat(self, messages, model):
+                        prompts.append(messages[0]["content"])
+                        return next(recorded)["content"], ""
+
+                self.assertEqual(self.worker(client, lambda **_: RecordedProvider()).run_once(), "SUCCEEDED")
+                self.assertEqual(prompts, [row["prompt"] for row in run["steps"]])
+                self.assertEqual(len(client.reservations), run["report"]["callCount"])
+                for key in ("action", "stateHash", "events", "terminal", "reason"):
+                    self.assertEqual([row[key] for row in client.rows], [row[key] for row in run["steps"]])
+
+    def test_max_length_game_with_retries_reaches_last_checkpoint(self):
+        client = ShortGameControl(mode="llm", limit=32)
+        client.claim["cases"][0]["seed"] = 12
+        client.claim["config"].update(seed=12, maxAttempts=3, maxCalls=96)
+        game = ShortGame(12, "P1", "history", 32)
+        expected_hashes = []
+        replies = []
+        while not game.reason:
+            action = game.mock_action()
+            replies.extend(["invalid", "invalid", json.dumps(action)])
+            expected_hashes.append(game.apply(action)["stateHash"])
+        self.assertEqual((game.step, game.reason), (32, "step_limit"))
+
+        class ScriptedProvider:
+            def __init__(self):
+                self.calls = 0
+
+            def chat(self, messages, model):
+                self.calls += 1
+                if self.calls != len(client.reservations):
+                    raise AssertionError("every provider call needs its own prior reservation")
+                return replies[self.calls - 1], ""
+
+        provider = ScriptedProvider()
+        self.assertEqual(self.worker(client, lambda **_: provider).run_once(), "SUCCEEDED")
+        self.assertEqual(provider.calls, 96)
+        self.assertEqual([r["step"] for r in client.reservations],
+                         [step for step in range(1, 33) for _ in range(3)])
+        self.assertEqual([r["stateHash"] for r in client.rows], expected_hashes)
+        self.assertEqual([r["outcome"] for r in client.finishes], ["ERROR", "ERROR", "SUCCESS"] * 32)
+
+    def test_inconsistent_terminal_ack_stops_before_another_reservation(self):
+        class PrematureTerminalAck(ShortGameControl):
+            def request(self, method, path, body=None, *, retry=False):
+                result = super().request(method, path, body, retry=retry)
+                if path.endswith("/step") and result["caseStatus"] == "PENDING":
+                    return {"caseStatus": "SUCCESS"}
+                return result
+
+        client = PrematureTerminalAck(limit=3)
+        with self.assertRaises(ControlPlaneError) as caught:
+            self.worker(client).run_once()
+        self.assertEqual(caught.exception.code, "INVALID_RESPONSE")
+        self.assertEqual(len(client.reservations), 1)
+        self.assertEqual(len(client.rows), 1)
+        self.assertFalse(client.rows[0]["terminal"])
+
+    def test_post_commit_disconnect_then_takeover_preserves_history(self):
+        reference = ShortGameControl()
+        self.assertEqual(self.worker(reference).run_once(), "SUCCEEDED")
+        client = ShortGameControl()
+        client.lose_ack = True
+        with self.assertRaises(ControlPlaneError):
+            self.worker(client).run_once()
+        self.assertEqual(len(client.rows), 1)
+        self.assertEqual(len(client.reservations), 1)
+        client.claim["leaseToken"] = "lease-2"
+        self.assertEqual(self.worker(client).run_once(), "SUCCEEDED")
+        self.assertEqual([r["step"] for r in client.reservations], [1, 2, 3])
+        self.assertEqual([r["stateHash"] for r in client.rows], [r["stateHash"] for r in reference.rows])
+        self.assertEqual([r["prompt"] for r in client.rows], [r["prompt"] for r in reference.rows])
+
+    def test_bad_checkpoint_fails_before_reservation(self):
+        client = ShortGameControl()
+        client.lose_ack = True
+        with self.assertRaises(ControlPlaneError):
+            self.worker(client).run_once()
+        client.rows[0]["stateHash"] = "f" * 64
+        client.claim["leaseToken"] = "lease-2"
+        self.assertEqual(self.worker(client).run_once(), "FAILED")
+        self.assertEqual(client.failures[0]["code"], "REPLAY_MISMATCH")
+        self.assertEqual(len(client.reservations), 1)
+
+    def test_format_and_illegal_action_retry_same_step_with_fresh_budgets(self):
+        client = ShortGameControl(mode="llm", limit=1)
+        game = ShortGame(42, "P1", "history", 1)
+        answers = iter(["not JSON", '{"play":["invalid"]}', json.dumps(game.mock_action())])
+        prompts, settings = [], []
+
+        class Provider:
+            last_response = {"model": "served-version", "request_id": "req-test",
+                             "usage": {"completion_tokens": 6}}
+
+            def __init__(self, **options):
+                settings.append(options)
+
+            def chat(self, messages, model):
+                prompts.append(messages[0]["content"])
+                return next(answers), ""
+
+        self.assertEqual(self.worker(client, Provider).run_once(), "SUCCEEDED")
+        self.assertEqual([r["step"] for r in client.reservations], [1, 1, 1])
+        self.assertEqual(len({r["attemptId"] for r in client.reservations}), 3)
+        self.assertEqual([r["errorType"] for r in client.finishes], ["FORMAT", "ILLEGAL_ACTION", None])
+        self.assertEqual([r["completionTokens"] for r in client.finishes], [6, 6, 6])
+        self.assertEqual([r["requestId"] for r in client.finishes], ["req-test"] * 3)
+        self.assertTrue(all(r["action"] is None for r in client.finishes[:2]))
+        self.assertEqual(prompts, [game.prompt()] * 3)
+        self.assertTrue(all(s["max_retries"] == 0 for s in settings))
+
+    def test_old_lease_cannot_write_returned_model_result(self):
+        client = ShortGameControl(mode="llm", limit=1)
+        action = ShortGame(42, "P1", "history", 1).mock_action()
+
+        class LateProvider:
+            def __init__(self, **options):
+                pass
+
+            def chat(self, messages, model):
+                client.claim["leaseToken"] = "replacement"
+                return json.dumps(action), ""
+
+        self.assertEqual(self.worker(client, LateProvider).run_once(), "LEASE_LOST")
+        self.assertEqual(len(client.reservations), 1)
+        self.assertFalse(client.finishes)
+        self.assertFalse(client.rows)
 
 
 class HeartbeatTests(unittest.TestCase):

@@ -4,6 +4,7 @@ import static io.github.liveoveryu.eval.Protocol.*;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Clock;
@@ -42,9 +43,14 @@ public class RunService {
             return new CreateResult(view(run), false);
         }
         String id = UUID.randomUUID().toString(); long now = clock.millis();
-        int total = config.boards().size() * 6 * config.repeats();
+        int total = config.shortGame() ? 1 : config.boards().size() * 6 * config.repeats();
         db.update("INSERT INTO eval_run (run_id,idempotency_key,config_hash,config_json,status,suite_version,total_cases,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
-            id, key, hash, payload, "QUEUED", SUITE, total, now, now);
+            id, key, hash, payload, "QUEUED", config.shortGame() ? SHORT_GAME : SUITE, total, now, now);
+        if (config.shortGame()) {
+            db.update("INSERT INTO eval_case (run_id,case_id,probe_id,repeat_index,case_seed,ordinal) VALUES (?,?,?,?,?,?)",
+                id, "game:0", "game", 0, config.seed(), 0);
+            return new CreateResult(get(id), true);
+        }
         int ordinal = 0;
         for (String board : config.boards()) for (int gun = 0; gun < 6; gun++) for (int repeat = 0; repeat < config.repeats(); repeat++) {
             String probe = board + "_gun" + gun;
@@ -74,7 +80,7 @@ public class RunService {
         db.update("UPDATE eval_run SET status='RUNNING',lease_token=?,worker_id=?,lease_until=?,updated_at=? WHERE run_id=?",
             token, workerId, until, now, id);
         List<Map<String,Object>> cases = db.queryForList("SELECT * FROM eval_case WHERE run_id=? ORDER BY ordinal", id);
-        return new Claim(id, token, leaseSeconds, Instant.ofEpochMilli(until), config(run), SUITE,
+        return new Claim(id, token, leaseSeconds, Instant.ofEpochMilli(until), config(run), str(run,"suite_version"),
             cases.stream().map(c -> new CaseView(str(c,"case_id"), str(c,"probe_id"), number(c,"repeat_index"), longNumber(c,"case_seed"))).toList(),
             cases.stream().filter(c -> !"PENDING".equals(c.get("status"))).map(c -> str(c,"case_id")).toList());
     }
@@ -90,31 +96,44 @@ public class RunService {
     @Transactional
     public AttemptResult reserve(String id, AttemptRequest request) {
         Map<String,Object> run = run(id, true); requireLease(run, request.leaseToken());
+        Config config = config(run);
+        if (config.shortGame() != (request.step() != null)) bad("短局预留必须指定step，单步探针不接受step");
         try { UUID.fromString(request.attemptId()); } catch (IllegalArgumentException e) { bad("attemptId 必须是UUID"); }
         List<Map<String,Object>> prior = db.queryForList("SELECT * FROM eval_attempt WHERE attempt_id=?", request.attemptId());
         if (!prior.isEmpty()) {
             Map<String,Object> a = prior.getFirst();
-            if (!id.equals(a.get("run_id")) || !request.caseId().equals(a.get("case_id")) || !request.leaseToken().equals(a.get("lease_token")))
+            if (!id.equals(a.get("run_id")) || !request.caseId().equals(a.get("case_id")) || !request.leaseToken().equals(a.get("lease_token"))
+                    || !Objects.equals(a.get("step_number"), request.step()))
                 conflict("ATTEMPT_CONFLICT", "attemptId 已被其他case或lease使用");
-            return new AttemptResult(new AttemptView(request.attemptId(), number(a,"attempt_number"), number(run,"call_count")), false);
+            return new AttemptResult(new AttemptView(request.attemptId(), number(a,config.shortGame() ? "step_attempt" : "attempt_number"), number(run,"call_count")), false);
         }
         Map<String,Object> c = caseRow(id, request.caseId());
         if (!"PENDING".equals(c.get("status"))) conflict("CASE_COMPLETED", "该case已有checkpoint");
-        Config config = config(run);
-        if (number(c,"attempt_count") >= config.maxAttempts()) conflict("ATTEMPTS_EXHAUSTED", "该case的attempt预算已耗尽");
+        int priorAttempts = number(c,"attempt_count");
+        if (config.shortGame()) {
+            if (request.step() != nextStep(id) || request.step() > config.stepLimit())
+                conflict("STEP_CONFLICT", "只能预留下一个尚未提交的动作");
+            if (numberOf("SELECT COUNT(*) FROM eval_attempt WHERE run_id=? AND step_number=? AND lease_token=? AND status='STARTED'",
+                    id, request.step(), request.leaseToken()) != 0)
+                conflict("STEP_IN_PROGRESS", "当前租约在这一步已有进行中的调用");
+            priorAttempts = attemptsForStep(id, request.step());
+        }
+        if (priorAttempts >= config.maxAttempts()) conflict("ATTEMPTS_EXHAUSTED", "当前样本或动作的attempt预算已耗尽");
         if (number(run,"call_count") >= config.maxCalls()) conflict("BUDGET_EXHAUSTED", "该run的调用预算已耗尽");
         int attemptNumber = number(c,"attempt_count") + 1, calls = number(run,"call_count") + 1;
         long now = clock.millis();
-        db.update("INSERT INTO eval_attempt (attempt_id,run_id,case_id,lease_token,attempt_number,created_at) VALUES (?,?,?,?,?,?)",
-            request.attemptId(), id, request.caseId(), request.leaseToken(), attemptNumber, now);
+        db.update("INSERT INTO eval_attempt (attempt_id,run_id,case_id,lease_token,attempt_number,created_at,step_number,step_attempt) VALUES (?,?,?,?,?,?,?,?)",
+            request.attemptId(), id, request.caseId(), request.leaseToken(), attemptNumber, now, request.step(),
+            config.shortGame() ? priorAttempts + 1 : null);
         db.update("UPDATE eval_case SET attempt_count=? WHERE run_id=? AND case_id=?", attemptNumber, id, request.caseId());
         db.update("UPDATE eval_run SET call_count=?,updated_at=? WHERE run_id=?", calls, now, id);
-        return new AttemptResult(new AttemptView(request.attemptId(), attemptNumber, calls), true);
+        return new AttemptResult(new AttemptView(request.attemptId(), priorAttempts + 1, calls), true);
     }
 
     @Transactional
     public Map<String,Object> finish(String id, String attemptId, FinishRequest request) {
         Map<String,Object> run = run(id, true); requireLease(run, request.leaseToken());
+        if (!SUITE.equals(run.get("suite_version"))) bad("短局动作请通过step接口提交");
         validateFinish(request);
         List<Map<String,Object>> rows = db.queryForList("SELECT * FROM eval_attempt WHERE run_id=? AND attempt_id=?", id, attemptId);
         if (rows.isEmpty()) throw new ApiException(404, "NOT_FOUND", "attempt不存在");
@@ -139,6 +158,111 @@ public class RunService {
         db.update("UPDATE eval_run SET updated_at=?,last_error=? WHERE run_id=?", now,
             "ERROR".equals(request.outcome()) ? request.errorType() + ": " + Objects.toString(request.errorMessage(), "") : run.get("last_error"), id);
         return finishView(id, attemptId, str(c,"case_id"));
+    }
+
+    private int nextStep(String id) {
+        return numberOf("SELECT COALESCE(MAX(committed_step),0) + 1 FROM eval_attempt WHERE run_id=?", id);
+    }
+
+    private int attemptsForStep(String id, int step) {
+        return numberOf("SELECT COUNT(*) FROM eval_attempt WHERE run_id=? AND step_number=?", id, step);
+    }
+
+    @Transactional(readOnly=true,isolation=Isolation.REPEATABLE_READ)
+    public List<Map<String,Object>> steps(String id) {
+        if (!SHORT_GAME.equals(run(id, false).get("suite_version"))) bad("只有短局有动作轨迹");
+        return db.queryForList("""
+                SELECT attempt_id, finish_json FROM eval_attempt
+                WHERE run_id=? AND committed_step IS NOT NULL ORDER BY committed_step
+                """, id).stream().map(row -> {
+                    Map<String,Object> entry = decodeMap(str(row, "finish_json"));
+                    entry.remove("leaseToken");
+                    entry.put("attemptId", row.get("attempt_id"));
+                    return entry;
+                }).toList();
+    }
+
+    @Transactional
+    public Map<String,Object> finishStep(String id, String attemptId, StepRequest request) {
+        Map<String,Object> run = run(id, true);
+        requireLease(run, request.leaseToken());
+        Config config = config(run);
+        if (!config.shortGame()) bad("只有短局可以提交动作");
+        validateStep(request, config.stepLimit());
+        List<Map<String,Object>> rows = db.queryForList(
+                "SELECT * FROM eval_attempt WHERE run_id=? AND attempt_id=?", id, attemptId);
+        if (rows.isEmpty()) throw new ApiException(404, "NOT_FOUND", "调用预留不存在");
+        Map<String,Object> attempt = rows.getFirst();
+        if (!request.leaseToken().equals(attempt.get("lease_token")))
+            conflict("LEASE_LOST", "动作调用属于旧租约");
+        if (!request.step().equals(attempt.get("step_number")))
+            conflict("STEP_CONFLICT", "动作序号与预留不一致");
+        String caseId = str(attempt, "case_id");
+        String payload = encode(request);
+        String digest;
+        try {
+            digest = hash(json.writer().with(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS).writeValueAsString(request));
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException(e);
+        }
+        if ("FINISHED".equals(attempt.get("status"))) {
+            if (!digest.equals(attempt.get("finish_hash")))
+                conflict("ATTEMPT_CONFLICT", "已提交的调用不能修改");
+            return finishView(id, attemptId, caseId);
+        }
+        if (!"PENDING".equals(caseRow(id, caseId).get("status"))) conflict("CASE_COMPLETED", "该局已经结束");
+        if (request.step() != nextStep(id)) conflict("STEP_CONFLICT", "动作必须按顺序提交");
+
+        boolean success = "SUCCESS".equals(request.outcome());
+        long now = clock.millis();
+        db.update("""
+                UPDATE eval_attempt SET status='FINISHED', outcome=?, error_type=?, latency_ms=?,
+                prompt_tokens=?, completion_tokens=?, finish_hash=?, finish_json=?, finished_at=?, committed_step=?
+                WHERE attempt_id=?
+                """, request.outcome(), request.errorType(), request.latencyMs(), request.promptTokens(),
+                request.completionTokens(), digest, payload, now, success ? request.step() : null, attemptId);
+        boolean finalError = !success && (!request.retryable()
+                || number(attempt, "step_attempt") >= config.maxAttempts()
+                || number(run, "call_count") >= config.maxCalls());
+        if ((success && request.terminal()) || finalError) {
+            db.update("UPDATE eval_case SET status=?,finished_attempt_id=? WHERE run_id=? AND case_id=?",
+                    request.outcome(), attemptId, id, caseId);
+        }
+        String lastError = success ? (String)run.get("last_error")
+                : request.errorType() + ": " + Objects.toString(request.errorMessage(), "");
+        db.update("UPDATE eval_run SET updated_at=?,last_error=? WHERE run_id=?", now, lastError, id);
+        return finishView(id, attemptId, caseId);
+    }
+
+    private void validateStep(StepRequest r, int limit) {
+        if (r.step() == null || r.step() < 1 || r.step() > limit) bad("动作序号超出范围");
+        if ("SUCCESS".equals(r.outcome())) {
+            if (!validAction(r.action()) || r.stateHash() == null || r.events() == null
+                    || r.terminal() == null || r.retryable() || r.errorType() != null)
+                bad("成功动作必须含action、events、stateHash和terminal");
+            if (r.terminal()) {
+                if (r.reason() == null || !Set.of("winner", "eliminated", "step_limit").contains(r.reason()))
+                    bad("结束原因必须为winner、eliminated或step_limit");
+                if ("step_limit".equals(r.reason()) && r.step() != limit) bad("未达到步数上限");
+            } else if (r.reason() != null) bad("进行中的短局不能给出结束原因");
+            if (r.step() == limit && !r.terminal()) bad("达到步数上限必须结束短局");
+        } else if ("ERROR".equals(r.outcome())) {
+            if (r.errorType() == null || !Set.of("ILLEGAL_ACTION", "FORMAT", "RATE_LIMIT", "TIMEOUT", "NETWORK",
+                    "AUTH", "PROVIDER", "INTERNAL").contains(r.errorType()))
+                bad("失败调用必须给出合法errorType");
+            if (r.action() != null || r.stateHash() != null || Boolean.TRUE.equals(r.terminal())
+                    || r.reason() != null || (r.events() != null && !r.events().isEmpty()))
+                bad("失败调用不能推进游戏状态");
+        } else {
+            bad("outcome必须是SUCCESS或ERROR");
+        }
+    }
+
+    private boolean validAction(Map<String,Object> action) {
+        if (action == null || action.size() != 1) return false;
+        if (action.get("challenge") instanceof Boolean) return true;
+        if (!(action.get("play") instanceof List<?> cards) || cards.isEmpty() || cards.size() > 3) return false;
+        return cards.stream().allMatch(card -> card instanceof String && Set.of("A","K","Q","Joker").contains(card));
     }
 
     @Transactional
@@ -168,7 +292,10 @@ public class RunService {
         if (countCases(id,"PENDING") == 0) conflict("NO_UNFINISHED_CASES", "没有未完成case");
         Config config = config(run);
         if (number(run,"call_count") >= config.maxCalls()) conflict("BUDGET_EXHAUSTED","预算已耗尽，不能在原run恢复或重置预算");
-        if (numberOf("SELECT COUNT(*) FROM eval_case WHERE run_id=? AND status='PENDING' AND attempt_count>=?",id,config.maxAttempts()) > 0)
+        boolean attemptsExhausted = config.shortGame()
+                ? attemptsForStep(id, nextStep(id)) >= config.maxAttempts()
+                : numberOf("SELECT COUNT(*) FROM eval_case WHERE run_id=? AND status='PENDING' AND attempt_count>=?",id,config.maxAttempts()) > 0;
+        if (attemptsExhausted)
             conflict("ATTEMPTS_EXHAUSTED","存在attempt预算耗尽且未完成的case，无法恢复");
         db.update("UPDATE eval_run SET status='QUEUED',lease_token=NULL,worker_id=NULL,lease_until=NULL,last_error=NULL,updated_at=? WHERE run_id=?", clock.millis(), id);
         return get(id);
@@ -204,15 +331,19 @@ public class RunService {
         attempts.stream().filter(a -> "ERROR".equals(a.get("outcome"))).forEach(a -> errors.merge(str(a,"error_type"),1L,Long::sum));
         Map<String,Object> result = new LinkedHashMap<>();
         result.put("runId",id); result.put("status",run.status()); result.put("mode",run.config().mode());
-        result.put("suiteVersion",SUITE); result.put("totalCases",run.totalCases()); result.put("completedCases",run.completedCases());
+        result.put("suiteVersion",run.suiteVersion()); result.put("totalCases",run.totalCases()); result.put("completedCases",run.completedCases());
         result.put("successCases",run.successCases()); result.put("failureCases",run.failureCases()); result.put("callCount",run.callCount());
-        result.put("challengeRate",successes.isEmpty() ? null : (double)challenges/successes.size());
-        result.put("agreementWithReference",comparable.isEmpty() ? null : (double)agreements/comparable.size());
+        if (run.config().shortGame()) {
+            result.put("committedSteps", successes.size());
+        } else {
+            result.put("challengeRate",successes.isEmpty() ? null : (double)challenges/successes.size());
+            result.put("agreementWithReference",comparable.isEmpty() ? null : (double)agreements/comparable.size());
+            result.put("referenceMetricNote","在probe-v2外生张数/诚实优先/单步效用假设下的参考一致率");
+        }
         result.put("p95LatencyMs",latencies.isEmpty() ? null : latencies.get((int)Math.ceil(latencies.size()*0.95)-1));
         result.put("totalTokens",attempts.stream().mapToLong(a -> longNumber(a,"prompt_tokens")+longNumber(a,"completion_tokens")).sum());
         result.put("unfinishedAttempts",attempts.stream().filter(a -> "STARTED".equals(a.get("status"))).count());
         result.put("errorCounts",errors); result.put("lastError",run.lastError());
-        result.put("referenceMetricNote","在probe-v2外生张数/诚实优先/单步效用假设下的参考一致率");
         result.put("usageNote","callCount为已预留调用次数；未知结果attempt仍占预算，token仅统计已回传值");
         result.put("mock", "mock".equals(run.config().mode()));
         return result;
@@ -224,6 +355,11 @@ public class RunService {
         if (!Set.of("mock","llm").contains(mode)) bad("mode必须为mock或llm");
         String model = b.model() == null ? (mode.equals("mock") ? "mock-policy" : "deepseek-chat") : b.model().trim();
         if (model.isEmpty() || model.length() > 200) bad("model长度必须介于1和200");
+        boolean shortGame = SHORT_GAME.equals(b.suiteVersion());
+        if (b.suiteVersion() != null && !shortGame && !SUITE.equals(b.suiteVersion())) bad("不支持的suiteVersion");
+        if (!shortGame && (b.strategy() != null || b.seat() != null || b.stepLimit() != null)) bad("strategy、seat和stepLimit仅适用于短局");
+        if (shortGame && (b.boards() != null || b.ruleBase() != null || (b.repeats() != null && b.repeats() != 1)))
+            bad("一个短局run只接受一局，不接受boards或ruleBase");
         if (b.boards() != null && b.boards().stream().anyMatch(Objects::isNull)) bad("boards不能包含null");
         List<String> boards = b.boards() == null ? BOARDS : List.copyOf(b.boards());
         if (boards.isEmpty() || boards.size() > BOARDS.size() || !BOARDS.containsAll(boards) || new HashSet<>(boards).size() != boards.size()) bad("boards必须是合法牌面的非空无重复列表");
@@ -233,9 +369,15 @@ public class RunService {
         long seed = b.seed() == null ? 0 : b.seed(); if (seed < 0 || seed > Integer.MAX_VALUE) bad("seed必须介于0和2147483647");
         double temp = b.temperature() == null ? 0 : b.temperature();
         if (!Double.isFinite(temp) || temp < 0 || temp > 2) bad("temperature必须介于0和2");
-        return new Config(mode, model, boards, rule, repeats, seed, temp, attempts,
-            range(b.maxCalls(),boards.size()*6*repeats*attempts,1,10000,"maxCalls"),
-            range(b.timeoutSeconds(),30,1,120,"timeoutSeconds"), range(b.maxOutputTokens(),512,1,8192,"maxOutputTokens"));
+        String strategy = b.strategy() == null ? "state" : b.strategy();
+        String seat = b.seat() == null ? "P1" : b.seat();
+        if (!Set.of("state", "history").contains(strategy) || !Set.of("P1", "P2", "P3", "P4").contains(seat))
+            bad("strategy或seat不合法");
+        int steps = range(b.stepLimit(),8,1,32,"stepLimit");
+        return new Config(mode, model, shortGame ? null : boards, shortGame ? null : rule, repeats, seed, temp, attempts,
+            range(b.maxCalls(),(shortGame ? steps : boards.size()*6*repeats)*attempts,1,10000,"maxCalls"),
+            range(b.timeoutSeconds(),30,1,120,"timeoutSeconds"), range(b.maxOutputTokens(),512,1,8192,"maxOutputTokens"),
+            shortGame ? SHORT_GAME : null, shortGame ? strategy : null, shortGame ? seat : null, shortGame ? steps : null);
     }
     private void validateFinish(FinishRequest r) {
         if (r.prompt() != null && !hash(r.prompt()).equalsIgnoreCase(r.promptHash())) bad("promptHash与prompt不匹配");

@@ -2,13 +2,17 @@
 
 **基于 Spring Boot 的 LLM Agent 评测任务平台，支持调用预算、故障接管与断点恢复。**
 
-Java 21 · Spring Boot 3.5 · PostgreSQL · Python · Docker Compose
+Vue 3 · TypeScript · Java 21 · Spring Boot 3.5 · PostgreSQL · Python · Docker Compose
 
 [项目概况](#项目概况) · [核心设计](#核心设计) · [快速启动](#快速启动) · [接入 DeepSeek](#接入-deepseek) · [实验与验证](#实验与验证) · [文档导航](#文档导航)
 
 ## 项目概况
 
 Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将“准备场景、调用模型、校验动作、统计结果”组织成可持久化、可恢复的后台任务。
+
+平台内置两个任务套件。默认的 `probe-v2` 在固定场景下比较单步决策。`shortgame-v1` 让一个模型与三个固定策略对手连续行动，Python Worker 通过 LangGraph 编排每一步的预算预留、模型决策、规则校验与提交。Java 持久化动作轨迹并负责故障接管。[短局执行图、回放与故障验收](docs/shortgame.md)
+
+在 8 个发牌种子上轮换四个座位，用同一模型比较“仅当前局面”和“额外提供公开历史”。64 局实际调用 DeepSeek 305 次，32 对中有 27 对在相同局面首次选出了不同的合法动作。历史组每局平均 token 用量高 77%，并出现 2 次被规则引擎拦截的非法出牌。[配对报告与原始轨迹](analysis/experiments/shortgame-history-paired-20261121/paired-report.md)
 
 批量模型评测会遇到重复提交、请求超时、进程退出、费用失控和结果难以复现等问题。本项目将任务管理与模型执行分离：**Spring Boot 负责状态和一致性，Python Worker 负责模型调用与判分**，通过 REST 协议完成领取、续租、预算预留和结果回传。
 
@@ -53,6 +57,7 @@ flowchart LR
 
 | 层次 | 技术与职责 |
 |---|---|
+| 交互工作台 | Vue 3、TypeScript、Vite；配对轨迹回放、任务创建、预算预览与状态跟踪 |
 | Java 后端 | Java 21、Spring Boot 3.5.7、Spring MVC、Bean Validation、统一异常处理 |
 | 数据与事务 | Spring JDBC / JdbcTemplate、PostgreSQL 16、H2、Flyway、HikariCP |
 | 评测执行 | Python 3.11、OpenAI 兼容 SDK、严格 JSON 动作契约、分类重试 |
@@ -85,6 +90,18 @@ Invoke-RestMethod http://127.0.0.1:8080/actuator/health
 ```
 
 API 地址为 `http://127.0.0.1:8080`。数据库保存在命名卷中；`docker compose stop` 停止服务，`docker compose up -d --scale worker=2` 再次启动。
+
+在浏览器打开 [牌局实验室](http://127.0.0.1:8080/)。展览首页自动发出种子 1201、P3 的真实手牌。向下滚动或点击「看看模型怎么选」，可以比较第 3 步的两种决定并进入回放。继续下滑，牌桌会缩进对应的实验矩阵格。「实验全景」以 8×4 矩阵展示全部 32 对归档，并链接两次非法出牌现场。逐步回放可以切换策略、查看原始输入输出，地址栏可分享当前种子、座位和步骤。进入「任务工作台」并输入控制面密钥，即可创建免费模拟任务，查看动作、调用预留和执行报告。真实模型模式使用 Worker 配置的供应商凭据。
+
+前端开发使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，打开 [开发工作台](http://127.0.0.1:5173/)。即使后台未启动，归档回放和实验报告也可使用。开发服务器将 `/api` 转发至本机 8080 端口，其他地址可通过 `CONTROL_PLANE_URL` 指定。
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+`npm run build` 检查类型并生成 `frontend/dist`。从源码构建的控制面 Docker 镜像将该目录打包为 Spring Boot 静态资源，页面与 API 共用同一地址。
 
 默认配置使用本地开发密钥。若修改了 `.env` 中的 `LIARS_CONTROL_API_KEY`，下方请求头也需同步修改。镜像拉取受限或已有 jar 时，可使用 [预打包构建入口](docs/docker-verification.md#本次实际构建入口)。
 
@@ -275,6 +292,6 @@ compose.yaml              PostgreSQL + Spring Boot + Worker 部署
 
 项目在既有骗子酒馆 LLM 游戏代码上扩展。原有游戏、玩家反思、提示词与示例记录继续保留；新增工作集中在 Spring Boot 任务控制面、持久化执行协议、Python Worker、版本化条件评测、容器部署及本项目采集的实验。旧示例日志的玩家成绩不进入当前展示。
 
-当前 Java 平台调度单步条件探针，完整对局仍通过原有 Python 入口运行。后续方向包括整局任务接入、供应商统一限流、实验版本约束和更充分的重复实验。
+Java 平台调度单步探针和有步数上限的四人短局。早期多个模型参与、带当局反思的完整对局仍从原有 Python 入口运行。
 
 代码采用 [Apache License 2.0](LICENSE)。

@@ -10,6 +10,8 @@ import uuid
 
 from .control import ControlClient, ControlPlaneError
 from .decisions import CaseEvaluator, SUITE_VERSION, SuiteMismatch
+from .shortgame import SUITE_VERSION as SHORTGAME_SUITE
+from .shortgame_runner import ReplayMismatch
 
 
 LOG = logging.getLogger("eval_worker")
@@ -107,6 +109,7 @@ class Worker:
         worker_id: str,
         *,
         evaluator=None,
+        shortgame_client_factory=None,
         retry_delay: float = 0.5,
         guard_factory=LeaseGuard,
     ):
@@ -117,6 +120,7 @@ class Worker:
         self.client = client
         self.worker_id = worker_id
         self.evaluator = evaluator or CaseEvaluator()
+        self.shortgame_client_factory = shortgame_client_factory
         self.retry_delay = retry_delay
         self.guard_factory = guard_factory
 
@@ -134,16 +138,24 @@ class Worker:
         run_id = claim["runId"]
         event("run_claimed", runId=run_id, workerId=self.worker_id)
         try:
-            if claim.get("suiteVersion") != SUITE_VERSION:
+            suite = claim.get("suiteVersion")
+            if suite not in (SUITE_VERSION, SHORTGAME_SUITE):
                 return self._fail(claim, guard, "SUITE_MISMATCH", "worker does not support requested suite")
             config = claim["config"]
             completed = set(claim["completedCaseIds"])
+            if suite == SHORTGAME_SUITE and len(claim["cases"]) != 1:
+                raise SuiteMismatch("shortgame-v1 expects one game per run")
             for spec in claim["cases"]:
                 guard.check()
                 if spec["caseId"] in completed:
                     continue
-                prepared = self.evaluator.prepare(config, spec)
-                self._run_case(claim, spec, prepared, guard)
+                if suite == SHORTGAME_SUITE:
+                    # Keep the graph runtime off the single-step probe path.
+                    from .shortgame_graph import run_shortgame
+                    run_shortgame(self, claim, spec, guard)
+                else:
+                    prepared = self.evaluator.prepare(config, spec)
+                    self._run_case(claim, spec, prepared, guard)
             guard.check()
             try:
                 response = self.client.request(
@@ -180,6 +192,8 @@ class Worker:
             raise
         except SuiteMismatch as exc:
             return self._fail(claim, guard, "SUITE_MISMATCH", str(exc))
+        except ReplayMismatch as exc:
+            return self._fail(claim, guard, "REPLAY_MISMATCH", str(exc))
         except RunFailure as exc:
             return self._fail(claim, guard, exc.code, str(exc))
         except (KeyError, TypeError, ValueError) as exc:
@@ -187,24 +201,30 @@ class Worker:
         finally:
             guard.stop()
 
+    def reserve_attempt(self, claim, case_id, guard, *, step=None):
+        guard.check()
+        body = {"leaseToken": claim["leaseToken"], "caseId": case_id, "attemptId": str(uuid.uuid4())}
+        if step is not None:
+            body["step"] = step
+        try:
+            reservation = self.client.request(
+                "POST", f"/api/worker/runs/{claim['runId']}/attempts", body, retry=True,
+            )
+        except ControlPlaneError as exc:
+            if exc.code == "CASE_COMPLETED":
+                return None
+            raise
+        # A heartbeat can revoke the lease while the reservation is in flight.
+        guard.check()
+        return reservation
+
     def _run_case(self, claim: dict, spec: dict, prepared, guard):
         run_id, token, config = claim["runId"], claim["leaseToken"], claim["config"]
         while True:
-            guard.check()
-            attempt_id = str(uuid.uuid4())
-            try:
-                reservation = self.client.request(
-                    "POST", f"/api/worker/runs/{run_id}/attempts",
-                    {"leaseToken": token, "caseId": spec["caseId"], "attemptId": attempt_id},
-                    retry=True,
-                )
-            except ControlPlaneError as exc:
-                if exc.code == "CASE_COMPLETED":
-                    return
-                raise
-            # Cancellation or a failed heartbeat may have happened while the
-            # reservation request was being retried. Do not start a new call.
-            guard.check()
+            reservation = self.reserve_attempt(claim, spec["caseId"], guard)
+            if reservation is None:
+                return
+            attempt_id = reservation["attemptId"]
             outcome = self.evaluator.evaluate(prepared, config, spec)
             guard.check()
             self.client.request(

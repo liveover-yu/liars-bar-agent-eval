@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "pairsWithTwoCommittedStepsOnBothSides": 8,
+  "pairs": 8,
+  "calls": 80,
+  "errorCounts": {},
+  "unknownAttempts": 0
+}

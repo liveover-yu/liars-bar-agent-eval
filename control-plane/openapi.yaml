@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Liars Eval Task Control Plane
   version: 0.1.0
-  description: 持久化任务、租约、逐attempt预算与case checkpoint。mock无需模型调用；参考一致率受probe-v2假设约束。
+  description: 持久化单步探针与四人短局任务。两者共享租约和调用预算，短局按游戏动作提交检查点。
 servers:
   - url: http://127.0.0.1:8080
 security:
@@ -92,6 +92,26 @@ paths:
                   total: {type: integer}
                   page: {type: integer}
                   size: {type: integer}
+        default: {$ref: '#/components/responses/Error'}
+  /api/runs/{runId}/steps:
+    parameters:
+      - {$ref: '#/components/parameters/RunId'}
+    get:
+      operationId: getGameSteps
+      description: 按 step 升序返回成功提交的动作和原始观察。仅适用于 shortgame-v1。
+      responses:
+        '200':
+          description: 已提交动作。空局返回空数组。
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - {$ref: '#/components/schemas/StepPayload'}
+                    - type: object
+                      properties:
+                        attemptId: {type: string, format: uuid}
         default: {$ref: '#/components/responses/Error'}
   /api/runs/{runId}/report:
     parameters:
@@ -186,6 +206,7 @@ paths:
                 leaseToken: {type: string}
                 caseId: {type: string}
                 attemptId: {type: string, format: uuid}
+                step: {type: integer, minimum: 1, maximum: 32, description: 短局必须指定下一个动作序号。单步探针省略。}
       responses:
         '201':
           description: 已预留
@@ -222,6 +243,40 @@ paths:
                 type: object
                 properties:
                   attemptId: {type: string}
+                  caseId: {type: string}
+                  caseStatus: {type: string, enum: [PENDING, SUCCESS, ERROR]}
+                  run: {$ref: '#/components/schemas/RunView'}
+        default: {$ref: '#/components/responses/Error'}
+  /api/worker/runs/{runId}/attempts/{attemptId}/step:
+    parameters:
+      - {$ref: '#/components/parameters/RunId'}
+      - name: attemptId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: finishGameStep
+      description: 按有效租约提交预留的短局动作或错误。相同内容可重发，过期租约或不同内容的重放返回 409。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - {$ref: '#/components/schemas/StepPayload'}
+                - type: object
+                  required: [leaseToken]
+                  properties:
+                    leaseToken: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: 已提交的尝试和当前局状态
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  attemptId: {type: string, format: uuid}
                   caseId: {type: string}
                   caseStatus: {type: string, enum: [PENDING, SUCCESS, ERROR]}
                   run: {$ref: '#/components/schemas/RunView'}
@@ -299,6 +354,10 @@ components:
       type: object
       additionalProperties: false
       properties:
+        suiteVersion: {type: string, enum: [probe-v2, shortgame-v1], default: probe-v2}
+        strategy: {type: string, enum: [state, history], description: 限短局。缺省 state。history 增加最近 24 条公开事件。}
+        seat: {type: string, enum: [P1, P2, P3, P4], description: 限短局。缺省 P1。}
+        stepLimit: {type: integer, minimum: 1, maximum: 32, description: 限短局。缺省 8。}
         mode: {type: string, enum: [mock, llm], default: mock}
         model: {type: string, minLength: 1, maxLength: 200, description: 'mock默认mock-policy，llm默认deepseek-chat'}
         boards:
@@ -306,14 +365,14 @@ components:
           minItems: 1
           maxItems: 8
           uniqueItems: true
-          description: 缺省为全部8种牌面。顺序决定case展开顺序。
+          description: 仅限 probe-v2，缺省为全部 8 种牌面。顺序决定 case 展开顺序。
           items: {type: string, enum: [noQ_1, noQ_2, noQ_3, noQ_A2, noQ_A3, AJJ_2, QQQ_2, QQJ_3]}
-        ruleBase: {type: string, enum: [neutral, threat], default: neutral}
-        repeats: {type: integer, minimum: 1, maximum: 20, default: 1}
+        ruleBase: {type: string, enum: [neutral, threat], description: 限单步探针。缺省 neutral。}
+        repeats: {type: integer, minimum: 1, maximum: 20, default: 1, description: 短局仅支持每任务一局。}
         seed: {type: integer, format: int64, minimum: 0, maximum: 2147483647, default: 0}
         temperature: {type: number, minimum: 0, maximum: 2, default: 0}
-        maxAttempts: {type: integer, minimum: 1, maximum: 5, default: 3}
-        maxCalls: {type: integer, minimum: 1, maximum: 10000, description: 缺省为totalCases乘maxAttempts}
+        maxAttempts: {type: integer, minimum: 1, maximum: 5, default: 3, description: 短局按每个动作限制，探针按每个样本限制。}
+        maxCalls: {type: integer, minimum: 1, maximum: 10000, description: 缺省为 maxAttempts 乘以短局步数上限或探针样本数。}
         timeoutSeconds: {type: integer, minimum: 1, maximum: 120, default: 30}
         maxOutputTokens: {type: integer, minimum: 1, maximum: 8192, default: 512}
     RunView:
@@ -322,7 +381,7 @@ components:
         runId: {type: string, format: uuid}
         status: {type: string, enum: [QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED]}
         config: {$ref: '#/components/schemas/Config'}
-        suiteVersion: {type: string, enum: [probe-v2]}
+        suiteVersion: {type: string, enum: [probe-v2, shortgame-v1]}
         totalCases: {type: integer}
         completedCases: {type: integer}
         successCases: {type: integer}
@@ -346,7 +405,7 @@ components:
         leaseSeconds: {type: integer}
         leaseExpiresAt: {type: string, format: date-time}
         config: {$ref: '#/components/schemas/Config'}
-        suiteVersion: {type: string, enum: [probe-v2]}
+        suiteVersion: {type: string, enum: [probe-v2, shortgame-v1]}
         cases: {type: array, items: {$ref: '#/components/schemas/Case'}}
         completedCaseIds: {type: array, items: {type: string}}
     AttemptView:
@@ -355,6 +414,34 @@ components:
         attemptId: {type: string, format: uuid}
         attemptNumber: {type: integer}
         totalCalls: {type: integer}
+    StepPayload:
+      type: object
+      required: [step, outcome, retryable, prompt, content, modelVersion, promptTokens, completionTokens, latencyMs]
+      description: 成功须传合法动作、状态摘要、公开事件、终止标记。失败须传错误类型，且不得推进牌局。
+      properties:
+        step: {type: integer, minimum: 1, maximum: 32}
+        outcome: {type: string, enum: [SUCCESS, ERROR]}
+        retryable: {type: boolean}
+        action:
+          type: object
+          nullable: true
+          description: 成功时仅包含 play 或 challenge，分别为 1 到 3 张手牌的数组和布尔质疑决定。
+          properties:
+            play: {type: array, minItems: 1, maxItems: 3, items: {type: string, enum: [A, K, Q, Joker]}}
+            challenge: {type: boolean}
+        stateHash: {type: string, nullable: true, pattern: '^[a-fA-F0-9]{64}$'}
+        terminal: {type: boolean, nullable: true}
+        reason: {type: string, nullable: true, enum: [winner, eliminated, step_limit, null]}
+        events: {type: array, nullable: true, maxItems: 2048, items: {type: object}}
+        errorType: {type: string, nullable: true, enum: [ILLEGAL_ACTION, FORMAT, RATE_LIMIT, TIMEOUT, NETWORK, AUTH, PROVIDER, INTERNAL, null]}
+        errorMessage: {type: string, nullable: true, maxLength: 4000}
+        prompt: {type: string, maxLength: 100000}
+        content: {type: string, maxLength: 200000}
+        modelVersion: {type: string, minLength: 1, maxLength: 200}
+        requestId: {type: string, nullable: true, maxLength: 200}
+        promptTokens: {type: integer, format: int64, minimum: 0}
+        completionTokens: {type: integer, format: int64, minimum: 0}
+        latencyMs: {type: integer, format: int64, minimum: 0}
     Finish:
       type: object
       additionalProperties: false
@@ -391,12 +478,13 @@ components:
         status: {type: string}
         mode: {type: string, enum: [mock, llm]}
         mock: {type: boolean}
-        suiteVersion: {type: string, enum: [probe-v2]}
+        suiteVersion: {type: string, enum: [probe-v2, shortgame-v1]}
         totalCases: {type: integer}
         completedCases: {type: integer}
         successCases: {type: integer}
         failureCases: {type: integer}
         callCount: {type: integer}
+        committedSteps: {type: integer, description: shortgame-v1 专有。该套件省略质疑率、参考一致率及相应指标说明。}
         challengeRate: {type: number, nullable: true}
         agreementWithReference: {type: number, nullable: true}
         p95LatencyMs: {type: integer, format: int64, nullable: true}

@@ -1,0 +1,51 @@
+{
+  "study": "shortgame-history-paired-20261121",
+  "suiteVersion": "shortgame-v1",
+  "model": "deepseek-chat",
+  "mode": "llm",
+  "providerHost": "api.deepseek.com",
+  "pilotSeeds": [
+    1201,
+    1202
+  ],
+  "extensionSeeds": [
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208
+  ],
+  "seats": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "strategies": [
+    "state",
+    "history"
+  ],
+  "stepLimit": 5,
+  "maxCallsPerRun": 5,
+  "maxAttemptsPerStep": 1,
+  "maxTotalReservations": 320,
+  "temperature": 0,
+  "timeoutSeconds": 45,
+  "maxOutputTokens": 1024,
+  "order": "Within each seed and adjacent seat pair, alternate state-first/history-first by seed and seat parity. Up to four games in flight. All other settings match within a pair.",
+  "pilotGate": {
+    "pairs": 8,
+    "minPairsWithTwoCommittedStepsOnBothSides": 4,
+    "maxFractionFormatOrIllegalAmongReserved": 0.1,
+    "requiredUnknownAttempts": 0,
+    "requiredAuthErrors": 0,
+    "requiredUnresolvedProviderErrors": 0
+  },
+  "outcomes": [
+    "first different legal action on a shared position (played cards compared as a multiset)",
+    "both reach second model decision",
+    "reached five-step cap alive, eliminated, won, or failed",
+    "reservations, input and output tokens, errors"
+  ]
+}

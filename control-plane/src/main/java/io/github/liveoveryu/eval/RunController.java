@@ -20,6 +20,7 @@ class RunController {
     @GetMapping("/runs/{id}") RunView get(@PathVariable String id) { return runs.get(id); }
     @GetMapping("/runs/{id}/results") Page results(@PathVariable String id,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="100") int size) { return runs.results(id,page,size); }
     @GetMapping("/runs/{id}/report") Map<String,Object> report(@PathVariable String id) { return runs.report(id); }
+    @GetMapping("/runs/{id}/steps") List<Map<String,Object>> steps(@PathVariable String id) { return runs.steps(id); }
     @PostMapping("/runs/{id}/cancel") RunView cancel(@PathVariable String id) { return runs.cancel(id); }
     @PostMapping("/runs/{id}/resume") RunView resume(@PathVariable String id) { return runs.resume(id); }
     @PostMapping("/worker/claims") ResponseEntity<Claim> claim(@Valid @RequestBody ClaimRequest request) {
@@ -30,6 +31,9 @@ class RunController {
         AttemptResult result = runs.reserve(id,request); return ResponseEntity.status(result.created()?201:200).body(result.attempt());
     }
     @PostMapping("/worker/runs/{id}/attempts/{attemptId}/finish") Map<String,Object> finish(@PathVariable String id,@PathVariable String attemptId,@Valid @RequestBody FinishRequest request) { return runs.finish(id,attemptId,request); }
+    @PostMapping("/worker/runs/{id}/attempts/{attemptId}/step")
+    Map<String,Object> step(@PathVariable String id, @PathVariable String attemptId,
+            @Valid @RequestBody StepRequest request) { return runs.finishStep(id,attemptId,request); }
     @PostMapping("/worker/runs/{id}/complete") RunView complete(@PathVariable String id,@Valid @RequestBody LeaseRequest request) { return runs.complete(id,request.leaseToken()); }
     @PostMapping("/worker/runs/{id}/fail") RunView fail(@PathVariable String id,@Valid @RequestBody FailRequest request) { return runs.fail(id,request); }
 }
