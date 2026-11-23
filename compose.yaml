@@ -23,6 +23,12 @@ services:
       SPRING_DATASOURCE_USERNAME: liars_eval
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password}
       LIARS_CONTROL_API_KEY: ${LIARS_CONTROL_API_KEY:-local-dev-key-change-me}
+      REPLAY_MODEL: ${REPLAY_MODEL:-}
+      REPLAY_API_KEY: ${REPLAY_API_KEY:-}
+      REPLAY_API_BASE: ${REPLAY_API_BASE:-https://api.deepseek.com}
+      REPLAY_EMBED_MODEL: ${REPLAY_EMBED_MODEL:-}
+      REPLAY_EMBED_BASE: ${REPLAY_EMBED_BASE:-}
+      REPLAY_EMBED_KEY: ${REPLAY_EMBED_KEY:-}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:

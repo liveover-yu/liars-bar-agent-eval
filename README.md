@@ -4,7 +4,7 @@
 
 Java 21 · Spring Boot · PostgreSQL · Python 3.11 · LangGraph · Vue 3 · TypeScript · Docker Compose
 
-[项目概况](#项目概况) · [技术栈](#技术栈) · [核心设计](#核心设计) · [快速启动](#快速启动) · [接入 DeepSeek](#接入-deepseek) · [实验与验证](#实验与验证) · [文档导航](#文档导航)
+[项目概况](#项目概况) · [技术栈](#技术栈) · [核心设计](#核心设计) · [快速启动](#快速启动) · [回放助手](#回放助手) · [接入 DeepSeek](#接入-deepseek) · [实验与验证](#实验与验证) · [文档导航](#文档导航)
 
 ## 项目概况
 
@@ -28,6 +28,7 @@ Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将�
 |---|---|---|
 | 浏览器工作台 | Vue 3.5、TypeScript 5.9、Vite 7 | 从随前端发布的 JSON 归档按种子加载双轨回放。在线任务通过 REST API 提交，页面轮询进度并读取报告。[回放数据](frontend/src/replay-data.ts) · [任务接口](frontend/src/tasks-api.ts) |
 | Java 任务控制面 | Java 21、Spring Boot 3.5.7、Spring MVC、Bean Validation、Actuator | 校验任务配置，处理幂等创建、任务领取、租约续期和调用预算预留，通过 Actuator 提供健康检查。[OpenAPI 3.0.3 契约](control-plane/openapi.yaml) |
+| 回放助手（RAG） | Spring MVC、BM25、OpenAI 兼容工具调用、Server-Sent Events（SSE） | Java 读取短局归档，按步骤查证或跨局检索。启用模型解读后，模型选择只读工具，页面展示来源并逐段接收回答。[归档检索](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayArchive.java) · [问答流程](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayAssistantController.java) |
 | 数据与事务 | PostgreSQL 16、H2、Spring JDBC、HikariCP、Flyway | Compose 使用 PostgreSQL，本机直接启动默认使用 H2 文件库。控制面通过 JdbcTemplate、事务行锁和唯一约束保存预留记录，确保同一步动作只提交一次。[任务服务](control-plane/src/main/java/io/github/liveoveryu/eval/RunService.java) · [数据库迁移](control-plane/src/main/resources/db/migration) |
 | Python 评测执行 | Python 3.11、LangGraph 1.2.24、OpenAI Python SDK 2.29 | 单步探针校验模型的 JSON 决策并与参考动作比较。多步短局由 LangGraph 编排预留、决策、规则校验、提交和按条件重试。接管任务的 Worker 从 Java 读取已提交动作，按种子重建牌局。[单步评估器](eval_worker/decisions.py) · [短局执行图](eval_worker/shortgame_graph.py) |
 | 离线实验分析 | Python 标准库、NumPy、Matplotlib | 短局配对脚本重放归档，定位首次合法动作分歧，导出 Markdown、JSON 和源文件 SHA-256。统计模块使用 NumPy，探针图表由可选的 Matplotlib 导出为 SVG 和 PNG。[配对分析](scripts/analyze_shortgame_pairs.py) · [图表生成](scripts/plot_evaluation.py) |
@@ -94,7 +95,7 @@ API 地址为 `http://127.0.0.1:8080`。数据库保存在命名卷中；`docker
 
 在浏览器打开 [牌局实验室](http://127.0.0.1:8080/)。展览首页自动发出种子 1201、P3 的真实手牌。向下滚动或点击「看看模型怎么选」，可以比较第 3 步的两种决定并进入回放。继续下滑，牌桌会缩进对应的实验矩阵格。「实验全景」以 8×4 矩阵展示全部 32 对归档，并链接两次非法出牌现场。逐步回放可以切换策略、查看原始输入输出，地址栏可分享当前种子、座位和步骤。进入「任务工作台」并输入控制面密钥，即可创建免费模拟任务，查看动作、调用预留和执行报告。真实模型模式使用 Worker 配置的供应商凭据。
 
-前端开发使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，打开 [开发工作台](http://127.0.0.1:5173/)。即使后台未启动，归档回放和实验报告也可使用。开发服务器将 `/api` 转发至本机 8080 端口，其他地址可通过 `CONTROL_PLANE_URL` 指定。
+前端开发使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，打开 [开发工作台](http://127.0.0.1:5173/)。静态回放和实验报告可单独浏览。回放助手需要启动 Java 控制面，开发服务器将 `/replay-assistant` 和 `/api` 转发到本机 8080 端口，也可通过 `CONTROL_PLANE_URL` 指定后台地址。
 
 ```powershell
 cd frontend
@@ -178,6 +179,26 @@ $env:LIARS_CONTROL_API_KEY = 'local-dev-key-change-me'
 
 </details>
 
+## 回放助手
+
+启动上面的 Docker 服务，打开[种子 1201、P3、第 3 步](http://127.0.0.1:8080/#/replay/1201/P3/3)，点击「问这一步」。默认选择「归档直查 · 免费」，选一个问题再点「查询归档」即可，无需 API Key。
+
+| 可以这样问 | 可以在归档里核对什么 |
+|---|---|
+| 这一步两组分别怎么选？ | 同一手牌下，仅看当前局面的模型选择放过，加入公开历史的模型选择质疑。 |
+| 这一步看到了哪些公开事件？ | 历史组当时的输入包含 16 条公开事件，可以展开查看。 |
+| 找出从放过改为质疑的牌局 | 在 32 对实验中，有 7 对的首次动作分歧符合这个方向。助手列出前 5 条，点击来源可跳到相应步骤。 |
+
+按步查询用种子、座位和步号定位原始记录。跨局检索以每对实验的首次分歧、观察期内动作一致的样例及失败步骤为范围，按问题中的条件筛选，再用 BM25 给关键词匹配结果排序。两种查询都读取构建时打包进 Java 服务的同一份[短局实验归档](analysis/experiments/shortgame-history-paired-20261121)。
+
+回放助手的检索增强生成（RAG）流程将命中记录交给模型作为回答依据，页面按种子、座位和步号生成来源链接。
+
+**启用模型解读（可选）**。在 Compose 的 `.env` 中设置 `REPLAY_MODEL`、`REPLAY_API_KEY` 和 `REPLAY_API_BASE`（默认 `https://api.deepseek.com`），执行 `docker compose up -d --no-deps control-plane`。供应商需支持 OpenAI 兼容的工具调用和流式回答。在页面切换至「模型解读」，输入控制面访问密钥并点「调用模型」。此模式会使用供应商额度。
+
+模型可调用 `get_step` 读取该步输入和动作、`get_public_history` 读取当时可见的事件，或用 `search_archive` 跨局检索。页面先展示查到的证据，再逐段显示模型回答。生成途中可以停止，失败后可以查看已有证据并重试。
+
+如需在模型解读中使用「混合检索」，为控制面另外配置 `REPLAY_EMBED_BASE`、`REPLAY_EMBED_MODEL` 和 `REPLAY_EMBED_KEY`，再执行上面的 Compose 命令。勾选后，跨局查询会结合 BM25 与向量相似度排序，并使用 Embedding 服务额度。
+
 ## 接入 DeepSeek
 
 在运行 Compose 的终端中设置凭证，并更新 Worker 环境；应用密钥与模型供应商密钥是两套不同配置：
@@ -188,7 +209,7 @@ $env:LIARS_API_KEY = '<你的 DeepSeek API Key>'
 docker compose up -d --no-build --no-deps --force-recreate --scale worker=2 worker
 ```
 
-也可以将这两项写入 `.env` 后执行相同命令。Shell 中的同名环境变量优先于 `.env`。供应商凭证仅保存在 Worker 环境，不进入任务请求与 Java 数据库。
+也可以将这两项写入 `.env` 后执行相同命令。Shell 中的同名环境变量优先于 `.env`。评测任务由 Worker 读取 `LIARS_API_KEY` 调用供应商。回放助手由 Java 控制面读取独立配置的 `REPLAY_API_KEY`。
 
 配置 Key 不会自动调用模型。普通任务显式设置 `mode='llm'`、`model='deepseek-chat'` 后才访问供应商。使用本机 Worker 时，在它的启动终端设置相同变量即可。
 
@@ -218,6 +239,8 @@ python scripts/run_model_experiment.py --execute `
 | 多 Worker 与持久化 | 两个 Worker 都实际领取任务；PostgreSQL 和 Java 重启后 9 个任务的数据保持 |
 
 上述 Java、Python 测试对应提交 `3f5a841`。同一轮 CI 还通过了前端构建、归档离线回放以及 H2、PostgreSQL 端到端联调。[GitHub Actions 运行记录](https://github.com/liveover-yu/liars-bar-agent-eval/actions/runs/45053833433)
+
+加入回放助手后，本地前端构建通过，Java 测试共 24 项通过。新增的 2 项测试用真实归档核对步骤和跨局命中数，并用本地模拟供应商验证工具结果回传、流式回答、向量检索及模型失败时保留证据。浏览器已验证停止、重试和来源跳转。助手的真实付费模型调用尚待验证。[回放助手测试](control-plane/src/test/java/io/github/liveoveryu/eval/ReplayAssistantTest.java)
 
 表中的 Docker mock 联调和重启数据来自较早的预打包镜像验收。[Docker 验收记录](docs/docker-verification.md)
 

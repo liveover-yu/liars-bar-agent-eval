@@ -2,6 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue'
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, FastForward, TriangleAlert } from '@lucide/vue'
 import ReplayTable from './ReplayTable.vue'
+import ReplayAssistant from './ReplayAssistant.vue'
 import {
   eventText, loadTraces, moveLabel, outcomeNames, pairs, readCachedTraces, requestModel,
   seeds, strategies, strategyNames, type RecordedStep, type Strategy,
@@ -119,6 +120,7 @@ const actionText = (row: RecordedStep) => row.action && 'challenge' in row.actio
       <h1 id="replay-title">{{ title }}</h1>
       <p v-if="!error">{{ description }}</p>
     </header>
+    <ReplayAssistant v-if="traces && !error" :key="seed + seat + '/' + step" :seed="seed" :seat="seat" :step="step" />
     <div v-if="error" class="rv-status" role="alert">{{ error }} <button type="button" @click="retry++">重试</button></div>
     <div v-else-if="!traces" class="rv-status" role="status">正在打开归档轨迹…</div>
     <template v-else>

@@ -11,6 +11,7 @@ WORKDIR /build
 COPY control-plane/pom.xml pom.xml
 RUN mvn -B -q dependency:go-offline
 COPY control-plane/src src
+COPY --from=workbench /app/analysis/experiments/shortgame-history-paired-20261121/ /analysis/experiments/shortgame-history-paired-20261121/
 COPY --from=workbench /app/frontend/dist/ src/main/resources/static/
 RUN mvn -B -q -DskipTests package
 

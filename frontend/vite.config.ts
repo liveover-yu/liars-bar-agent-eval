@@ -11,6 +11,7 @@ export default defineConfig({
     host: '127.0.0.1',
     fs: { allow: [frontend, archive] },
     proxy: {
+      '/replay-assistant': { target: process.env.CONTROL_PLANE_URL || 'http://127.0.0.1:8080', changeOrigin: true },
       '/api': { target: process.env.CONTROL_PLANE_URL || 'http://127.0.0.1:8080', changeOrigin: true },
     },
   },
