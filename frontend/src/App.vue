@@ -5,16 +5,21 @@ import HomeView from './HomeView.vue'
 import AtlasView from './AtlasView.vue'
 import ReplayView from './ReplayView.vue'
 import TasksView from './TasksView.vue'
+import ContextView from './ContextView.vue'
+import QueryQuotaView from './QueryQuotaView.vue'
+import { javaPage, standalone } from './legacy-links'
 import { loadTraces, pairs } from './replay-data'
 import report from '../../analysis/experiments/shortgame-history-paired-20261121/paired-summary.json'
 import reportUrl from '../../analysis/experiments/shortgame-history-paired-20261121/paired-summary.json?url'
 import reportTextUrl from '../../analysis/experiments/shortgame-history-paired-20261121/paired-report.md?url'
 
-type Route = { page: 'home'; chapter: 'table' | 'decisions' | 'matrix' } | { page: 'atlas' | 'tasks' | 'missing' } | { page: 'replay'; seed: number; seat: string; step?: number }
+type Route = { page: 'home'; chapter: 'table' | 'decisions' | 'matrix' } | { page: 'quota' | 'context' | 'atlas' | 'tasks' | 'missing' } | { page: 'replay'; seed: number; seat: string; step?: number }
 const feature = '#/replay/1201/P3/3'
 function readRoute(): Route {
   const path = location.hash.replace(/^#\/?|\/$/g, '')
-  if (!path || path === 'table') return { page: 'home', chapter: 'table' }
+  if (!path || path === 'quota') return { page: 'quota' }
+  if (path === 'context') return { page: 'context' }
+  if (path === 'table') return { page: 'home', chapter: 'table' }
   if (path === 'decisions' || path === 'matrix') return { page: 'home', chapter: path }
   if (path === 'atlas' || path === 'tasks') return { page: path }
   if (path === 'replay') return { page: 'replay', seed: 1201, seat: 'P3', step: 3 }
@@ -29,8 +34,9 @@ const route = ref<Route>(readRoute())
 const lastReplay = ref(route.value.page === 'replay' ? location.hash : feature)
 const dialog = ref<HTMLDialogElement | null>(null)
 const main = ref<HTMLElement | null>(null)
-const titles = { home: '决策展览', atlas: '实验全景', replay: '逐步回放', tasks: '任务工作台', missing: '页面未找到' }
-const title = () => { document.title = titles[route.value.page] + ' · 牌局实验室' }
+const titles = { quota: '查阅配额实验', context: '上下文对照实验', home: '牌局案例', atlas: '牌局全景', replay: '逐步回放', tasks: '短局任务', missing: '页面未找到' }
+const title = () => { document.title = titles[route.value.page] + ' · QueryQuota' }
+const inCardGallery = computed(() => ['home', 'atlas', 'replay', 'tasks'].includes(route.value.page))
 const counts = report.pairCounts
 const calls = report.strategies.state.reservedCalls + report.strategies.history.reservedCalls
 const distribution = Object.entries(counts.firstDifferenceSteps)
@@ -109,23 +115,30 @@ onUnmounted(() => {
 <template>
   <a class="skip-link" href="#main-content" @click.prevent="main?.focus()">跳到主要内容</a>
   <header class="gallery-top">
-    <a href="#/" class="gallery-brand" aria-label="牌局实验室首页" :aria-current="route.page === 'home' ? 'page' : undefined">
-      <img :src="'/mark.svg'" alt="" width="28" height="28" /><strong>牌局实验室</strong>
+    <a href="#/" class="gallery-brand" aria-label="QueryQuota 首页" :aria-current="route.page === 'quota' ? 'page' : undefined">
+      <img src="/mark.svg" alt="" width="28" height="28" /><strong>QueryQuota</strong>
     </a>
-    <span class="gallery-wordmark" lang="en">Decision Gallery</span>
     <nav aria-label="主导航" class="gallery-nav">
-      <a href="#/atlas" :aria-current="route.page === 'atlas' ? 'page' : undefined">实验全景</a>
-      <a :href="replayHref" :aria-current="route.page === 'replay' ? 'page' : undefined">逐步回放</a>
-      <a href="#/tasks" :aria-current="route.page === 'tasks' ? 'page' : undefined">任务工作台</a>
+      <a href="#/" :aria-current="route.page === 'quota' ? 'page' : undefined">查阅配额</a>
+      <a href="#/context" :aria-current="route.page === 'context' ? 'page' : undefined">上下文实验</a>
+      <a href="#/table" :aria-current="route.page === 'home' ? 'page' : undefined">牌局案例</a>
+      <template v-if="inCardGallery">
+        <a href="#/atlas" :aria-current="route.page === 'atlas' ? 'page' : undefined">牌局全景</a>
+        <a :href="replayHref" :aria-current="route.page === 'replay' ? 'page' : undefined">逐步回放</a>
+        <a :href="javaPage('#/tasks')" :aria-current="route.page === 'tasks' ? 'page' : undefined">短局任务</a>
+      </template>
     </nav>
-    <button class="archive-trigger" @click="dialog?.showModal()">实验档案 <ArrowUpRight :size="16" aria-hidden="true" /></button>
+    <button v-if="inCardGallery" class="archive-trigger" @click="dialog?.showModal()">牌局档案 <ArrowUpRight :size="16" aria-hidden="true" /></button>
   </header>
   <main id="main-content" ref="main" tabindex="-1" class="gallery-main">
-    <HomeView v-if="route.page === 'home'" :chapter="route.chapter" />
+    <QueryQuotaView v-if="route.page === 'quota'" />
+    <ContextView v-else-if="route.page === 'context'" />
+    <HomeView v-else-if="route.page === 'home'" :chapter="route.chapter" />
     <AtlasView v-else-if="route.page === 'atlas'" />
     <ReplayView v-else-if="route.page === 'replay'" :initial-seed="route.seed" :initial-seat="route.seat" :initial-step="route.step" @navigate="rememberStep" />
-    <section v-else-if="route.page === 'missing'" class="unlisted"><h1>找不到这个实验页面。</h1><a href="#/atlas">从实验全景选择一对记录 <span aria-hidden="true">↗</span></a></section>
-    <KeepAlive><TasksView v-if="route.page === 'tasks'" /></KeepAlive>
+    <section v-else-if="route.page === 'missing'" class="unlisted"><h1>找不到这个实验页面。</h1><a href="#/">返回查阅配额实验</a></section>
+    <section v-if="standalone && route.page === 'tasks'" class="unlisted"><h1>短局任务</h1><p>短局执行由 Java 控制面提供，请先启动牌局服务。</p><a :href="javaPage('#/tasks')">打开牌局任务工作台</a></section>
+    <KeepAlive><TasksView v-if="!standalone && route.page === 'tasks'" /></KeepAlive>
   </main>
   <dialog ref="dialog" class="study-dossier" aria-labelledby="report-title" @click="closeBackdrop">
     <div class="dossier-bar"><span>实验档案</span><button aria-label="关闭档案" @click="dialog?.close()"><X :size="18"/></button></div>

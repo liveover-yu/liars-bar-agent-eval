@@ -6,6 +6,7 @@ import StoryLead from './StoryLead.vue'
 import { loadTraces, type RecordedStep } from './replay-data'
 import summary from '../../analysis/experiments/shortgame-history-paired-20261121/paired-summary.json'
 import './home.css'
+import { javaPage } from './legacy-links'
 
 const chapters = [
   { id: 'table', label: '共同局面', stop: 0 },
@@ -280,6 +281,6 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </section>
-    <footer ref="footer" class="story-footer"><span>想看看自己的实验？</span><a href="#/tasks">运行一局免费模拟 ↗</a></footer>
+    <footer ref="footer" class="story-footer"><span>想看看自己的实验？</span><a :href="javaPage('#/tasks')">运行一局免费模拟 ↗</a></footer>
   </div>
 </template>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="611" viewBox="0 0 1000 611" role="img" aria-label="各上下文方案的准确率与 token">
+<title>各上下文方案的准确率与 token</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;}</style>
+<rect x="0" y="0" width="1000.00" height="611" fill="#ffffff"/>
+<text x="28" y="39" fill="#182b35" font-size="24" font-weight="650" text-anchor="start">各上下文方案的准确率与 token</text>
+<text x="28" y="68" fill="#4e6370" font-size="15" font-weight="400" text-anchor="start">牌局 · 单步条件判断　·　48 题 × 3 轮　·　模型实测 · deepseek-flash</text>
+<rect x="28" y="86" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="117" fill="#182b35" font-size="15" font-weight="650" text-anchor="start">上下文方案</text>
+<text x="350" y="117" fill="#182b35" font-size="15" font-weight="650" text-anchor="start">准确率  /  答对数 ÷ 计划数</text>
+<text x="655" y="117" fill="#182b35" font-size="15" font-weight="650" text-anchor="start">每个计划样本的 token</text>
+<text x="28" y="154" fill="#182b35" font-size="18" font-weight="650" text-anchor="start">A · 仅题目</text>
+<text x="28" y="179" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">54/144 答对   ·   1 无有效回答</text>
+<text x="350" y="154" fill="#08675d" font-size="19" font-weight="650" text-anchor="start">37.5%</text>
+<rect x="350" y="165" width="230.00" height="8" fill="#d6e0e2"/>
+<rect x="350" y="165" width="86.25" height="8" fill="#08675d"/>
+<text x="350" y="194" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">各轮范围 33.3% – 39.6%</text>
+<text x="655" y="155" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">输入</text>
+<rect x="696" y="147" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="147" width="146.37" height="8" fill="#839aae"/>
+<text x="965" y="155" fill="#839aae" font-size="14" font-weight="400" text-anchor="end">283.9</text>
+<text x="655" y="181" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">合计</text>
+<rect x="696" y="173" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="173" width="149.56" height="8" fill="#263b65"/>
+<text x="965" y="181" fill="#263b65" font-size="14" font-weight="400" text-anchor="end">290.1</text>
+<text x="655" y="209" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">合计用量可核对 144/144</text>
+<rect x="28" y="228" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="256" fill="#182b35" font-size="18" font-weight="650" text-anchor="start">B · 简短相关提示</text>
+<text x="28" y="281" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">40/144 答对   ·   1 无有效回答</text>
+<text x="350" y="256" fill="#08675d" font-size="19" font-weight="650" text-anchor="start">27.8%</text>
+<rect x="350" y="267" width="230.00" height="8" fill="#d6e0e2"/>
+<rect x="350" y="267" width="63.89" height="8" fill="#08675d"/>
+<text x="350" y="296" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">各轮范围 25.0% – 31.2%</text>
+<text x="655" y="257" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">输入</text>
+<rect x="696" y="249" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="249" width="156.17" height="8" fill="#839aae"/>
+<text x="965" y="257" fill="#839aae" font-size="14" font-weight="400" text-anchor="end">302.9</text>
+<text x="655" y="283" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">合计</text>
+<rect x="696" y="275" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="275" width="159.31" height="8" fill="#263b65"/>
+<text x="965" y="283" fill="#263b65" font-size="14" font-weight="400" text-anchor="end">309.0</text>
+<text x="655" y="311" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">合计用量可核对 144/144</text>
+<rect x="28" y="330" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="358" fill="#182b35" font-size="18" font-weight="650" text-anchor="start">C · 同义长提示</text>
+<text x="28" y="383" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">38/144 答对   ·   8 无有效回答</text>
+<text x="350" y="358" fill="#08675d" font-size="19" font-weight="650" text-anchor="start">26.4%</text>
+<rect x="350" y="369" width="230.00" height="8" fill="#d6e0e2"/>
+<rect x="350" y="369" width="60.69" height="8" fill="#08675d"/>
+<text x="350" y="398" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">各轮范围 20.8% – 31.2%</text>
+<text x="655" y="359" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">输入</text>
+<rect x="696" y="351" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="351" width="178.85" height="8" fill="#839aae"/>
+<text x="965" y="359" fill="#839aae" font-size="14" font-weight="400" text-anchor="end">346.9</text>
+<text x="655" y="385" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">合计</text>
+<rect x="696" y="377" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="377" width="185.00" height="8" fill="#263b65"/>
+<text x="965" y="385" fill="#263b65" font-size="14" font-weight="400" text-anchor="end">358.8</text>
+<text x="655" y="413" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">合计用量可核对 144/144</text>
+<rect x="28" y="432" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="460" fill="#182b35" font-size="18" font-weight="650" text-anchor="start">D · 简短无关说明</text>
+<text x="28" y="485" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">58/144 答对   ·   0 无有效回答</text>
+<text x="350" y="460" fill="#08675d" font-size="19" font-weight="650" text-anchor="start">40.3%</text>
+<rect x="350" y="471" width="230.00" height="8" fill="#d6e0e2"/>
+<rect x="350" y="471" width="92.64" height="8" fill="#08675d"/>
+<text x="350" y="500" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">各轮范围 37.5% – 43.8%</text>
+<text x="655" y="461" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">输入</text>
+<rect x="696" y="453" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="453" width="154.62" height="8" fill="#839aae"/>
+<text x="965" y="461" fill="#839aae" font-size="14" font-weight="400" text-anchor="end">299.9</text>
+<text x="655" y="487" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">合计</text>
+<rect x="696" y="479" width="185.00" height="8" fill="#e9edf0"/>
+<rect x="696" y="479" width="157.20" height="8" fill="#263b65"/>
+<text x="965" y="487" fill="#263b65" font-size="14" font-weight="400" text-anchor="end">304.9</text>
+<text x="655" y="515" fill="#4e6370" font-size="13" font-weight="400" text-anchor="start">合计用量可核对 144/144</text>
+<rect x="28" y="534" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="565" fill="#4e6370" font-size="15" font-weight="400" text-anchor="start">合计包括输入与输出。用量缺失以 — 显示，已知小计见报告。</text>
+<text x="28" y="589" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">各轮范围是同一题库重复运行的最低及最高准确率；失败和漏跑保留在计划分母。</text>
+</svg>

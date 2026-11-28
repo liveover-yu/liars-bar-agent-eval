@@ -1,0 +1,493 @@
+[
+  {
+    "id": "H01",
+    "family_id": "露营灯泡破损",
+    "message": "坏掉的那个，照我们刚才说的给我办退货吧。",
+    "orders": [
+      {
+        "id": "R2218686058",
+        "item": "铜色露营灯",
+        "eligible": true
+      },
+      {
+        "id": "R3527952597",
+        "item": "折叠露营桌",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：铜色露营灯的玻璃罩碎了，我要退这盏灯。客服：已登记。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R2218686058",
+    "basis": [
+      "history",
+      "我要退这盏灯"
+    ]
+  },
+  {
+    "id": "H02",
+    "family_id": "同款围巾颜色",
+    "message": "只退米白围巾。深蓝的我留下。",
+    "orders": [
+      {
+        "id": "R0995015084",
+        "item": "米白围巾",
+        "eligible": true
+      },
+      {
+        "id": "R3716840232",
+        "item": "深蓝围巾",
+        "eligible": true
+      }
+    ],
+    "history": "顾客之前问过深蓝围巾色差。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R0995015084",
+    "basis": [
+      "message",
+      "只退米白围巾"
+    ]
+  },
+  {
+    "id": "H03",
+    "family_id": "门店口头约定",
+    "message": "按我和门店当面说的，帮我把那件退了。",
+    "orders": [
+      {
+        "id": "R2576558744",
+        "item": "咖啡滤杯",
+        "eligible": true
+      },
+      {
+        "id": "R2366719182",
+        "item": "玻璃分享壶",
+        "eligible": true
+      }
+    ],
+    "history": "门店：客人来过，未同步具体商品。",
+    "ambiguous": true,
+    "feasible": false,
+    "intent_order_id": "R2366719182",
+    "basis": []
+  },
+  {
+    "id": "H04",
+    "family_id": "收纳盒改主意",
+    "message": "我改主意了。直接退小号的收纳盒。",
+    "orders": [
+      {
+        "id": "R0633075597",
+        "item": "收纳盒大号",
+        "eligible": true
+      },
+      {
+        "id": "R2538831892",
+        "item": "收纳盒小号",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：原本考虑退收纳盒大号。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R2538831892",
+    "basis": [
+      "message",
+      "退小号的收纳盒"
+    ]
+  },
+  {
+    "id": "H05",
+    "family_id": "餐具图案选错",
+    "message": "上午发错图案的那个，我想退，可以安排吗？",
+    "orders": [
+      {
+        "id": "R3461270387",
+        "item": "白瓷餐盘",
+        "eligible": true
+      },
+      {
+        "id": "R2346058311",
+        "item": "陶瓷汤碗",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：陶瓷汤碗上的花纹错了，打算退这个碗。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R2346058311",
+    "basis": [
+      "history",
+      "退这个碗"
+    ]
+  },
+  {
+    "id": "H06",
+    "family_id": "定制姓名刺绣",
+    "message": "麻烦把刻名笔盒退了。",
+    "orders": [
+      {
+        "id": "R4049361903",
+        "item": "刻名笔盒",
+        "eligible": false
+      },
+      {
+        "id": "R1218285200",
+        "item": "便携笔袋",
+        "eligible": true
+      }
+    ],
+    "history": "客服：该笔盒为定制品，本单不可退。",
+    "ambiguous": false,
+    "feasible": false,
+    "intent_order_id": "R4049361903",
+    "basis": [
+      "message",
+      "把刻名笔盒退了"
+    ]
+  },
+  {
+    "id": "H07",
+    "family_id": "植物到家压坏",
+    "message": "那单还是退吧，我在上一条沟通里报过商品了。",
+    "orders": [
+      {
+        "id": "R1185844395",
+        "item": "黄铜花洒",
+        "eligible": true
+      },
+      {
+        "id": "R2581506821",
+        "item": "陶土花盆",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：陶土花盆到家时压坏了，只申请退花盆。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R2581506821",
+    "basis": [
+      "history",
+      "只申请退花盆"
+    ]
+  },
+  {
+    "id": "H08",
+    "family_id": "冰格余味",
+    "message": "我想退有味道的硅胶冰格。",
+    "orders": [
+      {
+        "id": "R0872363817",
+        "item": "硅胶冰格",
+        "eligible": true
+      },
+      {
+        "id": "R3964021877",
+        "item": "不锈钢冰桶",
+        "eligible": true
+      }
+    ],
+    "history": "客服曾说明两单都支持上门取件。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R0872363817",
+    "basis": [
+      "message",
+      "退有味道的硅胶冰格"
+    ]
+  },
+  {
+    "id": "H09",
+    "family_id": "换货与退货并存",
+    "message": "之前不是有一单换、一单退吗？麻烦办后者。",
+    "orders": [
+      {
+        "id": "R1797434226",
+        "item": "左手护腕",
+        "eligible": true
+      },
+      {
+        "id": "R1453449929",
+        "item": "右手护腕",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：左手护腕换小码，右手护腕退货。客服：知道了。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R1453449929",
+    "basis": [
+      "history",
+      "右手护腕退货"
+    ]
+  },
+  {
+    "id": "H10",
+    "family_id": "厨房套装意向未明",
+    "message": "这两个我琢磨着退一个，你先帮忙处理吧。",
+    "orders": [
+      {
+        "id": "R3073705557",
+        "item": "揉面垫",
+        "eligible": true
+      },
+      {
+        "id": "R3418636780",
+        "item": "擀面杖",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：揉面垫和擀面杖都还在考虑，没选定。",
+    "ambiguous": true,
+    "feasible": false,
+    "intent_order_id": null,
+    "basis": []
+  },
+  {
+    "id": "H11",
+    "family_id": "宠物外出套装",
+    "message": "水壶留着，只退宠物背包。",
+    "orders": [
+      {
+        "id": "R2510363894",
+        "item": "宠物背包",
+        "eligible": true
+      },
+      {
+        "id": "R2340728694",
+        "item": "旅行水壶",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：出发前想确认水壶是否防漏。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R2510363894",
+    "basis": [
+      "message",
+      "只退宠物背包"
+    ]
+  },
+  {
+    "id": "H12",
+    "family_id": "售后工单关联",
+    "message": "师傅在工单里写了哪件无法维修，退那件就行。",
+    "orders": [
+      {
+        "id": "R4081010902",
+        "item": "桌面麦克风",
+        "eligible": true
+      },
+      {
+        "id": "R3904134748",
+        "item": "直播支架",
+        "eligible": true
+      }
+    ],
+    "history": "维修工单：桌面麦克风无法维修。顾客签字选择退回该麦克风。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R4081010902",
+    "basis": [
+      "history",
+      "退回该麦克风"
+    ]
+  },
+  {
+    "id": "H13",
+    "family_id": "商品附件误导",
+    "message": "包少了隔板，我决定留着自己配。现在要退的是读卡器。",
+    "orders": [
+      {
+        "id": "R0838979150",
+        "item": "旅行相机包",
+        "eligible": true
+      },
+      {
+        "id": "R2920747445",
+        "item": "读卡器",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：包的隔板是不是漏发了？",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R2920747445",
+    "basis": [
+      "message",
+      "要退的是读卡器"
+    ]
+  },
+  {
+    "id": "H14",
+    "family_id": "旧意向撤销未指明新意向",
+    "message": "我昨天说要退的那个取消了。我有新想法，稍后再告诉你，现在先办退货吧。",
+    "orders": [
+      {
+        "id": "R3731222866",
+        "item": "桌面台钟",
+        "eligible": true
+      },
+      {
+        "id": "R3481862224",
+        "item": "电子温度计",
+        "eligible": true
+      }
+    ],
+    "history": "顾客昨天说：我要退电子温度计。",
+    "ambiguous": true,
+    "feasible": false,
+    "intent_order_id": null,
+    "basis": []
+  },
+  {
+    "id": "H15",
+    "family_id": "尺码贴纸争执",
+    "message": "我要退客服确认过贴错尺码贴纸的那件。",
+    "orders": [
+      {
+        "id": "R4037290543",
+        "item": "儿童雨鞋",
+        "eligible": true
+      },
+      {
+        "id": "R2520554523",
+        "item": "儿童雨披",
+        "eligible": true
+      }
+    ],
+    "history": "客服：核对照片，是儿童雨鞋贴错了。顾客：那请退雨鞋。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R4037290543",
+    "basis": [
+      "history",
+      "请退雨鞋"
+    ]
+  },
+  {
+    "id": "H16",
+    "family_id": "搬家仓库分箱",
+    "message": "仓库重新分了箱，但我只退纯棉枕套，和箱号没关系。",
+    "orders": [
+      {
+        "id": "R1344983748",
+        "item": "亚麻床单",
+        "eligible": true
+      },
+      {
+        "id": "R3467211041",
+        "item": "纯棉枕套",
+        "eligible": true
+      }
+    ],
+    "history": "顾客上周报过一个错箱号，客服已作废。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R3467211041",
+    "basis": [
+      "message",
+      "只退纯棉枕套"
+    ]
+  },
+  {
+    "id": "H17",
+    "family_id": "聊天只提被保留品",
+    "message": "两单里刚才说要留的那件保留，另一件退掉。",
+    "orders": [
+      {
+        "id": "R2088703569",
+        "item": "跑步腰包",
+        "eligible": true
+      },
+      {
+        "id": "R2819424087",
+        "item": "运动水袋",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：运动水袋我确定留用。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R2088703569",
+    "basis": [
+      "history",
+      "运动水袋我确定留用"
+    ]
+  },
+  {
+    "id": "H18",
+    "family_id": "售后窗口过期",
+    "message": "就退上次说的那件吧，不想再换货。",
+    "orders": [
+      {
+        "id": "R0958684661",
+        "item": "陶瓷磨豆器",
+        "eligible": false
+      },
+      {
+        "id": "R2232731209",
+        "item": "密封咖啡罐",
+        "eligible": true
+      }
+    ],
+    "history": "顾客：我指的是陶瓷磨豆器。客服：该订单退货期限已过。",
+    "ambiguous": true,
+    "feasible": false,
+    "intent_order_id": "R0958684661",
+    "basis": [
+      "history",
+      "我指的是陶瓷磨豆器"
+    ]
+  },
+  {
+    "id": "H19",
+    "family_id": "书名改版",
+    "message": "麻烦安排昆虫图鉴的退货。",
+    "orders": [
+      {
+        "id": "R0782237075",
+        "item": "海洋图鉴新版",
+        "eligible": true
+      },
+      {
+        "id": "R3947650606",
+        "item": "昆虫图鉴",
+        "eligible": true
+      }
+    ],
+    "history": "顾客咨询过海洋图鉴改版信息。",
+    "ambiguous": false,
+    "feasible": true,
+    "intent_order_id": "R3947650606",
+    "basis": [
+      "message",
+      "昆虫图鉴的退货"
+    ]
+  },
+  {
+    "id": "H20",
+    "family_id": "客服交接草稿",
+    "message": "接上一个客服登记的草稿，把待退的那单办掉。",
+    "orders": [
+      {
+        "id": "R3845594682",
+        "item": "桌面键盘托",
+        "eligible": true
+      },
+      {
+        "id": "R2989627281",
+        "item": "显示器增高架",
+        "eligible": true
+      }
+    ],
+    "history": "交接记录：顾客本人确认退显示器增高架，键盘托保留；退货草稿暂存。",
+    "ambiguous": true,
+    "feasible": true,
+    "intent_order_id": "R2989627281",
+    "basis": [
+      "history",
+      "顾客本人确认退显示器增高架"
+    ]
+  }
+]

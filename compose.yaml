@@ -1,4 +1,19 @@
 services:
+  context-workbench:
+    build:
+      context: .
+      dockerfile: docker/control-plane.Dockerfile
+      target: context-workbench
+    environment:
+      LIARS_API_BASE_URL: ${LIARS_API_BASE_URL:-https://api.openai.com/v1}
+      LIARS_API_KEY: ${LIARS_API_KEY:-}
+      CONTEXT_EVAL_ENABLE_LLM: ${CONTEXT_EVAL_ENABLE_LLM:-0}
+      CONTEXT_EVAL_MODEL: ${CONTEXT_EVAL_MODEL:-deepseek-flash}
+      CONTEXT_EVAL_THINKING: ${CONTEXT_EVAL_THINKING:-}
+    ports:
+      - "127.0.0.1:8091:8091"
+    volumes:
+      - context-runs:/data
   postgres:
     image: postgres:16
     environment:
@@ -18,6 +33,7 @@ services:
       dockerfile: docker/control-plane.Dockerfile
     environment:
       SERVER_ADDRESS: 0.0.0.0
+      CONTEXT_WORKBENCH_URL: http://context-workbench:8091
       SPRING_PROFILES_ACTIVE: postgres
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/liars_eval
       SPRING_DATASOURCE_USERNAME: liars_eval
@@ -49,3 +65,4 @@ services:
 
 volumes:
   postgres-data:
+  context-runs:

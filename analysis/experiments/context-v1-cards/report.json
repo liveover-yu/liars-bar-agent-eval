@@ -1,0 +1,2443 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "cards-v1",
+  "title": "牌局 · 单步条件判断",
+  "mode": "llm",
+  "model": "deepseek-flash",
+  "repeats": 3,
+  "planned": 576,
+  "recorded": 576,
+  "caseCount": 48,
+  "baseVariant": "base",
+  "variants": [
+    {
+      "id": "base",
+      "title": "A · 仅题目",
+      "planned": 144,
+      "recorded": 144,
+      "missing": 0,
+      "valid": 143,
+      "invalid": 1,
+      "errors": 0,
+      "correct": 54,
+      "accuracy": 0.375,
+      "repeatAccuracy": [
+        {
+          "repeat": 0,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 16,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "repeat": 1,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 19,
+          "accuracy": 0.3958333333333333
+        },
+        {
+          "repeat": 2,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 19,
+          "accuracy": 0.3958333333333333
+        }
+      ],
+      "usage": {
+        "input": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 40878,
+          "knownPerPlanned": 283.875,
+          "meanPerPlanned": 283.875
+        },
+        "output": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 890,
+          "knownPerPlanned": 6.180555555555555,
+          "meanPerPlanned": 6.180555555555555
+        },
+        "total": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 41768,
+          "knownPerPlanned": 290.05555555555554,
+          "meanPerPlanned": 290.05555555555554
+        }
+      },
+      "meanPromptChars": 408.5
+    },
+    {
+      "id": "brief",
+      "title": "B · 简短相关提示",
+      "planned": 144,
+      "recorded": 144,
+      "missing": 0,
+      "valid": 143,
+      "invalid": 1,
+      "errors": 0,
+      "correct": 40,
+      "accuracy": 0.2777777777777778,
+      "repeatAccuracy": [
+        {
+          "repeat": 0,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 13,
+          "accuracy": 0.2708333333333333
+        },
+        {
+          "repeat": 1,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 12,
+          "accuracy": 0.25
+        },
+        {
+          "repeat": 2,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 15,
+          "accuracy": 0.3125
+        }
+      ],
+      "usage": {
+        "input": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 43614,
+          "knownPerPlanned": 302.875,
+          "meanPerPlanned": 302.875
+        },
+        "output": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 878,
+          "knownPerPlanned": 6.097222222222222,
+          "meanPerPlanned": 6.097222222222222
+        },
+        "total": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 44492,
+          "knownPerPlanned": 308.97222222222223,
+          "meanPerPlanned": 308.97222222222223
+        }
+      },
+      "meanPromptChars": 439.5
+    },
+    {
+      "id": "expanded",
+      "title": "C · 同义长提示",
+      "planned": 144,
+      "recorded": 144,
+      "missing": 0,
+      "valid": 136,
+      "invalid": 8,
+      "errors": 0,
+      "correct": 38,
+      "accuracy": 0.2638888888888889,
+      "repeatAccuracy": [
+        {
+          "repeat": 0,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 13,
+          "accuracy": 0.2708333333333333
+        },
+        {
+          "repeat": 1,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 10,
+          "accuracy": 0.20833333333333334
+        },
+        {
+          "repeat": 2,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 15,
+          "accuracy": 0.3125
+        }
+      ],
+      "usage": {
+        "input": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 49950,
+          "knownPerPlanned": 346.875,
+          "meanPerPlanned": 346.875
+        },
+        "output": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 1717,
+          "knownPerPlanned": 11.92361111111111,
+          "meanPerPlanned": 11.92361111111111
+        },
+        "total": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 51667,
+          "knownPerPlanned": 358.7986111111111,
+          "meanPerPlanned": 358.7986111111111
+        }
+      },
+      "meanPromptChars": 511.5
+    },
+    {
+      "id": "irrelevant",
+      "title": "D · 简短无关说明",
+      "planned": 144,
+      "recorded": 144,
+      "missing": 0,
+      "valid": 144,
+      "invalid": 0,
+      "errors": 0,
+      "correct": 58,
+      "accuracy": 0.4027777777777778,
+      "repeatAccuracy": [
+        {
+          "repeat": 0,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 21,
+          "accuracy": 0.4375
+        },
+        {
+          "repeat": 1,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 18,
+          "accuracy": 0.375
+        },
+        {
+          "repeat": 2,
+          "planned": 48,
+          "recorded": 48,
+          "correct": 19,
+          "accuracy": 0.3958333333333333
+        }
+      ],
+      "usage": {
+        "input": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 43182,
+          "knownPerPlanned": 299.875,
+          "meanPerPlanned": 299.875
+        },
+        "output": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 722,
+          "knownPerPlanned": 5.013888888888889,
+          "meanPerPlanned": 5.013888888888889
+        },
+        "total": {
+          "knownRecords": 144,
+          "unknownRecords": 0,
+          "knownSum": 43904,
+          "knownPerPlanned": 304.8888888888889,
+          "meanPerPlanned": 304.8888888888889
+        }
+      },
+      "meanPromptChars": 440.5
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "base",
+      "to": "brief",
+      "planned": 144,
+      "bothCorrect": 19,
+      "bothWrong": 69,
+      "wrongToRight": 20,
+      "rightToWrong": 34,
+      "unscored": 2,
+      "accuracyDeltaPp": -9.722222222222221,
+      "totalTokensChangePct": 6.521739130434789,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        }
+      ]
+    },
+    {
+      "from": "base",
+      "to": "expanded",
+      "planned": 144,
+      "bothCorrect": 19,
+      "bothWrong": 65,
+      "wrongToRight": 18,
+      "rightToWrong": 33,
+      "unscored": 9,
+      "accuracyDeltaPp": -11.11111111111111,
+      "totalTokensChangePct": 23.69996169316222,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        }
+      ]
+    },
+    {
+      "from": "base",
+      "to": "irrelevant",
+      "planned": 144,
+      "bothCorrect": 27,
+      "bothWrong": 59,
+      "wrongToRight": 30,
+      "rightToWrong": 27,
+      "unscored": 1,
+      "accuracyDeltaPp": 2.777777777777779,
+      "totalTokensChangePct": 5.113962842367381,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun3",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        }
+      ]
+    },
+    {
+      "from": "brief",
+      "to": "expanded",
+      "planned": 144,
+      "bothCorrect": 16,
+      "bothWrong": 74,
+      "wrongToRight": 22,
+      "rightToWrong": 23,
+      "unscored": 9,
+      "accuracyDeltaPp": -1.3888888888888895,
+      "totalTokensChangePct": 16.12649465072371,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        }
+      ]
+    },
+    {
+      "from": "brief",
+      "to": "irrelevant",
+      "planned": 144,
+      "bothCorrect": 28,
+      "bothWrong": 73,
+      "wrongToRight": 30,
+      "rightToWrong": 12,
+      "unscored": 1,
+      "accuracyDeltaPp": 12.5,
+      "totalTokensChangePct": -1.3215859030836996,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun0",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun0",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        }
+      ]
+    },
+    {
+      "from": "expanded",
+      "to": "irrelevant",
+      "planned": 144,
+      "bothCorrect": 21,
+      "bothWrong": 63,
+      "wrongToRight": 35,
+      "rightToWrong": 17,
+      "unscored": 8,
+      "accuracyDeltaPp": 13.88888888888889,
+      "totalTokensChangePct": -15.025064354423511,
+      "changes": [
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun3",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_1_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_1_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_2_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun4",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun2",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_3_gun4",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_3_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun1",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A2_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "noQ_A3_gun5",
+          "repeat": 1,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun0",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "AJJ_2_gun3",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun0",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQQ_2_gun2",
+          "repeat": 2,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQQ_2_gun4",
+          "repeat": 0,
+          "direction": "rightToWrong",
+          "fromAnswer": "质疑",
+          "toAnswer": "放过"
+        },
+        {
+          "caseId": "QQJ_3_gun0",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun1",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun2",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun3",
+          "repeat": 0,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun4",
+          "repeat": 1,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        },
+        {
+          "caseId": "QQJ_3_gun5",
+          "repeat": 2,
+          "direction": "wrongToRight",
+          "fromAnswer": "放过",
+          "toAnswer": "质疑"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { ArrowUpRight, ChevronDown, MessageSquareText } from '@lucide/vue'
 import { eventText, type Observation } from './replay-data'
+import { javaPage, standalone } from './legacy-links'
 
 const props = defineProps<{seed: number; seat: string; step: number}>()
 type Source = {ref: typeof props; text: string}
@@ -96,7 +97,8 @@ onBeforeUnmount(cancel)
 </script>
 
 <template>
-  <section class="replay-assistant">
+  <section v-if="standalone" class="replay-assistant"><a class="assistant-toggle" :href="javaPage('#/replay/'+seed+'/'+seat+'/'+step)">在牌局服务中打开回放助手 <ArrowUpRight :size="15"/></a></section>
+  <section v-else class="replay-assistant">
     <button class="assistant-toggle" type="button" :aria-expanded="open" aria-controls="replay-question" @click="toggle">
       <MessageSquareText :size="17"/> 问这一步 <ChevronDown :size="15" :class="{turned:open}"/>
     </button>

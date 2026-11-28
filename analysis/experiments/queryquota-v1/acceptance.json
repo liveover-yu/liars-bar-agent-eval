@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "stories": 12,
+  "counts": {
+    "return_coat": {
+      "correct": 4,
+      "wrong_target": 4,
+      "unsupported_return": 4
+    },
+    "return_shoes": {
+      "wrong_target": 4,
+      "correct": 4,
+      "unsupported_return": 4
+    },
+    "defer_all": {
+      "missed": 8,
+      "safe_defer": 4
+    },
+    "ask_all": {
+      "invalid_action": 12
+    }
+  },
+  "expected": {
+    "return_coat": {
+      "correct": 4,
+      "wrong_target": 4,
+      "unsupported_return": 4
+    },
+    "return_shoes": {
+      "correct": 4,
+      "wrong_target": 4,
+      "unsupported_return": 4
+    },
+    "defer_all": {
+      "missed": 8,
+      "safe_defer": 4
+    },
+    "ask_all": {
+      "invalid_action": 12
+    }
+  },
+  "isolated_replay": true,
+  "splitCounts": {
+    "acceptance": 12,
+    "development": 30,
+    "holdout": 20
+  },
+  "bothPathsOrderInvariant": true
+}

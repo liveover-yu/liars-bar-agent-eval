@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="469" viewBox="0 0 1000 469" role="img" aria-label="同一题、同一轮的答题变化">
+<title>同一题、同一轮的答题变化</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;}</style>
+<rect x="0" y="0" width="1000.00" height="469" fill="#ffffff"/>
+<text x="28" y="39" fill="#182b35" font-size="24" font-weight="650" text-anchor="start">同一题、同一轮的答题变化</text>
+<text x="28" y="68" fill="#4e6370" font-size="15" font-weight="400" text-anchor="start">牌局 · 单步条件判断　·　48 题 × 3 轮　·　模型实测 · deepseek-flash</text>
+<rect x="28" y="86" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="115" fill="#4e6370" font-size="15" font-weight="400" text-anchor="start">从左侧方案切换到右侧方案，各列为配对样本数。</text>
+<text x="28" y="151" fill="#182b35" font-size="15" font-weight="650" text-anchor="start">方案</text>
+<text x="440" y="151" fill="#08675d" font-size="14" font-weight="650" text-anchor="middle">错 → 对</text>
+<text x="556" y="151" fill="#a9422a" font-size="14" font-weight="650" text-anchor="middle">对 → 错</text>
+<text x="672" y="151" fill="#182b35" font-size="14" font-weight="650" text-anchor="middle">两次都对</text>
+<text x="788" y="151" fill="#182b35" font-size="14" font-weight="650" text-anchor="middle">两次都错</text>
+<text x="904" y="151" fill="#4e6370" font-size="14" font-weight="650" text-anchor="middle">无法配对判对错</text>
+<text x="28" y="189" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">A · 仅题目 → B · 简短相关提示</text>
+<text x="440" y="189" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">20</text>
+<text x="556" y="189" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">34</text>
+<text x="672" y="189" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">19</text>
+<text x="788" y="189" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">69</text>
+<text x="904" y="189" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">2</text>
+<rect x="28" y="202" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="231" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">A · 仅题目 → C · 同义长提示</text>
+<text x="440" y="231" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">18</text>
+<text x="556" y="231" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">33</text>
+<text x="672" y="231" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">19</text>
+<text x="788" y="231" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">65</text>
+<text x="904" y="231" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">9</text>
+<rect x="28" y="244" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="273" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">A · 仅题目 → D · 简短无关说明</text>
+<text x="440" y="273" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">30</text>
+<text x="556" y="273" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">27</text>
+<text x="672" y="273" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">27</text>
+<text x="788" y="273" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">59</text>
+<text x="904" y="273" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="28" y="286" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="315" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">B · 简短相关提示 → C · 同义长提示</text>
+<text x="440" y="315" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">22</text>
+<text x="556" y="315" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">23</text>
+<text x="672" y="315" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">16</text>
+<text x="788" y="315" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">74</text>
+<text x="904" y="315" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">9</text>
+<rect x="28" y="328" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="357" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">B · 简短相关提示 → D · 简短无关说明</text>
+<text x="440" y="357" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">30</text>
+<text x="556" y="357" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">12</text>
+<text x="672" y="357" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">28</text>
+<text x="788" y="357" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">73</text>
+<text x="904" y="357" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">1</text>
+<rect x="28" y="370" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="399" fill="#182b35" font-size="15" font-weight="400" text-anchor="start">C · 同义长提示 → D · 简短无关说明</text>
+<text x="440" y="399" fill="#08675d" font-size="17" font-weight="650" text-anchor="middle">35</text>
+<text x="556" y="399" fill="#a9422a" font-size="17" font-weight="650" text-anchor="middle">17</text>
+<text x="672" y="399" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">21</text>
+<text x="788" y="399" fill="#182b35" font-size="17" font-weight="650" text-anchor="middle">63</text>
+<text x="904" y="399" fill="#4e6370" font-size="17" font-weight="650" text-anchor="middle">8</text>
+<rect x="28" y="412" width="944.00" height="1" fill="#d6e0e2"/>
+<text x="28" y="442" fill="#4e6370" font-size="14" font-weight="400" text-anchor="start">任一侧缺失、报错或回答无效，计入“无法配对判对错”。具体翻转题目及回答见 report.json。</text>
+</svg>

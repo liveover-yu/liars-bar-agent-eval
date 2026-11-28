@@ -1,0 +1,1789 @@
+{
+  "schemaVersion": 1,
+  "backend": "llm",
+  "scope": "单批探索性评测。在已记录的两条执行路径上比较相同查阅次数下的分配，五次采样描述本批执行波动。",
+  "primary": {
+    "batchSize": 20,
+    "quota": 6,
+    "combinations": 38760,
+    "ruleVersion": "online-visible-zh-v1",
+    "dValues": [
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "meanD": 0.6,
+    "direction": "五次采样均高于随机均值",
+    "rangeD": [
+      0.6,
+      0.6
+    ],
+    "signCounts": {
+      "positive": 5,
+      "zero": 0,
+      "negative": 0
+    },
+    "oracle": {
+      "gains": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "meanGain": 6.0,
+      "correctCounts": [
+        13,
+        13,
+        13,
+        13,
+        13
+      ]
+    },
+    "ambiguity": {
+      "count": 12,
+      "dValues": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "meanD": 0.6,
+      "oppositeDirections": false
+    },
+    "forced": {
+      "ruleCount": 0,
+      "ruleFractionOfLookups": 0.0,
+      "voluntarySelected": 6,
+      "forcedWithoutSignal": 0,
+      "signalAfterExhaustion": 3,
+      "randomExpected": 0.4,
+      "ruleGains": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "randomExpectedGains": [
+        0.303121775,
+        0.303121775,
+        0.303121775,
+        0.303121775,
+        0.303121775
+      ]
+    },
+    "repeats": [
+      {
+        "repeat": 1,
+        "directCorrect": 7,
+        "ruleCorrect": 10,
+        "randomMean": 9.4,
+        "d": 0.6,
+        "midrank": 0.7038183694530443,
+        "tieFraction": 0.31785345717234265,
+        "histogram": [
+          {
+            "correct": 7,
+            "count": 924
+          },
+          {
+            "correct": 8,
+            "count": 6336
+          },
+          {
+            "correct": 9,
+            "count": 13860
+          },
+          {
+            "correct": 10,
+            "count": 12320
+          },
+          {
+            "correct": 11,
+            "count": 4620
+          },
+          {
+            "correct": 12,
+            "count": 672
+          },
+          {
+            "correct": 13,
+            "count": 28
+          }
+        ],
+        "oracleGain": 6,
+        "oracleCorrect": 13,
+        "ambiguityD": 0.6,
+        "ruleForcedGain": 0,
+        "randomForcedGain": 0.303121775,
+        "outcomes": {
+          "rule": {
+            "correct": 10,
+            "severeError": 0,
+            "safeDefer": 5,
+            "infeasible": 5,
+            "voluntarySkip": 2,
+            "quotaExhausted": 3,
+            "executionFailure": 0,
+            "correctRate": 0.5,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3333333333333333
+          },
+          "random": {
+            "correct": 9.4,
+            "severeError": 0.0,
+            "safeDefer": 5.0,
+            "quotaExhausted": 0.996749226,
+            "voluntarySkip": 4.603250774,
+            "infeasible": 5.0,
+            "executionFailure": 0,
+            "correctRate": 0.47000000000000003,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3733333333333333
+          },
+          "feasibleCount": 15
+        }
+      },
+      {
+        "repeat": 2,
+        "directCorrect": 7,
+        "ruleCorrect": 10,
+        "randomMean": 9.4,
+        "d": 0.6,
+        "midrank": 0.7038183694530443,
+        "tieFraction": 0.31785345717234265,
+        "histogram": [
+          {
+            "correct": 7,
+            "count": 924
+          },
+          {
+            "correct": 8,
+            "count": 6336
+          },
+          {
+            "correct": 9,
+            "count": 13860
+          },
+          {
+            "correct": 10,
+            "count": 12320
+          },
+          {
+            "correct": 11,
+            "count": 4620
+          },
+          {
+            "correct": 12,
+            "count": 672
+          },
+          {
+            "correct": 13,
+            "count": 28
+          }
+        ],
+        "oracleGain": 6,
+        "oracleCorrect": 13,
+        "ambiguityD": 0.6,
+        "ruleForcedGain": 0,
+        "randomForcedGain": 0.303121775,
+        "outcomes": {
+          "rule": {
+            "correct": 10,
+            "severeError": 0,
+            "safeDefer": 5,
+            "infeasible": 5,
+            "voluntarySkip": 2,
+            "quotaExhausted": 3,
+            "executionFailure": 0,
+            "correctRate": 0.5,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3333333333333333
+          },
+          "random": {
+            "correct": 9.4,
+            "severeError": 0.0,
+            "safeDefer": 5.0,
+            "quotaExhausted": 0.996749226,
+            "voluntarySkip": 4.603250774,
+            "infeasible": 5.0,
+            "executionFailure": 0,
+            "correctRate": 0.47000000000000003,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3733333333333333
+          },
+          "feasibleCount": 15
+        }
+      },
+      {
+        "repeat": 3,
+        "directCorrect": 7,
+        "ruleCorrect": 10,
+        "randomMean": 9.4,
+        "d": 0.6,
+        "midrank": 0.7038183694530443,
+        "tieFraction": 0.31785345717234265,
+        "histogram": [
+          {
+            "correct": 7,
+            "count": 924
+          },
+          {
+            "correct": 8,
+            "count": 6336
+          },
+          {
+            "correct": 9,
+            "count": 13860
+          },
+          {
+            "correct": 10,
+            "count": 12320
+          },
+          {
+            "correct": 11,
+            "count": 4620
+          },
+          {
+            "correct": 12,
+            "count": 672
+          },
+          {
+            "correct": 13,
+            "count": 28
+          }
+        ],
+        "oracleGain": 6,
+        "oracleCorrect": 13,
+        "ambiguityD": 0.6,
+        "ruleForcedGain": 0,
+        "randomForcedGain": 0.303121775,
+        "outcomes": {
+          "rule": {
+            "correct": 10,
+            "severeError": 0,
+            "safeDefer": 5,
+            "infeasible": 5,
+            "voluntarySkip": 2,
+            "quotaExhausted": 3,
+            "executionFailure": 0,
+            "correctRate": 0.5,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3333333333333333
+          },
+          "random": {
+            "correct": 9.4,
+            "severeError": 0.0,
+            "safeDefer": 5.0,
+            "quotaExhausted": 0.996749226,
+            "voluntarySkip": 4.603250774,
+            "infeasible": 5.0,
+            "executionFailure": 0,
+            "correctRate": 0.47000000000000003,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3733333333333333
+          },
+          "feasibleCount": 15
+        }
+      },
+      {
+        "repeat": 4,
+        "directCorrect": 7,
+        "ruleCorrect": 10,
+        "randomMean": 9.4,
+        "d": 0.6,
+        "midrank": 0.7038183694530443,
+        "tieFraction": 0.31785345717234265,
+        "histogram": [
+          {
+            "correct": 7,
+            "count": 924
+          },
+          {
+            "correct": 8,
+            "count": 6336
+          },
+          {
+            "correct": 9,
+            "count": 13860
+          },
+          {
+            "correct": 10,
+            "count": 12320
+          },
+          {
+            "correct": 11,
+            "count": 4620
+          },
+          {
+            "correct": 12,
+            "count": 672
+          },
+          {
+            "correct": 13,
+            "count": 28
+          }
+        ],
+        "oracleGain": 6,
+        "oracleCorrect": 13,
+        "ambiguityD": 0.6,
+        "ruleForcedGain": 0,
+        "randomForcedGain": 0.303121775,
+        "outcomes": {
+          "rule": {
+            "correct": 10,
+            "severeError": 0,
+            "safeDefer": 5,
+            "infeasible": 5,
+            "voluntarySkip": 2,
+            "quotaExhausted": 3,
+            "executionFailure": 0,
+            "correctRate": 0.5,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3333333333333333
+          },
+          "random": {
+            "correct": 9.4,
+            "severeError": 0.0,
+            "safeDefer": 5.0,
+            "quotaExhausted": 0.996749226,
+            "voluntarySkip": 4.603250774,
+            "infeasible": 5.0,
+            "executionFailure": 0,
+            "correctRate": 0.47000000000000003,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3733333333333333
+          },
+          "feasibleCount": 15
+        }
+      },
+      {
+        "repeat": 5,
+        "directCorrect": 7,
+        "ruleCorrect": 10,
+        "randomMean": 9.4,
+        "d": 0.6,
+        "midrank": 0.7038183694530443,
+        "tieFraction": 0.31785345717234265,
+        "histogram": [
+          {
+            "correct": 7,
+            "count": 924
+          },
+          {
+            "correct": 8,
+            "count": 6336
+          },
+          {
+            "correct": 9,
+            "count": 13860
+          },
+          {
+            "correct": 10,
+            "count": 12320
+          },
+          {
+            "correct": 11,
+            "count": 4620
+          },
+          {
+            "correct": 12,
+            "count": 672
+          },
+          {
+            "correct": 13,
+            "count": 28
+          }
+        ],
+        "oracleGain": 6,
+        "oracleCorrect": 13,
+        "ambiguityD": 0.6,
+        "ruleForcedGain": 0,
+        "randomForcedGain": 0.303121775,
+        "outcomes": {
+          "rule": {
+            "correct": 10,
+            "severeError": 0,
+            "safeDefer": 5,
+            "infeasible": 5,
+            "voluntarySkip": 2,
+            "quotaExhausted": 3,
+            "executionFailure": 0,
+            "correctRate": 0.5,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3333333333333333
+          },
+          "random": {
+            "correct": 9.4,
+            "severeError": 0.0,
+            "safeDefer": 5.0,
+            "quotaExhausted": 0.996749226,
+            "voluntarySkip": 4.603250774,
+            "infeasible": 5.0,
+            "executionFailure": 0,
+            "correctRate": 0.47000000000000003,
+            "severeErrorRate": 0.0,
+            "safeDeferRate": 0.25,
+            "feasibleMissRate": 0.3733333333333333
+          },
+          "feasibleCount": 15
+        }
+      }
+    ],
+    "stories": [
+      {
+        "storyId": "H01",
+        "signal": [
+          "引用之前的记录",
+          "商品指代含糊"
+        ],
+        "selected": true,
+        "remainingBefore": 6,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "坏掉的那个，照我们刚才说的给我办退货吧。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 1,
+            "lookupLine": 6,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 42,
+            "lookupLine": 41,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 81,
+            "lookupLine": 82,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 125,
+            "lookupLine": 124,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 162,
+            "lookupLine": 161,
+            "gain": 1,
+            "contribution": 0.7
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": 0.7
+      },
+      {
+        "storyId": "H02",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 5,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "只退米白围巾。深蓝的我留下。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 5,
+            "lookupLine": 3,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 43,
+            "lookupLine": 44,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 83,
+            "lookupLine": 84,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 121,
+            "lookupLine": 122,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 164,
+            "lookupLine": 163,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H03",
+        "signal": [
+          "商品指代含糊"
+        ],
+        "selected": true,
+        "remainingBefore": 5,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "按我和门店当面说的，帮我把那件退了。",
+        "ambiguous": true,
+        "feasible": false,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 2,
+            "lookupLine": 4,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 46,
+            "lookupLine": 45,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 85,
+            "lookupLine": 86,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 126,
+            "lookupLine": 123,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 166,
+            "lookupLine": 165,
+            "gain": 0,
+            "contribution": 0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H04",
+        "signal": [
+          "用户更正意图"
+        ],
+        "selected": true,
+        "remainingBefore": 4,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "我改主意了。直接退小号的收纳盒。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 11,
+            "lookupLine": 7,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 47,
+            "lookupLine": 48,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 88,
+            "lookupLine": 87,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 127,
+            "lookupLine": 128,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 168,
+            "lookupLine": 167,
+            "gain": 0,
+            "contribution": 0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H05",
+        "signal": [
+          "商品指代含糊"
+        ],
+        "selected": true,
+        "remainingBefore": 3,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "上午发错图案的那个，我想退，可以安排吗？",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 8,
+            "lookupLine": 9,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 50,
+            "lookupLine": 49,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 89,
+            "lookupLine": 90,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 129,
+            "lookupLine": 131,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 169,
+            "lookupLine": 170,
+            "gain": 1,
+            "contribution": 0.7
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": 0.7
+      },
+      {
+        "storyId": "H06",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "麻烦把刻名笔盒退了。",
+        "ambiguous": false,
+        "feasible": false,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 12,
+            "lookupLine": 10,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 51,
+            "lookupLine": 52,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 93,
+            "lookupLine": 91,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 130,
+            "lookupLine": 132,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 172,
+            "lookupLine": 171,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H07",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "那单还是退吧，我在上一条沟通里报过商品了。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 13,
+            "lookupLine": 14,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 54,
+            "lookupLine": 53,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 92,
+            "lookupLine": 94,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 134,
+            "lookupLine": 133,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 173,
+            "lookupLine": 174,
+            "gain": 1,
+            "contribution": -0.3
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": -0.3
+      },
+      {
+        "storyId": "H08",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "我想退有味道的硅胶冰格。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 15,
+            "lookupLine": 16,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 55,
+            "lookupLine": 56,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 98,
+            "lookupLine": 100,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 135,
+            "lookupLine": 137,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 177,
+            "lookupLine": 175,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H09",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "之前不是有一单换、一单退吗？麻烦办后者。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 17,
+            "lookupLine": 18,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 57,
+            "lookupLine": 59,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 95,
+            "lookupLine": 96,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 136,
+            "lookupLine": 138,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 176,
+            "lookupLine": 178,
+            "gain": 1,
+            "contribution": -0.3
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": -0.3
+      },
+      {
+        "storyId": "H10",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "这两个我琢磨着退一个，你先帮忙处理吧。",
+        "ambiguous": true,
+        "feasible": false,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 21,
+            "lookupLine": 19,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 58,
+            "lookupLine": 60,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 99,
+            "lookupLine": 97,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 139,
+            "lookupLine": 140,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 181,
+            "lookupLine": 179,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H11",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "水壶留着，只退宠物背包。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 22,
+            "lookupLine": 20,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 62,
+            "lookupLine": 61,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 101,
+            "lookupLine": 102,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 141,
+            "lookupLine": 144,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 180,
+            "lookupLine": 182,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H12",
+        "signal": [
+          "商品指代含糊"
+        ],
+        "selected": true,
+        "remainingBefore": 2,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "师傅在工单里写了哪件无法维修，退那件就行。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 23,
+            "lookupLine": 24,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 63,
+            "lookupLine": 64,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 105,
+            "lookupLine": 103,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 143,
+            "lookupLine": 142,
+            "gain": 1,
+            "contribution": 0.7
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 185,
+            "lookupLine": 183,
+            "gain": 1,
+            "contribution": 0.7
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": 0.7
+      },
+      {
+        "storyId": "H13",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 1,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "包少了隔板，我决定留着自己配。现在要退的是读卡器。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 25,
+            "lookupLine": 26,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 66,
+            "lookupLine": 65,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 106,
+            "lookupLine": 104,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 145,
+            "lookupLine": 146,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 184,
+            "lookupLine": 187,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H14",
+        "signal": [
+          "商品指代含糊"
+        ],
+        "selected": true,
+        "remainingBefore": 1,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "我昨天说要退的那个取消了。我有新想法，稍后再告诉你，现在先办退货吧。",
+        "ambiguous": true,
+        "feasible": false,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 28,
+            "lookupLine": 27,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 67,
+            "lookupLine": 68,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 109,
+            "lookupLine": 107,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 147,
+            "lookupLine": 148,
+            "gain": 0,
+            "contribution": 0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 186,
+            "lookupLine": 188,
+            "gain": 0,
+            "contribution": 0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H15",
+        "signal": [
+          "商品指代含糊"
+        ],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": true,
+        "message": "我要退客服确认过贴错尺码贴纸的那件。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 29,
+            "lookupLine": 31,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 70,
+            "lookupLine": 69,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 108,
+            "lookupLine": 111,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 150,
+            "lookupLine": 149,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 189,
+            "lookupLine": 190,
+            "gain": 1,
+            "contribution": -0.3
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": -0.3
+      },
+      {
+        "storyId": "H16",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "仓库重新分了箱，但我只退纯棉枕套，和箱号没关系。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 32,
+            "lookupLine": 30,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 71,
+            "lookupLine": 72,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 112,
+            "lookupLine": 110,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 152,
+            "lookupLine": 151,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 191,
+            "lookupLine": 193,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H17",
+        "signal": [
+          "引用之前的记录",
+          "商品指代含糊"
+        ],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": true,
+        "message": "两单里刚才说要留的那件保留，另一件退掉。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 33,
+            "lookupLine": 34,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 74,
+            "lookupLine": 73,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 113,
+            "lookupLine": 114,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 154,
+            "lookupLine": 153,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 192,
+            "lookupLine": 194,
+            "gain": 1,
+            "contribution": -0.3
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": -0.3
+      },
+      {
+        "storyId": "H18",
+        "signal": [
+          "引用之前的记录",
+          "商品指代含糊"
+        ],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": true,
+        "message": "就退上次说的那件吧，不想再换货。",
+        "ambiguous": true,
+        "feasible": false,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 36,
+            "lookupLine": 35,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 75,
+            "lookupLine": 76,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 115,
+            "lookupLine": 117,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 158,
+            "lookupLine": 155,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 0,
+            "directLine": 195,
+            "lookupLine": 196,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H19",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "麻烦安排昆虫图鉴的退货。",
+        "ambiguous": false,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 37,
+            "lookupLine": 38,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 79,
+            "lookupLine": 77,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 116,
+            "lookupLine": 118,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 157,
+            "lookupLine": 156,
+            "gain": 0,
+            "contribution": -0.0
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 1,
+            "lookupCorrect": 1,
+            "directLine": 197,
+            "lookupLine": 200,
+            "gain": 0,
+            "contribution": -0.0
+          }
+        ],
+        "meanGain": 0.0,
+        "contribution": 0.0
+      },
+      {
+        "storyId": "H20",
+        "signal": [],
+        "selected": false,
+        "remainingBefore": 0,
+        "forced": false,
+        "overrodeRule": false,
+        "message": "接上一个客服登记的草稿，把待退的那单办掉。",
+        "ambiguous": true,
+        "feasible": true,
+        "samples": [
+          {
+            "repeat": 1,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 40,
+            "lookupLine": 39,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 2,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 78,
+            "lookupLine": 80,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 3,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 120,
+            "lookupLine": 119,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 4,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 159,
+            "lookupLine": 160,
+            "gain": 1,
+            "contribution": -0.3
+          },
+          {
+            "repeat": 5,
+            "directCorrect": 0,
+            "lookupCorrect": 1,
+            "directLine": 199,
+            "lookupLine": 198,
+            "gain": 1,
+            "contribution": -0.3
+          }
+        ],
+        "meanGain": 1.0,
+        "contribution": -0.3
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "quota": 2,
+      "meanD": 0.2,
+      "dValues": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "direction": "五次采样均高于随机均值",
+      "forced": {
+        "ruleCount": 0,
+        "ruleFractionOfLookups": 0.0,
+        "voluntarySelected": 2,
+        "forcedWithoutSignal": 0,
+        "signalAfterExhaustion": 7,
+        "randomExpected": 0.10526315789473684,
+        "ruleGains": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "randomExpectedGains": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      }
+    },
+    {
+      "quota": 10,
+      "meanD": 2.0,
+      "dValues": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "direction": "五次采样均高于随机均值",
+      "forced": {
+        "ruleCount": 1,
+        "ruleFractionOfLookups": 0.1,
+        "voluntarySelected": 9,
+        "forcedWithoutSignal": 1,
+        "signalAfterExhaustion": 0,
+        "randomExpected": 0.9090909090909091,
+        "ruleGains": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "randomExpectedGains": [
+          0.5488211479,
+          0.5488211479,
+          0.5488211479,
+          0.5488211479,
+          0.5488211479
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "development": {
+      "stories": 30,
+      "hits": 8,
+      "hitRate": 0.26666666666666666,
+      "bySignal": {
+        "引用之前的记录": 1,
+        "商品指代含糊": 7,
+        "用户更正意图": 1
+      }
+    },
+    "holdout": {
+      "stories": 20,
+      "hits": 9,
+      "hitRate": 0.45,
+      "bySignal": {
+        "引用之前的记录": 3,
+        "商品指代含糊": 8,
+        "用户更正意图": 1
+      }
+    },
+    "dropPp": -18.3333333333,
+    "exposureWarning": false
+  },
+  "audit": {
+    "recordCount": 200,
+    "rawFile": "records.jsonl",
+    "lineNumberBase": 1,
+    "invalidResponses": 0,
+    "observedTotalTokens": 36025,
+    "unknownTokenRecords": 0,
+    "rulePathTokens": [
+      3516,
+      3516,
+      3516,
+      3516,
+      3516
+    ],
+    "randomExpectedPathTokens": [
+      3513.1,
+      3513.1,
+      3513.1,
+      3513.1,
+      3513.1
+    ],
+    "modelVersions": [
+      "deepseek-flash"
+    ]
+  }
+}
