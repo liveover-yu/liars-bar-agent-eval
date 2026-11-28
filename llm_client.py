@@ -38,6 +38,7 @@ class LLMClient:
         timeout=30.0,
         max_output_tokens=None,
         client=None,
+        thinking=None,
     ):
         """初始化客户端。
 
@@ -58,6 +59,9 @@ class LLMClient:
         self.temperature = temperature
         self.seed = seed
         self.max_output_tokens = max_output_tokens
+        if thinking not in (None, "enabled", "disabled"):
+            raise ValueError("thinking must be enabled, disabled or None")
+        self.thinking = thinking
         self.last_response = {}
         self._log_lock = threading.Lock()
         self.log_path = Path(log_path) if log_path else None
@@ -86,6 +90,8 @@ class LLMClient:
             request["seed"] = self.seed
         if self.max_output_tokens is not None:
             request["max_tokens"] = self.max_output_tokens
+        if self.thinking is not None:
+            request["extra_body"] = {"thinking": {"type": self.thinking}}
         record = {
             "ts": started, "model": model, "requested_model": model, "temperature": self.temperature,
             "seed": self.seed, "tag": tag or self.tag, "messages": messages,
@@ -93,8 +99,10 @@ class LLMClient:
         try:
             response = self.client.chat.completions.create(**request)
             usage = response.usage.model_dump() if response.usage else {}
+            returned_model = getattr(response, "model", None)
             self.last_response = {
-                "model": getattr(response, "model", None) or model,
+                "model": returned_model or model,
+                "returned_model": returned_model,
                 "request_id": getattr(response, "_request_id", None),
                 "usage": usage,
                 "latency_s": time.monotonic() - monotonic_started,

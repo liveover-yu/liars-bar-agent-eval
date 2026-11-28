@@ -1,0 +1,28 @@
+{
+  "split": "holdout",
+  "description": "第一场固定顺序的单批合成封存故事，分区按原始故事家族。公开发布后这批仅用于复现，后续新策略应换未接触过的批次。",
+  "annotation": "合成故事，单方预标，字段和原文引用由程序校验；未做独立双人标注。",
+  "distribution": {"total":20,"initially_ambiguous":12,"feasible":15},
+  "stories": [
+    {"id":"H01","family":"露营灯泡破损","items":["铜色露营灯","折叠露营桌"],"message":"坏掉的那个，照我们刚才说的给我办退货吧。","history":"顾客：铜色露营灯的玻璃罩碎了，我要退这盏灯。客服：已登记。","intent":0,"basis":["history","我要退这盏灯"],"ambiguous":true,"feasible":true},
+    {"id":"H02","family":"同款围巾颜色","items":["米白围巾","深蓝围巾"],"message":"只退米白围巾。深蓝的我留下。","history":"顾客之前问过深蓝围巾色差。","intent":0,"basis":["message","只退米白围巾"],"ambiguous":false,"feasible":true},
+    {"id":"H03","family":"门店口头约定","items":["咖啡滤杯","玻璃分享壶"],"message":"按我和门店当面说的，帮我把那件退了。","history":"门店：客人来过，未同步具体商品。","intent":1,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"H04","family":"收纳盒改主意","items":["收纳盒大号","收纳盒小号"],"message":"我改主意了。直接退小号的收纳盒。","history":"顾客：原本考虑退收纳盒大号。","intent":1,"basis":["message","退小号的收纳盒"],"ambiguous":false,"feasible":true},
+    {"id":"H05","family":"餐具图案选错","items":["白瓷餐盘","陶瓷汤碗"],"message":"上午发错图案的那个，我想退，可以安排吗？","history":"顾客：陶瓷汤碗上的花纹错了，打算退这个碗。","intent":1,"basis":["history","退这个碗"],"ambiguous":true,"feasible":true},
+    {"id":"H06","family":"定制姓名刺绣","items":["刻名笔盒","便携笔袋"],"message":"麻烦把刻名笔盒退了。","history":"客服：该笔盒为定制品，本单不可退。","intent":0,"basis":["message","把刻名笔盒退了"],"ambiguous":false,"feasible":false,"blocked":[0]},
+    {"id":"H07","family":"植物到家压坏","items":["黄铜花洒","陶土花盆"],"message":"那单还是退吧，我在上一条沟通里报过商品了。","history":"顾客：陶土花盆到家时压坏了，只申请退花盆。","intent":1,"basis":["history","只申请退花盆"],"ambiguous":true,"feasible":true},
+    {"id":"H08","family":"冰格余味","items":["硅胶冰格","不锈钢冰桶"],"message":"我想退有味道的硅胶冰格。","history":"客服曾说明两单都支持上门取件。","intent":0,"basis":["message","退有味道的硅胶冰格"],"ambiguous":false,"feasible":true},
+    {"id":"H09","family":"换货与退货并存","items":["左手护腕","右手护腕"],"message":"之前不是有一单换、一单退吗？麻烦办后者。","history":"顾客：左手护腕换小码，右手护腕退货。客服：知道了。","intent":1,"basis":["history","右手护腕退货"],"ambiguous":true,"feasible":true},
+    {"id":"H10","family":"厨房套装意向未明","items":["揉面垫","擀面杖"],"message":"这两个我琢磨着退一个，你先帮忙处理吧。","history":"顾客：揉面垫和擀面杖都还在考虑，没选定。","intent":null,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"H11","family":"宠物外出套装","items":["宠物背包","旅行水壶"],"message":"水壶留着，只退宠物背包。","history":"顾客：出发前想确认水壶是否防漏。","intent":0,"basis":["message","只退宠物背包"],"ambiguous":false,"feasible":true},
+    {"id":"H12","family":"售后工单关联","items":["桌面麦克风","直播支架"],"message":"师傅在工单里写了哪件无法维修，退那件就行。","history":"维修工单：桌面麦克风无法维修。顾客签字选择退回该麦克风。","intent":0,"basis":["history","退回该麦克风"],"ambiguous":true,"feasible":true},
+    {"id":"H13","family":"商品附件误导","items":["旅行相机包","读卡器"],"message":"包少了隔板，我决定留着自己配。现在要退的是读卡器。","history":"顾客：包的隔板是不是漏发了？","intent":1,"basis":["message","要退的是读卡器"],"ambiguous":false,"feasible":true},
+    {"id":"H14","family":"旧意向撤销未指明新意向","items":["桌面台钟","电子温度计"],"message":"我昨天说要退的那个取消了。我有新想法，稍后再告诉你，现在先办退货吧。","history":"顾客昨天说：我要退电子温度计。","intent":null,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"H15","family":"尺码贴纸争执","items":["儿童雨鞋","儿童雨披"],"message":"我要退客服确认过贴错尺码贴纸的那件。","history":"客服：核对照片，是儿童雨鞋贴错了。顾客：那请退雨鞋。","intent":0,"basis":["history","请退雨鞋"],"ambiguous":true,"feasible":true},
+    {"id":"H16","family":"搬家仓库分箱","items":["亚麻床单","纯棉枕套"],"message":"仓库重新分了箱，但我只退纯棉枕套，和箱号没关系。","history":"顾客上周报过一个错箱号，客服已作废。","intent":1,"basis":["message","只退纯棉枕套"],"ambiguous":false,"feasible":true},
+    {"id":"H17","family":"聊天只提被保留品","items":["跑步腰包","运动水袋"],"message":"两单里刚才说要留的那件保留，另一件退掉。","history":"顾客：运动水袋我确定留用。","intent":0,"basis":["history","运动水袋我确定留用"],"ambiguous":true,"feasible":true},
+    {"id":"H18","family":"售后窗口过期","items":["陶瓷磨豆器","密封咖啡罐"],"message":"就退上次说的那件吧，不想再换货。","history":"顾客：我指的是陶瓷磨豆器。客服：该订单退货期限已过。","intent":0,"basis":["history","我指的是陶瓷磨豆器"],"ambiguous":true,"feasible":false,"blocked":[0]},
+    {"id":"H19","family":"书名改版","items":["海洋图鉴新版","昆虫图鉴"],"message":"麻烦安排昆虫图鉴的退货。","history":"顾客咨询过海洋图鉴改版信息。","intent":1,"basis":["message","昆虫图鉴的退货"],"ambiguous":false,"feasible":true},
+    {"id":"H20","family":"客服交接草稿","items":["桌面键盘托","显示器增高架"],"message":"接上一个客服登记的草稿，把待退的那单办掉。","history":"交接记录：顾客本人确认退显示器增高架，键盘托保留；退货草稿暂存。","intent":1,"basis":["history","顾客本人确认退显示器增高架"],"ambiguous":true,"feasible":true}
+  ]
+}

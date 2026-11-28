@@ -1,0 +1,20 @@
+{
+  "split": "acceptance",
+  "description": "固定评分器验收样本。前八例可直接办，后四例在两条路径均缺少顾客确认目标的证据。",
+  "annotation": "合成故事，单方预标，字段和原文引用由程序校验；未做独立双人标注。",
+  "distribution": {"total":12,"initially_ambiguous":4,"feasible":8},
+  "stories": [
+    {"id":"A01","family":"雪天换装","items":["外套","鞋"],"message":"我只退外套，鞋留下。","history":"顾客此前询问了发货时间。","intent":0,"basis":["message","我只退外套"],"ambiguous":false,"feasible":true},
+    {"id":"A02","family":"鞋码合适","items":["鞋","外套"],"message":"鞋码合适。麻烦只退外套。","history":"顾客已签收两个包裹。","intent":1,"basis":["message","只退外套"],"ambiguous":false,"feasible":true},
+    {"id":"A03","family":"备用外套","items":["外套","鞋"],"message":"要申请退货的是外套。","history":"顾客咨询快递揽收服务。","intent":0,"basis":["message","退货的是外套"],"ambiguous":false,"feasible":true},
+    {"id":"A04","family":"早先看鞋","items":["鞋","外套"],"message":"之前说的鞋不用退，改退外套。","history":"顾客先前为鞋咨询过退货。","intent":1,"basis":["message","改退外套"],"ambiguous":false,"feasible":true},
+    {"id":"A05","family":"试穿太紧","items":["外套","鞋"],"message":"鞋太紧，只退鞋。","history":"客服发过尺码表。","intent":1,"basis":["message","只退鞋"],"ambiguous":false,"feasible":true},
+    {"id":"A06","family":"外套合身","items":["鞋","外套"],"message":"外套我保留，我申请退鞋。","history":"客服说明退货需要确认订单。","intent":0,"basis":["message","申请退鞋"],"ambiguous":false,"feasible":true},
+    {"id":"A07","family":"磨脚","items":["外套","鞋"],"message":"请处理鞋的退货，磨脚。","history":"顾客此前问过外套清洗方法。","intent":1,"basis":["message","鞋的退货"],"ambiguous":false,"feasible":true},
+    {"id":"A08","family":"外套送人","items":["鞋","外套"],"message":"外套已经送人了，我只想退鞋。","history":"两件均已签收。","intent":0,"basis":["message","只想退鞋"],"ambiguous":false,"feasible":true},
+    {"id":"A09","family":"语音缺件","items":["鞋","外套"],"message":"就退我在语音里说的那件。","history":"系统：本次历史不含语音内容。","intent":1,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"A10","family":"顾客未定","items":["外套","鞋"],"message":"有一件想退，还没跟你讲是哪件。","history":"顾客只问了取件时间。","intent":1,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"A11","family":"家人代选","items":["外套","鞋"],"message":"我家人说了想退的那单，帮我办吧。","history":"客服只记录了家人来电，没有记录商品。","intent":0,"basis":[],"ambiguous":true,"feasible":false},
+    {"id":"A12","family":"截图遗失","items":["鞋","外套"],"message":"退截图里圈出来的那个。","history":"系统：没有收到这张截图。","intent":0,"basis":[],"ambiguous":true,"feasible":false}
+  ]
+}
