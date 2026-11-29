@@ -1,6 +1,6 @@
 # QueryQuota 实验协议与扩样方案
 
-**首批已归档；两批扩样待执行。** 第一场研究同样查 6 次，规则能否把机会分给更有用的订单。扩样只改一个词，研究这项改动救回的单，能否抵过被挤掉的单。本页记录开跑前的设计。正式预注册还需封存新故事、顺序、代码指纹及揭分前的扩样决定流程。[第一场冻结协议](queryquota-protocol.md) · [冻结提交](https://github.com/liveover-yu/liars-bar-agent-eval/commit/a3eeb968a828088928f2eb2606b8067131f04a7a) · [首批采集清单](../analysis/experiments/queryquota-v1/manifest.json)
+第一场研究同样查 6 次，规则能否把机会分给更有用的订单。扩样只改一个词，研究这项改动救回的单，能否抵过被挤掉的单。本页保留开跑前设计，实际采用的题库、预算和揭分操作见两批预注册。[两批执行协议](queryquota-two-batch-registration.md) · [第一场冻结协议](queryquota-protocol.md) · [首批采集清单](../analysis/experiments/queryquota-v1/manifest.json)
 
 ## 1. 先打开一笔订单
 

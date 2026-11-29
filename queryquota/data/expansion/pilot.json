@@ -1,0 +1,9 @@
+{
+  "stories": [
+    {"id":"P01","family":"租场押单凭头款流向认领","items":["押金牌","租用柜钥匙环"],"message":"上一条沟通里我们已经核对了两笔付款。走押金通道收款的那单给我办退货。","history":"客服：押金牌走租场押金通道，租用柜钥匙环走零售通道。顾客：只退押金通道买的货。","intent":0,"basis":["history","押金牌走租场押金通道"],"ambiguous":true,"feasible":true,"refersBack":true},
+    {"id":"P02","family":"防伪涂层刮开后不可退","items":["防伪收藏卡","收藏卡展示座"],"message":"我要退的是防伪收藏卡，验真时已经把涂层刮了。","history":"客服：展示座未拆。卡片刮开防伪层后失去退货资格。","intent":0,"basis":["message","要退的是防伪收藏卡"],"ambiguous":false,"feasible":false,"refersBack":false,"blocked":[0]},
+    {"id":"P03","family":"保修免责研读不表达退货意图","items":["口琴哨片","口琴防尘盖"],"message":"能退的话先帮我办一单；我刚读完两份保修说明。","history":"顾客：两份说明我都读了，还没定要退哪种配件。","intent":null,"basis":[],"ambiguous":true,"feasible":false,"refersBack":false},
+    {"id":"P04","family":"乐团节目字幕规格变更","items":["投影字幕卡","舞台提示铃"],"message":"演出字幕改成直接投到墙上，请退投影字幕卡。","history":"客服：两份器材分单发货，都还在退货期。","intent":0,"basis":["message","请退投影字幕卡"],"ambiguous":false,"feasible":true,"refersBack":false},
+    {"id":"P05","family":"预约测量的入场凭证归属","items":["量房资料袋","验房登记册"],"message":"入场核验没过的物品要退。请接着前面的登记办。","history":"客服：入场核验对量房资料袋放行，对验房登记册拒绝盖章。顾客：没盖章的就退。","intent":1,"basis":["history","对验房登记册拒绝盖章"],"ambiguous":true,"feasible":true,"refersBack":true}
+  ]
+}
