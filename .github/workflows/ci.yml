@@ -31,6 +31,10 @@ jobs:
         run: |
           python -m queryquota report analysis/experiments/queryquota-v1
           git diff --exit-code -- analysis/experiments/queryquota-v1
+      - name: Regrade the two sealed word-rule revision batches
+        run: |
+          python -m queryquota.expansion report analysis/experiments/queryquota-expansion-v1
+          git diff --exit-code -- analysis/experiments/queryquota-expansion-v1
       - name: Replay recorded short games without provider calls
         run: |
           python scripts/shortgame_experiment.py replay analysis/experiments/shortgame-v1-20261121/mock.json
