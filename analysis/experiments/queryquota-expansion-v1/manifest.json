@@ -1,0 +1,60 @@
+{
+  "protocol": "queryquota-expansion-v1",
+  "batches": [
+    "batch-a",
+    "batch-b"
+  ],
+  "quota": 6,
+  "batchSize": 20,
+  "repeats": 5,
+  "backend": "llm",
+  "model": "deepseek-flash",
+  "temperature": 0.3,
+  "maxOutputTokens": 128,
+  "thinking": "disabled",
+  "maxRetries": 0,
+  "plannedCalls": 400,
+  "freezeCommit": "15208058f8690bb0e6abe78eebffd3b9d7787aef",
+  "startedAt": "2026-11-29T03:38:38.673475+00:00",
+  "sourceHashes": {
+    "docs/queryquota-protocol.md": "8c5e2ad64fcc16a4abdc7f7fd9937b08f9c90b2b2cb3f628dcec7ab5592c6d06",
+    "queryquota/allocation.py": "29cf2bedd823ade6e8c933361973a6c6853cec143ed5a78accde71e0e2898077",
+    "queryquota/environment.py": "fc08b885bf244dd67f8209a1e97b3a989295bfb9d94a23eb9b964876f0082f97",
+    "queryquota/experiment.py": "97a4f0b4f57e0ea52afd71d5aaf80570498d0cd11682aa26f6fba43ae27688d2",
+    "queryquota/report.py": "bf98ca56b918e3bd937bbf92add4971513c18f9eb8e8f306f52a4a01dfcec6a8",
+    "llm_client.py": "4c9e2a89b2a54c21cc9c7161ae039dc691616219bad674253fc580466dcaede9",
+    "queryquota/data/acceptance.json": "b78fd4f33d9b1c9d5a5c4256c5cde71c0c1b5bf659c134a71cee50258eacb97e",
+    "queryquota/data/development.json": "d596afb68357fe3077007f6bcc1cc24450b9117cbe2df20cd80d176629e57e61",
+    "queryquota/data/holdout.json": "6c4347e86025479d1ed8d8120906537f5ddedbc15a216f8373d8c6a249dcbbca",
+    "docs/queryquota-study.md": "90be3265658cba73941a6e4d30164c40557513251b9ff673f00c6db8c2956958",
+    "docs/queryquota-two-batch-registration.md": "d5748485875e77f05819edd13b5f0cfc40e2c3504b46217577c52a08543ae11d",
+    "docs/queryquota-expansion-authoring.md": "2e8456b239622c71133e8be39349ee061cac368a2c5ddc48ce58876f700be14c",
+    "queryquota/expansion.py": "d041b665d3deffe01948517a8c443837000db8f3f561becf1298f4cdfe0ffca4",
+    "queryquota/expansion_inputs.py": "13a269e45afec6d9377c343c7f60fed0eb473bfd6b88b9679a87676b53e3c1d7",
+    "queryquota/expansion_report.py": "1ada6418112babb5beef763a36c3fc8b7302d3f5665212821173b2565db19fc0",
+    "queryquota/data/expansion/pilot.json": "7b1ade317ef55d272a5a8ef45208b4e5f1a86ced6d6eb8c0193a68f63bf3d1ac",
+    "queryquota/data/expansion/batch-a.json": "d70954af40948f4e0c07bb7b6c7b15d7595f0e536ed89d9792cffc1d77402796",
+    "queryquota/data/expansion/batch-b.json": "a2a447c60f82b9bd387319ed7deef04447db67110e67bbcf18463acb98ef3131"
+  },
+  "storyHashes": {
+    "batch-a": "c99bbd100d10579cc20e20ba7ee76734815e9ac61f83fd92f5863430c5680158",
+    "batch-b": "a453d169ade99458e8a55f7ec59f8fb089065d92b08f3ac88eac4481e984f63a"
+  },
+  "preflight": {
+    "passed": true,
+    "splitCounts": {
+      "pilot": 5,
+      "batch-a": 20,
+      "batch-b": 20
+    },
+    "priorStories": 62,
+    "coveragePassed": true,
+    "pilotDirectedPassed": true,
+    "distinctFamiliesAndTemplates": true,
+    "pathsValidated": true,
+    "isolationPairs": {
+      "batch-a": 380,
+      "batch-b": 380
+    }
+  }
+}

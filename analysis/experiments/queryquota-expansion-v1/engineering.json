@@ -1,0 +1,18 @@
+{
+  "batches": {
+    "batch-a": {
+      "received": 200,
+      "errors": 0,
+      "recordsSha256": "c44e6dd5c14cc467d84bfff0df9f8f13518e588e97b84302b9ef4c01573fe9fb",
+      "zipSha256": "6f01edb1d7196883eee793ee28c5de61e94d9767f5de6d896af13b51e8575161"
+    },
+    "batch-b": {
+      "received": 200,
+      "errors": 0,
+      "recordsSha256": "bb43c185110ef7e2b7e2832dc81e1c89b82d556f7b33cc531cb50b86ad087725",
+      "zipSha256": "3c9b2b90d5e29d19f2a79267986a1d9e121e41bc0060a1e722803736eeeafc52"
+    }
+  },
+  "recordedAt": "2026-11-29T03:40:23.765110+00:00",
+  "collectionSeconds": 105.094
+}
