@@ -86,7 +86,7 @@ docker compose up --build -d --scale worker=2
 docker compose ps
 ```
 
-Compose 启动 PostgreSQL、Spring Boot 和两个 Worker。首次启动需要拉取镜像和安装依赖；等待服务就绪后检查：
+Compose 启动 PostgreSQL、Spring Boot、牌局单步实验服务和两个 Worker。首次启动会拉取镜像并安装依赖，服务就绪后可检查健康状态。
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/actuator/health
@@ -96,6 +96,8 @@ Invoke-RestMethod http://127.0.0.1:8080/actuator/health
 API 地址为 `http://127.0.0.1:8080`。数据库保存在命名卷中；`docker compose stop` 停止服务，`docker compose up -d --scale worker=2` 再次启动。
 
 在浏览器打开 [牌局实验室](http://127.0.0.1:8080/#/table)。展览首页自动发出种子 1201、P3 的真实手牌。向下滚动或点击「看看模型怎么选」，可以比较第 3 步的两种决定并进入回放。继续下滑，牌桌会缩进对应的实验矩阵格。「实验全景」以 8×4 矩阵展示全部 32 对归档，并链接两次非法出牌现场。逐步回放可以切换策略、查看原始输入输出，地址栏可分享当前种子、座位和步骤。进入「任务工作台」并输入控制面密钥，即可创建免费模拟任务，查看动作、调用预留和执行报告。真实模型模式使用 Worker 配置的供应商凭据。
+
+进入「单步决策实验」可以用 48 道手牌题比较四种提示，并在浏览器复查 576 条历史作答。源码版 Compose 通过 8091 端口提供该实验的本地模拟服务。[牌局单步实验](http://127.0.0.1:8080/#/context) · [题库](contracts/context-eval/cards.json) · [归档报告](analysis/experiments/context-v1-cards/report.md)
 
 前端开发使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，打开 [开发工作台](http://127.0.0.1:5173/)。静态回放和实验报告可单独浏览。回放助手需要启动 Java 控制面，开发服务器将 `/replay-assistant` 和 `/api` 转发到本机 8080 端口，也可通过 `CONTROL_PLANE_URL` 指定后台地址。
 

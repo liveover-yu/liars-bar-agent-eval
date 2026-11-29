@@ -2,15 +2,14 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { ChevronDown, Download, Play, Upload } from '@lucide/vue'
 import ContextResults from './ContextResults.vue'
+import cardBank from '../../contracts/context-eval/cards.json'
+import cardReport from '../../analysis/experiments/context-v1-cards/report.json'
+import cardRecordsUrl from '../../analysis/experiments/context-v1-cards/records.jsonl?url'
 import { createRun, csvTemplate, download, importCsv, options, readSuite, runResults, runStatus, type Report, type Suite, type Trial } from './context-data'
 import './context.css'
 
-const banks = import.meta.glob('../../contracts/context-eval/*.json',{eager:true,import:'default'})
-const suites = Object.values(banks).map(readSuite).sort((a,b) => Number(b.id==='support-bundles-v1')-Number(a.id==='support-bundles-v1'))
-const archived = import.meta.glob<Report>('../../analysis/experiments/context-v1-*/report.json',{eager:true,import:'default'})
-const rawUrls = import.meta.glob<string>('../../analysis/experiments/context-v1-*/records.jsonl',{eager:true,import:'default',query:'?url'})
-const archives=Object.entries(archived).map(([path,report]) => ({report,recordsUrl:rawUrls[path.replace('report.json','records.jsonl')]}))
-  .sort((a,b)=>Number(b.report.suiteId==='support-bundles-v1')-Number(a.report.suiteId==='support-bundles-v1'))
+const suites = [readSuite(cardBank)]
+const archives = [{ report: cardReport, recordsUrl: cardRecordsUrl }]
 const suite=shallowRef<Suite|undefined>(suites[0]), imported=shallowRef<Suite>()
 const bankChoice=ref('0'), importInput=ref<HTMLInputElement>(), importError=ref('')
 const selected=ref<string[]>(suite.value?.variants.map(v=>v.id)??[])
@@ -20,7 +19,7 @@ const currentCase=computed(()=>suite.value?.cases[previewCase.value])
 const service=ref<'loading'|'online'|'offline'>('loading'), live=ref(false), model=ref(''), limit=ref(1536)
 const planned=computed(()=>(suite.value?.cases.length??0)*orderedIds.value.length*(Number(repeats.value)||0))
 const busy=ref(false), submitting=ref(false), done=ref(0), runTotal=ref(0), runError=ref(''), runId=ref('')
-const sessionKey='context-workbench-run-v1'
+const sessionKey='card-context-workbench-run-v1'
 let stopped=false
 let timer=0
 const canRun=computed(()=>suite.value && orderedIds.value.length>=1 && Number.isInteger(repeats.value) && repeats.value>=1 && repeats.value<=20 &&
@@ -112,7 +111,7 @@ onUnmounted(()=>{stopped=true;window.clearTimeout(timer)})
 
 <template>
   <div class="cx-page">
-    <header class="cx-intro"><h1>上下文对照实验</h1><p>给同一批题换一份资料，比较 AI 答对了几题、多用了多少 token。</p></header>
+    <header class="cx-intro"><h1>牌局单步决策实验</h1><p>在相同手牌上比较不同提示，查看模型何时改变质疑决定，以及每种提示的 token 用量。</p></header>
     <div class="cx-layout">
       <section class="cx-setup" aria-labelledby="cx-new-title">
         <div class="cx-section-heading"><h2 id="cx-new-title">配置实验</h2><button class="cx-link" type="button" :disabled="busy || submitting" @click="importInput?.click()"><Upload :size="15"/> 导入题库</button></div>
@@ -137,7 +136,7 @@ onUnmounted(()=>{stopped=true;window.clearTimeout(timer)})
           </template>
           <button type="submit" class="cx-primary" :disabled="!canRun"><Play :size="15"/>{{ submitting ? '正在提交…' : busy ? '实验进行中…' : mode==='mock' ? '运行离线模拟' : '运行真实模型实验' }}</button>
           <p role="status" v-if="busy">已记录 {{ done }} / {{ runTotal }} 次答题。</p>
-          <p role="status" v-if="service==='offline'" class="cx-note">启动本地服务后可运行实验：<code>python scripts/context_workbench.py</code>。打开 <a href="http://127.0.0.1:8091/">本地工作台</a> 或 <button type="button" class="cx-link" @click="connect">重新连接</button>。</p>
+          <p role="status" v-if="service==='offline'" class="cx-note">运行 <code>python scripts/context_workbench.py</code> 后可打开<a href="http://127.0.0.1:8091/#/context">本地工作台</a>或<button type="button" class="cx-link" @click="connect">重新连接</button>。</p>
           <p v-if="runError" class="cx-error" role="alert">{{ runError }} <button v-if="runId" type="button" class="cx-link" @click="poll">重新查询</button></p>
         </form>
         <div v-if="suite && currentCase" class="cx-preview">

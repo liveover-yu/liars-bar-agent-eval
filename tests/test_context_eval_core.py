@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "contracts" / "context-eval"
 
 
-def sample(name="support"):
-    return json.loads((SAMPLES / f"{name}.json").read_text(encoding="utf-8"))
+def sample():
+    return json.loads((SAMPLES / "cards.json").read_text(encoding="utf-8"))
 
 
 def records(folder):
@@ -28,7 +28,7 @@ class ContextEvaluationTests(unittest.TestCase):
         from analysis.probe import make_cases
 
         expected = {c.probe_id: "质疑" if c.reference_decision else "放过" for c in make_cases()}
-        suite = validate_suite(sample("cards"))
+        suite = validate_suite(sample())
         self.assertEqual(expected, {c["id"]: c["expected"] for c in suite["cases"]})
         self.assertEqual(48, len(expected))
         self.assertEqual(13, list(expected.values()).count("质疑"))
@@ -45,34 +45,27 @@ class ContextEvaluationTests(unittest.TestCase):
         self.assertEqual(brief, build_prompt(suite, case, suite["variants"][1]))
         self.assertNotIn(case["materials"]["brief"], build_prompt(suite, case, suite["variants"][0]))
 
-    def test_support_bundles_keep_cases_labels_and_two_factual_sections(self):
-        original = {case["id"]: case for case in sample()["cases"]}
-        suite = validate_suite(sample("support-bundles"))
-        self.assertEqual(72, plan_experiment(suite)["planned"])
-        self.assertEqual([2, 3, 3], [len(v["materials"]) for v in suite["variants"]])
-        for case in suite["cases"]:
-            mats = case["materials"]
-            self.assertEqual(original[case["id"]]["question"], mats["orders"] + mats["dialogue"])
-            self.assertEqual(original[case["id"]]["expected"], case["expected"])
-            self.assertEqual(len(mats["check"]), len(mats["note"]))
-            for variant in suite["variants"]:
-                prompt = build_prompt(suite, case, variant)
-                self.assertIn(mats["orders"], prompt)
-                self.assertIn(mats["dialogue"], prompt)
+    def test_multiple_materials_use_the_variant_order_with_the_same_card_question(self):
+        suite = sample()
+        suite["variants"].append({"id": "combined", "title": "组合材料", "materials": ["irrelevant", "brief"]})
+        suite = validate_suite(suite)
+        case = suite["cases"][0]
+        prompt = build_prompt(suite, case, suite["variants"][-1])
+        self.assertIn(case["question"], prompt)
+        self.assertLess(prompt.index(case["materials"]["irrelevant"]), prompt.index(case["materials"]["brief"]))
+        self.assertNotIn(case["materials"]["expanded"], prompt)
 
     def test_csv_import_preserves_quotes_lines_and_utf8_bom(self):
         suite = sample()
-        with (SAMPLES / "support-example.csv").open(encoding="utf-8") as src:
-            imported = import_cases_csv(suite, src.read())
-        self.assertEqual(suite["cases"][:3], imported["cases"])
         row = {**suite["cases"][0]["materials"], "id": "X", "expected": suite["choices"][0],
-               "question": '有两个, 订单\n客户说"退鞋"'}
+               "question": '手里有 K, A\n对手说"三张"'}
         csv_text = io.StringIO(newline="")
         writer = csv.DictWriter(csv_text, list(row))
         writer.writeheader()
         writer.writerow(row)
         result = import_cases_csv(suite, "\ufeff" + csv_text.getvalue())
         self.assertEqual(row["question"], result["cases"][0]["question"])
+        self.assertEqual(suite["cases"][0]["materials"], result["cases"][0]["materials"])
         for bad in (csv_text.getvalue() + csv_text.getvalue().split("\r\n", 1)[-1],
                     csv_text.getvalue().replace("question", "questionx", 1)):
             with self.assertRaises(ValueError):
@@ -142,8 +135,9 @@ class ContextEvaluationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch("context_eval.runner._Provider") as cls:
             cls.return_value.return_value = (None, {"errorType": "AuthenticationError", "httpStatus": 401})
             folder = Path(tmp) / "run"
-            manifest = run_experiment(suite, folder, mode="llm", max_calls=96, repeats=3)
-            self.assertEqual(("stopped", 1, 96), (manifest["state"], manifest["completed"], manifest["planned"]))
+            planned = len(suite["cases"]) * len(suite["variants"]) * 3
+            manifest = run_experiment(suite, folder, mode="llm", max_calls=planned, repeats=3)
+            self.assertEqual(("stopped", 1, planned), (manifest["state"], manifest["completed"], manifest["planned"]))
             self.assertEqual(1, len(records(folder)))
             self.assertIsNone(records(folder)[0]["totalTokens"])
 
@@ -152,7 +146,7 @@ class ContextEvaluationTests(unittest.TestCase):
         suite["cases"] = suite["cases"][:1]
         fake = Mock()
         fake.chat.completions.create.return_value = SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content='{"answer":"受理鞋"}'))],
+            choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({"answer": suite["cases"][0]["expected"]})))],
             usage=None, model=None,
         )
         with (tempfile.TemporaryDirectory() as tmp, patch("llm_client.OpenAI", return_value=fake),

@@ -12,9 +12,9 @@ from context_eval.runner import run_experiment
 
 class ReportTest(unittest.TestCase):
     def setUp(self):
-        self.suite = {"id": "support", "title": "客服 <&> 场景", "cases": [{"id": "one"}, {"id": "two"}],
+        self.suite = {"id": "cards", "title": "牌局 <&> 场景", "cases": [{"id": "one"}, {"id": "two"}],
                       "variants": [{"id": "A", "title": "简写"}, {"id": "B", "title": "详写"}]}
-        self.manifest = {"suiteId": "support", "caseIds": ["one", "two"], "variants": ["A", "B"],
+        self.manifest = {"suiteId": "cards", "caseIds": ["one", "two"], "variants": ["A", "B"],
                          "repeats": 2, "mode": "llm", "model": "unit-test", "planned": 8}
 
     def row(self, variant, case, repeat, *, correct=False, status="valid", tokens=(8, 2)):

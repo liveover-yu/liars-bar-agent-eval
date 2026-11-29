@@ -1,8 +1,0 @@
-{
-  "outcome": "stop-at-two",
-  "complete": true,
-  "recordedAt": "2026-11-29T03:40:57.602801+00:00",
-  "engineeringCommit": "1f63e4a786a7191c52d70d5118d2d5f2a362e7ed",
-  "engineeringHash": "d0242a864381b32751fcb447fc425281bb885cf8a2791abf54568dbc01608701",
-  "explanation": "本轮预留 400 次调用、两批合成故事，额外三批预算为零。"
-}
