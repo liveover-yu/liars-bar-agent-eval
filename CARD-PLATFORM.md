@@ -2,7 +2,7 @@
 
 **一个可回放的 LLM 决策评测平台。在同一手牌上比较模型的两次选择，逐步查看它当时看到的局面、给出的动作和消耗的 token。**
 
-**本地预览**　按[快速启动](#快速启动)在自己的电脑上启动服务后，可直接查看[第 3 步的决策对比](http://127.0.0.1:8080/#/replay/1201/P3/3)。同一手牌下，模型只看当前局面时选择放过，加入公开历史后选择质疑。
+**归档示例**　种子 1201、P3、第 3 步，模型只看当前局面时选择放过，加入公开历史后选择质疑。两组的原始输入和动作可在同一份归档内核对。[种子 1201 原始记录](analysis/experiments/shortgame-history-paired-20261121/seed-1201.json)
 
 Java 21 · Spring Boot · PostgreSQL · Python 3.11 · LangGraph · Vue 3 · TypeScript · Docker Compose
 
@@ -22,15 +22,15 @@ Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将�
 
 > 提交评测配置 → 生成确定性样本 → Worker 领取任务 → 预留调用预算 → 请求模型 → 校验动作 → 保存检查点 → 查询报告
 
-浏览器里有两条使用路径。打开实验全景和逐步回放，可以按种子、座位与步数查看已归档的两条决策轨迹。进入任务工作台，可以预览调用预算、创建新的短局，并跟踪 Worker 的执行结果。
+历史实验可按种子、座位和步数查阅 JSON 轨迹。新实验通过控制面的 HTTP 接口提交配置和预算，再按任务 ID 查询进度和结果。[历史归档](analysis/experiments/shortgame-history-paired-20261121) · [任务接口](control-plane/openapi.yaml)
 
 ## 技术栈
 
 | 层次 | 主要技术 | 在项目中的职责 |
 |---|---|---|
-| 浏览器工作台 | Vue 3.5、TypeScript 5.9、Vite 7 | 从随前端发布的 JSON 归档按种子加载双轨回放。在线任务通过 REST API 提交，页面轮询进度并读取报告。[回放数据](frontend/src/replay-data.ts) · [任务接口](frontend/src/tasks-api.ts) |
+| 浏览器陪练桌 | Vue 3.5、TypeScript 5.9、Vite 7 | 真人与三个对手同桌，按动作回看和重练，也可从历史牌谱中选取质疑练习。[陪练规则](frontend/src/practice-game.ts) · [训练牌谱](frontend/src/practice-archive.ts) |
 | Java 任务控制面 | Java 21、Spring Boot 3.5.7、Spring MVC、Bean Validation、Actuator | 校验任务配置，处理幂等创建、任务领取、租约续期和调用预算预留，通过 Actuator 提供健康检查。[OpenAPI 3.0.3 契约](control-plane/openapi.yaml) |
-| 回放助手（RAG） | Spring MVC、BM25、OpenAI 兼容工具调用、Server-Sent Events（SSE） | Java 读取短局归档，按步骤查证或跨局检索。启用模型解读后，模型选择只读工具，页面展示来源并逐段接收回答。[归档检索](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayArchive.java) · [问答流程](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayAssistantController.java) |
+| 回放助手（RAG） | Spring MVC、BM25、OpenAI 兼容工具调用、Server-Sent Events（SSE） | Java 读取短局归档，按步骤查证或跨局检索。启用模型解读后，模型选择只读工具，服务通过 SSE 返回来源和回答。[归档检索](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayArchive.java) · [问答流程](control-plane/src/main/java/io/github/liveoveryu/eval/ReplayAssistantController.java) |
 | 数据与事务 | PostgreSQL 16、H2、Spring JDBC、HikariCP、Flyway | Compose 使用 PostgreSQL，本机直接启动默认使用 H2 文件库。控制面通过 JdbcTemplate、事务行锁和唯一约束保存预留记录，确保同一步动作只提交一次。[任务服务](control-plane/src/main/java/io/github/liveoveryu/eval/RunService.java) · [数据库迁移](control-plane/src/main/resources/db/migration) |
 | Python 评测执行 | Python 3.11、LangGraph 1.2.24、OpenAI Python SDK 2.29 | 单步探针校验模型的 JSON 决策并与参考动作比较。多步短局由 LangGraph 编排预留、决策、规则校验、提交和按条件重试。接管任务的 Worker 从 Java 读取已提交动作，按种子重建牌局。[单步评估器](eval_worker/decisions.py) · [短局执行图](eval_worker/shortgame_graph.py) |
 | 离线实验分析 | Python 标准库、NumPy、Matplotlib | 短局配对脚本重放归档，定位首次合法动作分歧，导出 Markdown、JSON 和源文件 SHA-256。统计模块使用 NumPy，探针图表由可选的 Matplotlib 导出为 SVG 和 PNG。[配对分析](scripts/analyze_shortgame_pairs.py) · [图表生成](scripts/plot_evaluation.py) |
@@ -51,9 +51,8 @@ Liars Bar Agent Eval 以骗子酒馆的隐藏信息决策为评测场景，将�
 
 ```mermaid
 flowchart LR
-    UI["Vue 工作台"] -->|查看配对实验| Archive["随前端发布的 JSON 归档"]
-    UI -->|创建任务 / 查询进度| API["Spring Boot REST API"]
-    Caller["实验脚本"] --> API
+    Caller["实验脚本"] -->|读取历史结果| Archive["JSON 归档"]
+    Caller -->|创建任务 / 查询进度| API["Spring Boot REST API"]
     API --> Service["任务状态机、幂等、租约、预算"]
     Service --> DB[("PostgreSQL / H2")]
     Worker["Python Worker，可运行多个实例"] -->|"领取 / 心跳 / 预留 / 回传"| API
@@ -95,11 +94,11 @@ Invoke-RestMethod http://127.0.0.1:8080/actuator/health
 
 API 地址为 `http://127.0.0.1:8080`。数据库保存在命名卷中；`docker compose stop` 停止服务，`docker compose up -d --scale worker=2` 再次启动。
 
-在浏览器打开 [牌局实验室](http://127.0.0.1:8080/#/table)。展览首页自动发出种子 1201、P3 的真实手牌。向下滚动或点击「看看模型怎么选」，可以比较第 3 步的两种决定并进入回放。继续下滑，牌桌会缩进对应的实验矩阵格。「实验全景」以 8×4 矩阵展示全部 32 对归档，并链接两次非法出牌现场。逐步回放可以切换策略、查看原始输入输出，地址栏可分享当前种子、座位和步骤。进入「任务工作台」并输入控制面密钥，即可创建免费模拟任务，查看动作、调用预留和执行报告。真实模型模式使用 Worker 配置的供应商凭据。
+服务启动后可以打开陪练桌。查阅历史评测时，配对报告列出了 32 对短局的决策差异和失败记录。要执行新任务，可使用下一节的 PowerShell 示例。[本机陪练桌](http://127.0.0.1:8080/#/practice) · [短局配对报告](analysis/experiments/shortgame-history-paired-20261121/paired-report.md)
 
-进入「单步决策实验」可以用 48 道手牌题比较四种提示，并在浏览器复查 576 条历史作答。源码版 Compose 通过 8091 端口提供该实验的本地模拟服务。[牌局单步实验](http://127.0.0.1:8080/#/context) · [题库](contracts/context-eval/cards.json) · [归档报告](analysis/experiments/context-v1-cards/report.md)
+单步决策实验用 48 道手牌题比较四种提示，共归档了 576 条作答。启动 Compose 后，可以通过 `GET /context-api/options` 查询本地实验服务的可用配置。[题库](contracts/context-eval/cards.json) · [归档报告](analysis/experiments/context-v1-cards/report.md)
 
-前端开发使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，打开 [开发工作台](http://127.0.0.1:5173/)。静态回放和实验报告可单独浏览。回放助手需要启动 Java 控制面，开发服务器将 `/replay-assistant` 和 `/api` 转发到本机 8080 端口，也可通过 `CONTROL_PLANE_URL` 指定后台地址。
+开发陪练前端时使用 Node.js 22.12 或更高版本。从仓库根目录执行以下命令，再打开终端显示的本地地址。连接 Java 控制面时，可用 `CONTROL_PLANE_URL` 指定后台地址，默认使用本机 8080 端口。
 
 ```powershell
 cd frontend
@@ -185,23 +184,38 @@ $env:LIARS_CONTROL_API_KEY = 'local-dev-key-change-me'
 
 ## 回放助手
 
-启动上面的 Docker 服务，打开[种子 1201、P3、第 3 步](http://127.0.0.1:8080/#/replay/1201/P3/3)，点击「问这一步」。默认选择「归档直查 · 免费」，选一个问题再点「查询归档」即可，无需 API Key。
+启动 Java 控制面后，以下 PowerShell 示例可查询种子 1201、P3、第 3 步的历史决策。免费直查接口会按 SSE 格式返回证据和回答。
+
+```powershell
+$ask = @{
+  id = [guid]::NewGuid().ToString()
+  question = '这一步两组分别怎么选？'
+  seed = 1201
+  seat = 'P3'
+  step = 3
+  hybrid = $false
+} | ConvertTo-Json
+$response = Invoke-WebRequest -UseBasicParsing -Method Post `
+  -Uri 'http://127.0.0.1:8080/replay-assistant/ask' `
+  -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($ask))
+$response.Content
+```
 
 | 可以这样问 | 可以在归档里核对什么 |
 |---|---|
 | 这一步两组分别怎么选？ | 同一手牌下，仅看当前局面的模型选择放过，加入公开历史的模型选择质疑。 |
-| 这一步看到了哪些公开事件？ | 历史组当时的输入包含 16 条公开事件，可以展开查看。 |
-| 找出从放过改为质疑的牌局 | 在 32 对实验中，有 7 对的首次动作分歧符合这个方向。助手列出前 5 条，点击来源可跳到相应步骤。 |
+| 这一步看到了哪些公开事件？ | 历史组当时的输入包含 16 条公开事件，可以在返回的数据中核对。 |
+| 找出从放过改为质疑的牌局 | 在 32 对实验中，有 7 对的首次动作分歧符合这个方向。助手列出前 5 条来源，可按位置查阅原始 JSON。 |
 
 按步查询用种子、座位和步号定位原始记录。跨局检索以每对实验的首次分歧、观察期内动作一致的样例及失败步骤为范围，按问题中的条件筛选，再用 BM25 给关键词匹配结果排序。两种查询都读取构建时打包进 Java 服务的同一份[短局实验归档](analysis/experiments/shortgame-history-paired-20261121)。
 
-回放助手的检索增强生成（RAG）流程将命中记录交给模型作为回答依据，页面按种子、座位和步号生成来源链接。
+回放助手的检索增强生成（RAG）流程将命中记录交给模型作为回答依据，`evidence` 消息包含来源位置。
 
-**启用模型解读（可选）**。在 Compose 的 `.env` 中设置 `REPLAY_MODEL`、`REPLAY_API_KEY` 和 `REPLAY_API_BASE`（默认 `https://api.deepseek.com`），执行 `docker compose up -d --no-deps control-plane`。供应商需支持 OpenAI 兼容的工具调用和流式回答。在页面切换至「模型解读」，输入控制面访问密钥并点「调用模型」。此模式会使用供应商额度。
+**模型解读**可在 Compose 的 `.env` 中设置 `REPLAY_MODEL`、`REPLAY_API_KEY` 和 `REPLAY_API_BASE`（默认 `https://api.deepseek.com`），再执行 `docker compose up -d --no-deps control-plane` 启用。将同样的请求体发往 `POST /api/replay-assistant/ask`，在 `X-API-Key` 请求头传入控制面访问密钥。此模式使用供应商额度，供应商需支持 OpenAI 兼容的工具调用和流式回答。
 
-模型可调用 `get_step` 读取该步输入和动作、`get_public_history` 读取当时可见的事件，或用 `search_archive` 跨局检索。页面先展示查到的证据，再逐段显示模型回答。生成途中可以停止，失败后可以查看已有证据并重试。
+模型可调用 `get_step` 读取该步输入和动作、`get_public_history` 读取当时可见的事件，或用 `search_archive` 跨局检索。回答文本以 `delta` 消息返回。要停止生成，可调用 `DELETE /replay-assistant/requests/{id}`，传入该请求的 UUID。
 
-如需在模型解读中使用「混合检索」，为控制面另外配置 `REPLAY_EMBED_BASE`、`REPLAY_EMBED_MODEL` 和 `REPLAY_EMBED_KEY`，再执行上面的 Compose 命令。勾选后，跨局查询会结合 BM25 与向量相似度排序，并使用 Embedding 服务额度。
+如需在模型解读中使用混合检索，为控制面另外配置 `REPLAY_EMBED_BASE`、`REPLAY_EMBED_MODEL` 和 `REPLAY_EMBED_KEY`，再执行上面的 Compose 命令。请求体将 `hybrid` 设为 `true` 后，跨局查询会结合 BM25 与向量相似度排序，并使用 Embedding 服务额度。
 
 ## 接入 DeepSeek
 
@@ -296,7 +310,7 @@ python scripts/smoke_compose.py
 ## 项目结构
 
 ```text
-frontend/                 Vue 工作台、实验全景、双轨回放与任务页面
+frontend/                 Vue 陪练桌、玩家对局复盘与定向训练
 control-plane/            Spring Boot API、任务状态机、事务与 Flyway 迁移
 eval_worker/              Worker 租约、单步评估器、LangGraph 短局执行图
 practice/offline_table/   线下牌桌与短局套件复用的游戏引擎

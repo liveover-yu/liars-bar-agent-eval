@@ -1,0 +1,118 @@
+.practice-app .handbook-home { padding: 25px 0 0; color: #111320; }
+.handbook-cover {
+  position: relative;
+  display: grid; grid-template-columns: 45% 55%;
+  align-items: stretch; padding: 0; min-height: 0;
+  overflow: hidden; border: 1px solid #253bdf; border-radius: 0;
+  color: #121629; background: #fcfcfa;
+}
+.handbook-intro {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 16px; padding: clamp(26px,2.8vw,46px) clamp(25px,3.3vw,56px);
+}
+.handbook-intro h1 {
+  margin: 0; color: #202fc2; font-size: clamp(52px,5.3vw,88px);
+  line-height: 1.05; font-weight: 820; letter-spacing: -.075em;
+}
+.handbook-intro p { margin: 0; color: #404657; font-size: clamp(15px,1.25vw,19px); line-height: 1.7; }
+.handbook-intro .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 3px; }
+.handbook-primary, .handbook-resume {
+  display: inline-flex; justify-content: center; align-items: center; gap: 18px;
+  min-height: 44px; padding: 0 19px; border: 1px solid #253bdf; border-radius: 2px;
+  font-size: 15px; font-weight: 700;
+}
+.handbook-primary { color: #fff; background: #253bdf; }
+.handbook-primary:hover { background: #1826ad; }
+.handbook-resume { padding-inline: 0; gap: 5px; color: #253bdf; border-color: transparent; background: transparent; }
+.handbook-resume:hover, .handbook-home .suggestion:hover { text-decoration: underline; text-underline-offset: 3px; }
+.handbook-plate {
+  --card-width: clamp(138px,13.4vw,219px);
+  position: relative; isolation: isolate; align-self: stretch; display: grid; place-items: center;
+  overflow: hidden; border-left: 1px solid #253bdf;
+  background-color: #253bdf;
+  background-image: linear-gradient(#a9b4ff1b 1px,transparent 1px),linear-gradient(90deg,#a9b4ff1b 1px,transparent 1px);
+  background-size: 32px 32px; background-position: center;
+}
+.plate-orbit { position: absolute; z-index: -1; border: 1px solid #bdc6ff70; border-radius: 50%; }
+.orbit-a { width: 120%; height: 58%; transform: rotate(-19deg); }
+.orbit-b { width: 113%; height: 79%; transform: rotate(-19deg); }
+.plate-deck { position: relative; width: var(--card-width); aspect-ratio: 0.715; margin-left: 14%; }
+.plate-card {
+  position: absolute; inset: 0; border: 1.5px solid #102ab2;
+  border-radius: 5.2%; overflow: hidden; color: #2535c7; background: #fffffa;
+  box-shadow: 3px 7px 0 #101e8e80;
+}
+.plate-card::before { content:""; position:absolute; inset:4%; border:1px solid #7480d3; border-radius:3.4%; pointer-events:none; }
+.plate-king { background: #dae1ff; transform: translate(-59%,5%) rotate(-25deg); }
+.plate-queen { background: #f0f2ff; transform: translate(-27%,-3%) rotate(-11deg); }
+.plate-ace { transform: translate(16%,1%) rotate(10deg); }
+.plate-index {
+  position: absolute; left: 9%; top: 6%; display: grid; justify-items:center; gap:1px;
+  z-index: 1; font: 500 calc(var(--card-width) * .19)/.93 Georgia,serif;
+}
+.plate-index small { font: 400 calc(var(--card-width) * .101)/.9 Georgia,serif; }
+.plate-mini-suit, .plate-spade {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font: 400 calc(var(--card-width) * .90)/1 Georgia,"Times New Roman",serif;
+}
+.plate-mini-suit { color: #5768cc; }
+.plate-spade {
+  font-size: calc(var(--card-width) * .99);
+  background: repeating-radial-gradient(ellipse at 34% 64%,#253bdf 0 2px,#7b8aff 2px 2.7px,#2637bd 2.7px 4.5px);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1.2px #2136c1;
+}
+.lower-index { left: auto; top: auto; right: 9%; bottom: 6%; transform: rotate(180deg); }
+.handbook-tools {
+  display:grid; grid-template-columns: minmax(0,2.2fr) minmax(225px,1fr);
+  border-block: 1px solid #a9aec0; margin-top: 22px;
+}
+.handbook-coach {
+  display:grid; grid-template-columns: minmax(0,.82fr) minmax(220px,1.18fr);
+  align-items:center; gap: clamp(18px,2.5vw,38px); padding: 24px clamp(20px,2.4vw,36px) 24px 2px;
+}
+.handbook-tools h2 { margin:0; font-size:clamp(21px,1.75vw,29px); font-weight:750; letter-spacing:-.045em; }
+.handbook-tools p, .handbook-archive small { display:block; margin:8px 0 0; color:#555c71; font-size:13px; line-height:1.7; }
+.handbook-home .coach-launch {
+  display:flex; width:100%; height:42px; margin:0; border:1px solid #7180ba; border-radius:2px; background:#fff;
+}
+.handbook-home .coach-launch:focus-within { border-color:#253bdf; outline:1px solid #253bdf; }
+.handbook-home .coach-launch input { border:0; outline:0; background:transparent; flex:1; min-width:0; padding-inline:12px; color:#111320; font-size:13px; }
+.handbook-home .coach-launch button { display:grid; place-items:center;
+  width:38px; margin:3px; border:0; border-radius:1px; color:white; background:#253bdf;
+}
+.handbook-home .coach-launch button:disabled { opacity:.40; }
+.handbook-home .suggestion { display:inline-flex;align-items:center; gap:3px; margin-top:6px; padding:0; color:#253bdf; background:none; border:0; font-size:12px; }
+.handbook-archive {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:20px clamp(16px,2vw,32px); border-left:1px solid #bcc2d3; background:#eff1fd;
+  border-block:0; border-right:0; text-align:left; color:#1c2fae; transition:background .15s ease;
+}
+.handbook-archive:hover { background:#e5e9ff; }
+.handbook-archive strong { font-size:clamp(18px,1.5vw,24px); }
+.handbook-archive svg { flex:none; transform:rotate(-35deg); }
+@media (max-width: 1000px) {
+  .handbook-coach { grid-template-columns:1fr; gap:9px; }
+  .handbook-tools p, .handbook-archive small { display:block; margin-top:4px; }
+  .handbook-plate { --card-width:clamp(120px,15vw,165px); }
+}
+@media (max-width: 700px) {
+  .practice-app .practice-masthead { min-height:52px; gap:9px; }
+  .practice-masthead .practice-nav { gap:14px; }
+  .practice-masthead .brand-en, .practice-masthead .brand-divider { display:none; }
+  .practice-app .handbook-home { padding-top:13px; }
+  .handbook-home .handbook-cover { grid-template-columns:1fr; }
+  .handbook-intro { padding:23px 22px 21px; gap:12px; }
+  .handbook-intro h1 { font-size:clamp(38px,7.1vw,51px); }
+  .handbook-intro h1 br, .handbook-intro .wide-break { display:none; }
+  .handbook-intro p { font-size:14px; }
+  .handbook-plate { --card-width:104px; min-height:182px; border-left:0; border-top:1px solid #253bdf; }
+  .handbook-home .hero-actions { margin-top:0; }
+  .handbook-tools { grid-template-columns:1fr; margin-top:14px; }
+  .handbook-coach { padding:18px 4px; }
+  .handbook-archive { border-left:0; border-top:1px solid #bcc2d3; padding:14px 12px; }
+}
+@media (max-width: 480px) {
+  .practice-app .practice-masthead { gap:6px 12px; padding:7px 0 0; }
+  .practice-masthead .practice-nav { flex:1 1 100%; order:3; }
+}

@@ -125,3 +125,42 @@ test('a cancelled turn can resume while the old provider is still responding', a
   assert.equal(calls.length, 1)
   assert.equal(calls[0].decision, true)
 })
+
+test('local and fast model opponents hold each decision for at least one second', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  for (const source of ['local', 'model']) {
+    const game = challengeAt(newPracticeGame(), 'P2')
+    game.forcedChallenge = true
+    const before = structuredClone(game)
+    const strategy = source === 'model' ? async () => ({ kind: 'challenge', decision: true }) : undefined
+    const waiting = advanceComputerTurnsAsync(game, strategy)
+    await new Promise(resolve => setImmediate(resolve))
+    t.mock.timers.tick(999)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(game, before)
+    t.mock.timers.tick(1001)
+    await waiting
+    assert.equal(game.events.find(item => item.kind === 'challenge').source, source)
+  }
+})
+
+test('a model still thinking at two seconds is cancelled and compensated exactly once', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const game = challengeAt(newPracticeGame(), 'P2')
+  game.forcedChallenge = true
+  let finish, requestSignal
+  const waiting = advanceComputerTurnsAsync(game, (_view, signal) => {
+    requestSignal = signal
+    return new Promise(resolve => { finish = resolve })
+  })
+  await new Promise(resolve => setImmediate(resolve))
+  t.mock.timers.tick(1999)
+  assert.equal(requestSignal.aborted, false)
+  assert.equal(game.events.some(item => item.kind === 'challenge'), false)
+  t.mock.timers.tick(1)
+  await waiting
+  assert.equal(requestSignal.aborted, true)
+  finish({ kind: 'challenge', decision: true })
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(game.events.filter(item => item.kind === 'challenge').map(item => item.source), ['fallback'])
+})

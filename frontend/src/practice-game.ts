@@ -323,41 +323,78 @@ export function submitPlayerAction(game: PracticeGame, action: HumanAction) {
   return game
 }
 
-async function runModelTurns(game: PracticeGame, strategy: BotStrategy, signal?: AbortSignal) {
+const turnDeadlineMs = 2000
+
+function thinkingPause(signal?: AbortSignal) {
+  return new Promise<void>(resolve => {
+    const timer = setTimeout(finish, 1000 + Math.random() * 1000)
+    function finish() {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', finish)
+      resolve()
+    }
+    if (signal?.aborted) finish()
+    else signal?.addEventListener('abort', finish, { once: true })
+  })
+}
+
+async function requestTurn(view: BotObservation, strategy: BotStrategy, signal?: AbortSignal) {
+  const request = new AbortController()
+  const cancel = () => request.abort()
+  signal?.addEventListener('abort', cancel, { once: true })
+  const deadline = setTimeout(cancel, turnDeadlineMs)
+  const expired = new Promise<null>(resolve => {
+    request.signal.addEventListener('abort', () => resolve(null), { once: true })
+  })
+  try {
+    return await Promise.race([strategy(view, request.signal), expired])
+  } catch {
+    return null
+  } finally {
+    clearTimeout(deadline)
+    signal?.removeEventListener('abort', cancel)
+  }
+}
+
+async function runComputerTurns(game: PracticeGame, strategy?: BotStrategy, signal?: AbortSignal) {
   while (game.currentActor && game.currentActor !== 'P1' &&
     (game.phase === 'play' || game.phase === 'challenge') && !signal?.aborted) {
     const actor = game.currentActor
     const turn = game.nextEventId
-    const view: BotObservation = {
+    const pause = thinkingPause(signal)
+    const action = strategy ? await requestTurn({
       seat: actor, phase: game.phase, target: game.target, hand: seat(game, actor).hand.slice(),
       previousSeat: game.lastPlay?.seat, count: game.lastPlay?.count, forced: game.forcedChallenge,
       history: game.events.slice(-12).map(item => item.text),
+    }, strategy, signal) : null
+    await pause
+    if (game.nextEventId !== turn || signal?.aborted) return
+    if (action) {
+      try {
+        applyAction(game, actor, action, 'model')
+        continue
+      } catch {
+        // An illegal model action gets the same local replacement as a timeout.
+      }
     }
-    try {
-      const action = await strategy(view, signal)
-      if (game.nextEventId !== turn || signal?.aborted) return
-      applyAction(game, actor, action, 'model')
-    } catch {
-      if (game.nextEventId !== turn || signal?.aborted) return
-      runAgentTurn(game, actor, 'fallback')
-    }
+    runAgentTurn(game, actor, strategy ? 'fallback' : 'local')
   }
 }
 
 const pendingTurns = new WeakMap<PracticeGame, { task: Promise<void>; signal?: AbortSignal }>()
 
-export function advanceComputerTurnsAsync(game: PracticeGame, strategy: BotStrategy, signal?: AbortSignal): Promise<void> {
+export function advanceComputerTurnsAsync(game: PracticeGame, strategy?: BotStrategy, signal?: AbortSignal): Promise<void> {
   if (signal?.aborted) return Promise.resolve()
   const active = pendingTurns.get(game)
   if (active && !active.signal?.aborted) return active.task
-  const task = Promise.resolve().then(() => runModelTurns(game, strategy, signal)).finally(() => {
+  const task = Promise.resolve().then(() => runComputerTurns(game, strategy, signal)).finally(() => {
     if (pendingTurns.get(game)?.task === task) pendingTurns.delete(game)
   })
   pendingTurns.set(game, { task, signal })
   return task
 }
 
-export async function submitPlayerActionAsync(game: PracticeGame, action: HumanAction, strategy: BotStrategy, signal?: AbortSignal) {
+export async function submitPlayerActionAsync(game: PracticeGame, action: HumanAction, strategy?: BotStrategy, signal?: AbortSignal) {
   if (signal?.aborted) return
   applyHumanAction(game, action)
   await advanceComputerTurnsAsync(game, strategy, signal)

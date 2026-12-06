@@ -1,0 +1,38 @@
+.player-seat .thinking-bubble {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: calc(100% - 9px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 23px;
+  border: 1px solid #253bdf;
+  border-radius: 13px 13px 13px 2px;
+  background: white;
+  box-shadow: 1px 2px 0 #d5dbff;
+  pointer-events: none;
+}
+.seat-P4 .thinking-bubble {
+  left: auto;
+  right: calc(100% - 9px);
+  border-radius: 13px 13px 2px 13px;
+}
+.thinking-bubble i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #253bdf;
+  animation: thinking-dot 850ms ease-in-out infinite;
+}
+.thinking-bubble i:nth-child(2) { animation-delay: 120ms }
+.thinking-bubble i:nth-child(3) { animation-delay: 240ms }
+@keyframes thinking-dot {
+  0%, 60%, 100% { opacity: .5; transform: translateY(1px) }
+  30% { opacity: 1; transform: translateY(-2px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking-bubble i { animation: none }
+}

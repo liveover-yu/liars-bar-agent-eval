@@ -2,10 +2,10 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleHelp, History, RotateCcw, Sparkles } from '@lucide/vue'
 import { askPracticeCoach, requestPracticeMove } from './practice-api'
-import { loadTraces, pairs, type Observation } from './replay-data'
+import { readPracticeStep, type Observation } from './practice-archive'
 import {
-  advanceComputerTurns, advanceComputerTurnsAsync, displayHand, forkPracticeDecision, newPracticeGame,
-  nextRound, personaLabel, submitPlayerAction, submitPlayerActionAsync, visibleSeats,
+  advanceComputerTurnsAsync, displayHand, forkPracticeDecision, newPracticeGame,
+  nextRound, personaLabel, submitPlayerActionAsync, visibleSeats,
   type BotStrategy, type CardFace, type HumanAction, type PracticeGame, type Seat,
 } from './practice-game'
 
@@ -65,6 +65,7 @@ const eventList = ref<HTMLElement | null>(null)
 const hand = computed(() => game.value ? displayHand(game.value) : [])
 const orderedEvents = computed(() => game.value?.events ?? [])
 const seats = computed(() => game.value ? visibleSeats(game.value) : [])
+const thinkingSeat = computed(() => gameBusy.value ? game.value?.currentActor : null)
 const currentCase = computed(() => cases.value[caseIndex.value] ?? null)
 const trainingSeats = computed(() => {
   const view = currentCase.value?.view
@@ -86,7 +87,17 @@ const replayDecision = computed(() => {
 const visibleEvents = computed(() => orderedEvents.value.slice(0, timelinePosition.value + 1).slice(-7))
 const trainingDone = computed(() => scene.value === 'training' && cases.value.length > 0 && caseIndex.value >= cases.value.length)
 
-watch(scene, value => { document.title = sceneNames[value] + ' · 酒馆陪练桌' })
+watch(scene, value => {
+  document.title = sceneNames[value] + ' · 酒馆陪练桌'
+  if (value !== 'game') pauseTurns()
+  else if (game.value?.currentActor && game.value.currentActor !== 'P1') void runTurns()
+})
+watch(() => game.value?.events.length, length => {
+  if (scene.value !== 'game' || !length) return
+  timelinePosition.value = length - 1
+  persistGame()
+  nextTick(() => eventList.value?.scrollTo({ top: eventList.value.scrollHeight }))
+})
 watch(() => notes.value.length, async () => {
   await nextTick()
   messagesElement.value?.scrollTo({ top: messagesElement.value.scrollHeight })
@@ -96,9 +107,14 @@ function openHome() {
   scene.value = 'home'
 }
 
-function newGame() {
+function pauseTurns() {
   opponentRequest?.abort()
+  opponentRequest = null
   gameBusy.value = false
+}
+
+function newGame() {
+  pauseTurns()
   practiceFork.value = null
   original.value = newPracticeGame()
   selected.value = []
@@ -143,10 +159,7 @@ function restoreGame() {
     const restored = JSON.parse(saved) as PracticeGame
     if (!restored.id || !Array.isArray(restored.seats) || !Array.isArray(restored.events)) return
     original.value = restored
-    // A saved action might have been waiting for an online opponent when the page closed.
-    advanceComputerTurns(restored)
     timelinePosition.value = restored.events.length - 1
-    persistGame()
   } catch {
     // Private browsing can disable access to local storage.
   }
@@ -168,28 +181,20 @@ async function runTurns(action?: HumanAction) {
   gameBusy.value = true
   gameError.value = ''
   try {
-    if (usingModel.value) {
-      const key = accessKey.value
-      const strategy: BotStrategy = (view, signal) => requestPracticeMove(key, view, signal)
-      const moves = action
-        ? submitPlayerActionAsync(table, action, strategy, controller.signal)
-        : advanceComputerTurnsAsync(table, strategy, controller.signal)
-      persistGame()
-      await moves
-    } else if (action) {
-      submitPlayerAction(table, action)
-    } else {
-      advanceComputerTurns(table)
-    }
+    const key = accessKey.value
+    const strategy: BotStrategy | undefined = usingModel.value
+      ? (view, signal) => requestPracticeMove(key, view, signal)
+      : undefined
+    selected.value = []
+    persistGame()
+    if (action) await submitPlayerActionAsync(table, action, strategy, controller.signal)
+    else await advanceComputerTurnsAsync(table, strategy, controller.signal)
   } catch (error) {
     if (!controller.signal.aborted) gameError.value = error instanceof Error ? error.message : '这步没有生效。请再试一次。'
   } finally {
     if (opponentRequest === controller && !controller.signal.aborted) {
       gameBusy.value = false
-      selected.value = []
-      timelinePosition.value = table.events.length - 1
-      persistGame()
-      nextTick(() => eventList.value?.scrollTo({ top: eventList.value.scrollHeight }))
+      opponentRequest = null
     }
   }
 }
@@ -254,11 +259,8 @@ function chooseTraining(choice: boolean) {
 }
 
 async function loadExercise(exercise: Exercise): Promise<PracticeCase> {
-  const pair = pairs.find(item => item.seed === exercise.seed && item.seat === exercise.seat)
-  if (!pair) throw new Error('找不到原始牌谱')
-  const traces = await loadTraces(pair)
-  const row = traces[exercise.strategy].find(item => item.step === exercise.step)
-  if (!row || row.view.phase !== 'challenge' || row.view.forced_challenge || !row.view.last_play) throw new Error('该局面无法自主决定是否质疑')
+  const row = await readPracticeStep(exercise)
+  if (row.view.phase !== 'challenge' || row.view.forced_challenge || !row.view.last_play) throw new Error('该局面无法自主决定是否质疑')
   const events = row.events ?? []
   const decision = events.findIndex(event => event.type === 'challenge' && event.seat === exercise.seat && event.decision)
   const reveal = events[decision + 1]
@@ -280,7 +282,7 @@ function practiceGoal(text: string) {
   return null
 }
 
-async function startTraining(text = question.value, repeat = false) {
+async function startTraining(text = question.value, repeat = false, featured?: Exercise) {
   const request = text.trim()
   if (!request || isLoading.value) return
   invalidateCoachReply()
@@ -304,7 +306,7 @@ async function startTraining(text = question.value, repeat = false) {
   isLoading.value = true
   try {
     const wanted = requestedCount(request)
-    const pool = await Promise.all(exerciseSet.map(loadExercise))
+    const pool = await Promise.all((featured ? [featured] : exerciseSet).map(loadExercise))
     const matching = pool.filter(item => goal.count === undefined || item.view.last_play!.count === goal.count)
     const available = matching.filter(item => repeat || !seenCases.has(caseKey(item)))
     cases.value = available.slice(0, wanted)
@@ -389,7 +391,7 @@ onMounted(async () => {
     if (response.ok) modelAvailable.value = (await response.json()).model === true
   } catch { /* The standalone build runs entirely locally. */ }
 })
-onUnmounted(() => { opponentRequest?.abort(); invalidateCoachReply() })
+onUnmounted(() => { pauseTurns(); invalidateCoachReply() })
 </script>
 
 <template>
@@ -412,57 +414,63 @@ onUnmounted(() => { opponentRequest?.abort(); invalidateCoachReply() })
         <div>
           <label><input type="checkbox" v-model="enableModel" :disabled="gameBusy || coachBusy" />使用服务端模型</label>
           <label v-if="enableModel">控制面访问密钥<input v-model.trim="accessKey" :disabled="gameBusy || coachBusy" type="password" autocomplete="off" placeholder="X-API-Key" /></label>
-          <small>启用后，对手的每步行动和教练提问都会调用已配置的模型。</small>
+          <small>启用后，牌手和教练会调用模型。牌手在两秒内未收到有效决定时，由本地策略接手。</small>
         </div>
       </details>
     </header>
 
-    <div v-if="scene === 'home'" class="practice-home">
-      <section class="home-hero">
-        <div class="hero-copy">
-          <h1>一个人，也能开一桌。</h1>
-          <p class="hero-description">三个风格不同的电脑对手陪你打一局。打完后，把那手犹豫的牌找回来再练一次。</p>
+    <div v-if="scene === 'home'" class="practice-home handbook-home">
+      <section class="home-hero handbook-cover" aria-labelledby="handbook-title">
+        <div class="handbook-intro">
+          <h1 id="handbook-title">骗子酒馆<br>陪练桌</h1>
+          <p>和三位 AI 牌手同桌。出牌、质疑，<br class="wide-break">再回到犹豫的那一手。</p>
           <div class="hero-actions">
-            <button class="button button-gold" type="button" @click="newGame">开始陪玩 <ArrowRight :size="18" /></button>
-            <a href="#/replay/1201/P3/3" class="hero-replay">查看一手真实回放 <ChevronRight :size="16" /></a>
+            <button type="button" class="handbook-primary" @click="newGame">开始陪玩 <ArrowRight :size="19"/></button>
+            <button v-if="game" type="button" class="handbook-resume" @click="scene = 'game'">回到本局 <ChevronRight :size="16"/></button>
           </div>
         </div>
-        <div class="hero-cards" aria-hidden="true">
-          <div class="hero-orbit"></div>
-          <div class="hero-card card-back">✦</div>
-          <div class="hero-card face-card hero-k">K<span>✦</span></div>
-          <div class="hero-card face-card hero-q">Q<span>♦</span></div>
-          <div class="hero-card face-card hero-a">A<span>✦</span></div>
+        <div class="handbook-plate" aria-hidden="true">
+          <div class="plate-orbit orbit-a"></div>
+          <div class="plate-orbit orbit-b"></div>
+          <div class="plate-deck">
+            <div class="plate-card plate-king">
+              <span class="plate-index">K<small>♣</small></span>
+              <span class="plate-mini-suit">♣</span>
+            </div>
+            <div class="plate-card plate-queen">
+              <span class="plate-index">Q<small>♦</small></span>
+              <span class="plate-mini-suit">♦</span>
+            </div>
+            <div class="plate-card plate-ace">
+              <span class="plate-index">A<small>♠</small></span>
+              <strong class="plate-spade">♠</strong>
+              <span class="plate-index lower-index">A<small>♠</small></span>
+            </div>
+          </div>
         </div>
       </section>
-
-      <section class="entry-grid" aria-label="开始一次陪练">
-        <button class="entry-panel entry-play" type="button" @click="newGame">
-          <span class="entry-symbol">♤</span>
-          <span class="entry-title">AI 陪玩</span>
-          <span class="entry-description">坐上 P1。谨慎、诈唬和观察型电脑对手补齐一桌。</span>
-          <span class="entry-action">开始陪玩 <ArrowRight :size="18" /></span>
+      <section class="handbook-tools" aria-label="牌谱训练">
+        <div class="handbook-coach">
+          <div class="handbook-tool-copy">
+            <h2><label for="home-coach-prompt">找教练练一手</label></h2>
+            <p>从真实牌谱里挑题，专练什么时候该质疑。</p>
+          </div>
+          <div class="handbook-tool-input">
+            <form class="coach-launch" @submit.prevent="startTraining()">
+              <input id="home-coach-prompt" v-model="question" aria-label="描述训练目标" placeholder="我想练什么时候该质疑，来三手" />
+              <button type="submit" aria-label="开始训练" :disabled="isLoading || !question.trim()"><ArrowRight :size="20"/></button>
+            </form>
+            <button class="suggestion" type="button" @click="question = '我想练什么时候该质疑，来三手'; startTraining()">试试质疑训练 <ChevronRight :size="14"/></button>
+          </div>
+        </div>
+        <button type="button" class="handbook-archive" :disabled="isLoading" @click="startTraining('练一手质疑', true, exerciseSet[0])">
+          <span>
+            <strong>练这手真实牌谱</strong>
+            <small>第 1201 局 · P3 · 第 3 步</small>
+          </span>
+          <ArrowRight :size="22" aria-hidden="true" />
         </button>
-        <div class="entry-panel entry-coach">
-          <span class="entry-symbol">✳</span>
-          <label class="entry-title" for="home-coach-prompt">找教练练一手</label>
-          <span class="entry-description">用一句话告诉教练你想练什么，进入互动牌桌。</span>
-          <form class="coach-launch" @submit.prevent="startTraining()">
-            <input id="home-coach-prompt" v-model="question" aria-label="描述训练目标" placeholder="我想练什么时候该质疑，来三手" />
-            <button type="submit" aria-label="开始训练" :disabled="isLoading || !question.trim()"><ArrowRight :size="19" /></button>
-          </form>
-          <button class="suggestion" type="button" @click="question = '我想练什么时候该质疑，来三手'; startTraining()">试试质疑训练 <ChevronRight :size="15" /></button>
-        </div>
       </section>
-
-      <section class="home-archive">
-        <div>
-          <span class="archive-mark"><History :size="17" /></span>
-          <div><strong>真实牌谱回放</strong><p>看第 1201 局的第 3 步，比较当时的两种选择。</p></div>
-        </div>
-        <a href="#/replay/1201/P3/3">查看第 1201 局 <ArrowRight :size="16" /></a>
-      </section>
-      <footer class="practice-footnote">练习牌局来自公开样例。电脑对手按不同策略行动。</footer>
     </div>
 
     <div v-else-if="scene === 'game' && game" class="practice-page">
@@ -477,6 +485,7 @@ onUnmounted(() => { opponentRequest?.abort(); invalidateCoachReply() })
           <div class="felt-ring"></div>
           <div v-for="item in seats.filter(player => player.id !== 'P1')" :key="item.id" :class="['player-seat', 'seat-'+item.id, { 'seat-active': game.currentActor === item.id || game.challenger === item.id, 'seat-out': !item.alive }]">
             <strong>{{ item.id }}</strong><span>{{ personaLabel(item.id) }}</span><small>{{ item.alive ? `余 ${item.handCount} 张` : '已淘汰' }}</small>
+            <span v-if="thinkingSeat === item.id" :key="game.nextEventId" class="thinking-bubble" :data-turn="game.nextEventId" role="status" :aria-label="`${personaLabel(item.id)}正在思考`"><i></i><i></i><i></i></span>
           </div>
           <div class="table-center">
             <p class="center-label">{{ game.phase === 'challenge' ? '上一手暗牌' : lastReveal ? '本轮揭牌' : '当前目标' }}</p>
@@ -613,9 +622,11 @@ onUnmounted(() => { opponentRequest?.abort(); invalidateCoachReply() })
             <textarea v-model="question" rows="2" aria-label="描述训练目标" placeholder="我想练什么时候该质疑，来三手…" @keydown.enter.exact.prevent="startTraining()"></textarea>
             <button type="button" aria-label="开始训练" :disabled="!question.trim() || isLoading" @click="startTraining()"><ArrowRight :size="19"/></button>
           </div>
-          <div v-if="currentCase && branch" class="source-card">
-            <span><History :size="14"/>证据可回看</span><a :href="`#/replay/${currentCase.seed}/${currentCase.seat}/${currentCase.step}`">打开原始回放 <ArrowRight :size="14"/></a>
-          </div>
+          <details v-if="currentCase && branch" :key="caseKey(currentCase)" class="source-card">
+            <summary>查看原始牌谱</summary>
+            <p>第 {{ currentCase.seed }} 局 · {{ currentCase.seat }} · 第 {{ currentCase.step }} 步</p>
+            <p>{{ currentCase.view.last_play?.player }} 暗出 {{ currentCase.view.last_play?.count }} 张。{{ currentCase.seat }} 质疑后揭开 {{ currentCase.revealed.join('、') }}，目标牌是 {{ currentCase.view.target_card }}。</p>
+          </details>
           <p v-else class="coach-disclaimer">暗牌只在你作出选择后翻开。教练会把后来揭晓的牌与当时的线索分开讲。</p>
         </aside>
       </div>
@@ -651,3 +662,5 @@ onUnmounted(() => { opponentRequest?.abort(); invalidateCoachReply() })
 </template>
 
 <style scoped src="./practice.css"></style>
+<style scoped src="./practice-home.css"></style>
+<style scoped src="./practice-thinking.css"></style>

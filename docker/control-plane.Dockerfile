@@ -3,9 +3,7 @@ WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm ci --no-fund --no-audit
 COPY frontend/ ./
-COPY contracts/context-eval/cards.json /app/contracts/context-eval/cards.json
 COPY analysis/experiments/shortgame-history-paired-20261121/ /app/analysis/experiments/shortgame-history-paired-20261121/
-COPY analysis/experiments/context-v1-cards/ /app/analysis/experiments/context-v1-cards/
 RUN npm run build
 
 FROM python:3.11-slim AS context-workbench
