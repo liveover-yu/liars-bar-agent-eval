@@ -66,6 +66,21 @@ class ReplayModels {
             return mapper.readTree(in).path("choices").path(0).path("message");
         }
     }
+    String complete(List<Object> messages, boolean json, Request request) throws IOException {
+        var body = new HashMap<String,Object>();
+        body.put("model", chat.model());
+        body.put("messages", messages);
+        body.put("max_tokens", json ? 160 : 400);
+        body.put("stream", false);
+        if (json) body.put("response_format", Map.of("type", "json_object"));
+        try (var in = post(chat, "/chat/completions", body, request)) {
+            var choice = mapper.readTree(in).path("choices").path(0);
+            var content = choice.path("message").path("content");
+            if (!content.isTextual() || content.asText().isBlank() || "length".equals(choice.path("finish_reason").asText()))
+                throw new IOException("incomplete response");
+            return content.asText().strip();
+        }
+    }
     void answer(List<Object> messages, Request request, Consumer<String> token) throws IOException {
         var body = Map.<String,Object>of("model",chat.model(),"messages",messages,"stream",true,"max_tokens",600);
         try (var in = post(chat, "/chat/completions", body, request)) {

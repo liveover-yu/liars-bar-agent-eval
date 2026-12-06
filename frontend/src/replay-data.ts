@@ -32,6 +32,7 @@ interface RawStep {
   promptTokens: number
   completionTokens: number
   latencyMs: number
+  events?: TableEvent[]
 }
 
 export interface RecordedStep extends RawStep { view: Observation }

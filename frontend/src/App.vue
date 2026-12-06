@@ -6,17 +6,19 @@ import AtlasView from './AtlasView.vue'
 import ReplayView from './ReplayView.vue'
 import TasksView from './TasksView.vue'
 import ContextView from './ContextView.vue'
+import PracticeView from './PracticeView.vue'
 import { javaPage, standalone } from './legacy-links'
 import { loadTraces, pairs } from './replay-data'
 import report from '../../analysis/experiments/shortgame-history-paired-20261121/paired-summary.json'
 import reportUrl from '../../analysis/experiments/shortgame-history-paired-20261121/paired-summary.json?url'
 import reportTextUrl from '../../analysis/experiments/shortgame-history-paired-20261121/paired-report.md?url'
 
-type Route = { page: 'home'; chapter: 'table' | 'decisions' | 'matrix' } | { page: 'context' | 'atlas' | 'tasks' | 'missing' } | { page: 'replay'; seed: number; seat: string; step?: number }
+type Route = { page: 'home'; chapter: 'table' | 'decisions' | 'matrix' } | { page: 'practice' } | { page: 'context' | 'atlas' | 'tasks' | 'missing' } | { page: 'replay'; seed: number; seat: string; step?: number }
 const feature = '#/replay/1201/P3/3'
 function readRoute(): Route {
   const path = location.hash.replace(/^#\/?|\/$/g, '')
-  if (!path || path === 'table') return { page: 'home', chapter: 'table' }
+  if (!path || path === 'practice') return { page: 'practice' }
+  if (path === 'table') return { page: 'home', chapter: 'table' }
   if (path === 'context') return { page: 'context' }
   if (path === 'decisions' || path === 'matrix') return { page: 'home', chapter: path }
   if (path === 'atlas' || path === 'tasks') return { page: path }
@@ -32,7 +34,7 @@ const route = ref<Route>(readRoute())
 const lastReplay = ref(route.value.page === 'replay' ? location.hash : feature)
 const dialog = ref<HTMLDialogElement | null>(null)
 const main = ref<HTMLElement | null>(null)
-const titles = { context: '单步决策实验', home: '牌局案例', atlas: '牌局全景', replay: '逐步回放', tasks: '短局任务', missing: '页面未找到' }
+const titles = { context: '单步决策实验', home: '牌局案例', practice: 'AI 陪练桌', atlas: '牌局全景', replay: '逐步回放', tasks: '短局任务', missing: '页面未找到' }
 const title = () => { document.title = titles[route.value.page] + ' · 牌局实验室' }
 const counts = report.pairCounts
 const calls = report.strategies.state.reservedCalls + report.strategies.history.reservedCalls
@@ -112,10 +114,11 @@ onUnmounted(() => {
 <template>
   <a class="skip-link" href="#main-content" @click.prevent="main?.focus()">跳到主要内容</a>
   <header class="gallery-top">
-    <a href="#/" class="gallery-brand" aria-label="牌局实验室首页" :aria-current="route.page === 'home' ? 'page' : undefined">
+    <a href="#/" class="gallery-brand" aria-label="AI 陪练桌首页" :aria-current="route.page === 'practice' ? 'page' : undefined">
       <img src="/mark.svg" alt="" width="28" height="28" /><strong>牌局实验室</strong>
     </a>
     <nav aria-label="主导航" class="gallery-nav">
+      <a href="#/practice" :aria-current="route.page === 'practice' ? 'page' : undefined">AI 陪练</a>
       <a href="#/table" :aria-current="route.page === 'home' ? 'page' : undefined">牌局案例</a>
       <a href="#/atlas" :aria-current="route.page === 'atlas' ? 'page' : undefined">牌局全景</a>
       <a :href="replayHref" :aria-current="route.page === 'replay' ? 'page' : undefined">逐步回放</a>
@@ -125,6 +128,7 @@ onUnmounted(() => {
     <button class="archive-trigger" @click="dialog?.showModal()">牌局档案 <ArrowUpRight :size="16" aria-hidden="true" /></button>
   </header>
   <main id="main-content" ref="main" tabindex="-1" class="gallery-main">
+    <KeepAlive><PracticeView v-if="route.page === 'practice'" /></KeepAlive>
     <HomeView v-if="route.page === 'home'" :chapter="route.chapter" />
     <ContextView v-else-if="route.page === 'context'" />
     <AtlasView v-else-if="route.page === 'atlas'" />
