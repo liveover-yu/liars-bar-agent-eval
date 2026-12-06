@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="466" viewBox="0 0 1080 466"
+     role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">骗子酒馆陪练桌架构</title>
+  <desc id="desc">玩家在浏览器中提交决定。Vue 牌桌的规则引擎校验行动、推进对局并保存事件和重练快照。
+    三个对手默认由本地策略驱动。教练从真实归档挑选十个练习局面。
+    启用模型后，Spring Boot 把本席观察或教练问题发给 OpenAI 兼容服务。候选动作通过校验后才进入牌桌。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9Z" fill="#253bdf"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #182442; }
+      .section { font-size: 21px; font-weight: 700; }
+      .title { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 15px; fill: #435272; }
+      .api { font: 15px "SFMono-Regular", Consolas, monospace; fill: #2136bb; }
+      .node { fill: white; stroke: #a0addd; stroke-width: 1.5; }
+      .primary { fill: #253bdf; stroke: #253bdf; }
+      .white { fill: white; }
+      .arrow { fill: none; stroke: #253bdf; stroke-width: 2; stroke-linejoin: round; marker-end: url(#arrow); }
+      .exchange { marker-start: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1080" height="466" fill="#fff"/>
+  <rect x="14" y="14" width="588" height="438" rx="9" fill="#f2f4ff" stroke="#8797de"/>
+  <rect x="633" y="14" width="433" height="438" rx="9" fill="#fcfcff" stroke="#a0addd" stroke-dasharray="6 4"/>
+  <text x="34" y="51" class="section">浏览器 · Vue 陪练桌</text>
+  <text x="651" y="51" class="section">启用模型后</text>
+
+  <g>
+    <rect class="node" x="34" y="76" width="185" height="91" rx="5"/>
+    <text x="50" y="108" class="title">真人玩家 · P1</text>
+    <text x="50" y="140" class="detail">出牌、质疑或放过</text>
+  </g>
+  <g>
+    <rect class="primary" x="291" y="76" width="290" height="91" rx="5"/>
+    <text x="307" y="108" class="title white">牌桌规则引擎</text>
+    <text x="307" y="140" class="detail white">校验轮次与手牌，结算并更新局面</text>
+  </g>
+  <path class="arrow" d="M221 122H287"/>
+
+  <g>
+    <rect class="node" x="34" y="217" width="185" height="86" rx="5"/>
+    <text x="50" y="248" class="title">本局复盘与重练</text>
+    <text x="50" y="278" class="detail">保存事件与决定前快照</text>
+  </g>
+  <g>
+    <rect class="node" x="291" y="217" width="290" height="86" rx="5"/>
+    <text x="307" y="248" class="title">三席对手 · 默认本地策略</text>
+    <text x="307" y="278" class="detail">P2 谨慎型　P3 诈唬型　P4 观察型</text>
+  </g>
+  <path class="arrow" d="M332 168V192H126V213"/>
+  <path class="arrow exchange" d="M468 171V213"/>
+
+  <g>
+    <rect class="node" x="34" y="342" width="185" height="88" rx="5"/>
+    <text x="50" y="374" class="title">真实牌谱归档</text>
+    <text x="50" y="404" class="detail">10 个质疑训练局面</text>
+  </g>
+  <g>
+    <rect class="node" x="291" y="342" width="290" height="88" rx="5"/>
+    <text x="307" y="374" class="title">定向训练与教练</text>
+    <text x="307" y="404" class="detail">按目标挑题，选择后对照原谱讲解</text>
+  </g>
+  <path class="arrow" d="M221 386H287"/>
+
+  <g>
+    <rect class="node" x="651" y="76" width="222" height="354" rx="5"/>
+    <text x="667" y="109" class="title">Spring Boot</text>
+    <text x="667" y="148" class="api">/api/practice/move</text>
+    <text x="667" y="176" class="detail">传入本席手牌与公开动作</text>
+    <text x="667" y="200" class="detail">校验模型返回的候选动作</text>
+    <path d="M667 247H857" stroke="#d3d9ef"/>
+    <text x="667" y="312" class="api">/api/practice/coach</text>
+    <text x="667" y="340" class="detail">传入问题与当前可见局面</text>
+    <text x="667" y="364" class="detail">提交选择后可附揭牌结果</text>
+    <text x="667" y="388" class="detail">返回教练讲解</text>
+  </g>
+  <path class="arrow exchange" d="M585 122H647"/>
+  <path class="arrow exchange" d="M585 386H647"/>
+
+  <g>
+    <rect class="node" x="922" y="192" width="126" height="102" rx="5"/>
+    <text x="937" y="228" class="title">OpenAI</text>
+    <text x="937" y="259" class="detail">兼容模型服务</text>
+  </g>
+  <path class="arrow exchange" d="M877 243H918"/>
+</svg>
